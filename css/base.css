@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-0.005
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-ghost{border:1px solid rgba(242,239,233,.28);color:var(--text-light)}
 .light .btn-ghost{border-color:var(--line-dark);color:var(--text-dark)}
-nav.top{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;max-width:1280px;margin:0 auto}
+nav.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;max-width:1280px;margin:0 auto}
 nav.top ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--text-light-dim)}
 nav.top ul li.on{color:var(--text-light)}
 .logo img{height:30px;width:auto}
@@ -72,6 +72,10 @@ body{margin:0}
 /* --- Links in the nav and footer (the mockup showed plain text) --- */
 nav.top ul a{color:inherit;text-decoration:none}
 nav.top ul a:hover,nav.top ul li.on a{color:var(--text-light)}
+/* "Browse adventures" on the right of the nav: the same plain link on every
+   page, so the logo and links stay in the same place when you switch pages */
+nav.top .nav-browse{font-size:15px;color:var(--text-light-dim);text-decoration:none}
+nav.top .nav-browse:hover{color:var(--text-light)}
 footer ul a{color:inherit;text-decoration:none}
 footer ul a:hover{color:var(--text-light)}
 .btn{transition:background .2s,border-color .2s,color .2s}
