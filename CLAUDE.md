@@ -1,4 +1,4 @@
-# CLAUDE.md — read this first
+# CLAUDE.md: read this first
 
 This is the website for **Crits & Crafts**: table-ready D&D 5E one-shot adventures, sold as digital packages (PDF, battle maps, handouts, playlist) with an optional printed softcover. Two people run it: Jane and Fabian.
 
