@@ -126,18 +126,18 @@
       },
       {
         "label": "Roleplay",
-        "value": "Medium",
-        "level": 55
+        "value": "Low-medium",
+        "level": 30
       },
       {
         "label": "Combat",
-        "value": "Medium-high",
-        "level": 60
+        "value": "High",
+        "level": 83
       },
       {
         "label": "Tension",
         "value": "High",
-        "level": 70
+        "level": 85
       }
     ],
     "prepTime": "Low, one read-through",
