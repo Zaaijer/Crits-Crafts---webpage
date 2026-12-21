@@ -249,8 +249,8 @@ nav.top{position:relative}
 .has-editions.soft-chosen .ship-tag{opacity:1;transform:none}
 .has-editions .buyrow{align-items:center}
 .has-editions .buyrow .pb{margin-bottom:0}
-.has-editions .st-pb .ship-tag{font-size:12px;line-height:14px}
-.has-editions.soft-chosen .st-pb{transform:translateY(-7px)}
+.has-editions .st-pb .ship-tag{font-size:12px;line-height:14px;top:calc(100% - 5px)}
+.has-editions.soft-chosen .st-pb{transform:translateY(-6px)}
 .st-price{white-space:nowrap}
 
 /* Checklist echo: the Softcover line answers the switch */
