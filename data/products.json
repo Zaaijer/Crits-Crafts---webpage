@@ -99,7 +99,7 @@
     ],
     "optionalExtra": "Softcover",
     "pricePrefix": "Starting from",
-    "softcoverPrice": null,
+    "softcoverPrice": 30,
     "softcoverBuyLink": "",
     "kickstarterBackers": "150+",
     "artist": {
