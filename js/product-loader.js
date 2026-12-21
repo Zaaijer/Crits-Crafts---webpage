@@ -107,14 +107,61 @@ function renderBuyBox(product) {
 
   // Both "Get the adventure" buttons go to the real checkout, once the
   // adventure has a buyLink. Without one they stay on "#".
-  if (product.buyLink) {
-    ['buy-main', 'buy-sticky'].forEach(id => {
-      const btn = document.getElementById(id);
-      btn.href = product.buyLink;
+  setBuyLink(product.buyLink);
+}
+
+// Points both "Get the adventure" buttons (box and sticky bar) at a checkout.
+// With no link they go nowhere ("#"), so nothing breaks while it's missing.
+function setBuyLink(url) {
+  ['buy-main', 'buy-sticky'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (url) {
+      btn.href = url;
       btn.target = '_blank';
       btn.rel = 'noopener';
-    });
-  }
+    } else {
+      btn.href = '#';
+      btn.removeAttribute('target');
+      btn.removeAttribute('rel');
+    }
+  });
+}
+
+// The Digital / + Softcover switch in the buy box and the sticky bar.
+// It only appears once the adventure has a "softcoverPrice" in products.json;
+// until then the box looks exactly as before ("Starting from €15").
+// Choosing an edition changes the price, the Softcover line in the checklist,
+// the shipping note and where the buy buttons go. Both switches stay in sync.
+function initEditionSwitch(product) {
+  if (product.softcoverPrice == null || !product.optionalExtra) return;
+
+  show('edition-switch');
+  show('edition-switch-sticky');
+  document.querySelector('.buy').classList.add('has-editions');
+  // No "Starting from" label: the switch already says which edition it is.
+  document.querySelectorAll('[data-field="price-prefix"]').forEach(el => { el.hidden = true; });
+
+  const softLine = document.querySelector('#checklist li.opt');
+  const radios = document.querySelectorAll('input[name="edition"], input[name="edition-sticky"]');
+
+  const choose = (edition) => {
+    const soft = edition === 'softcover';
+    radios.forEach(radio => { radio.checked = radio.value === edition; });
+    setField('price', `€${soft ? product.softcoverPrice : product.price}`);
+    document.getElementById('ship-note').hidden = !soft;
+    setBuyLink(soft ? product.softcoverBuyLink : product.buyLink);
+
+    // "Softcover (optional)" with a plus icon, or "Softcover" with a checkmark
+    if (softLine) {
+      softLine.innerHTML = soft ? CHECK_SVG : PLUS_SVG;
+      const label = makeEl('span', '', soft ? product.optionalExtra : `${product.optionalExtra} `);
+      if (!soft) label.appendChild(makeEl('em', '', '(optional)'));
+      softLine.appendChild(label);
+    }
+  };
+
+  radios.forEach(radio => radio.addEventListener('change', () => choose(radio.value)));
+  choose('digital');
 }
 
 // "The setup": a heading, the read-aloud box, a short line, and the acts.
@@ -313,6 +360,7 @@ async function initProductPage() {
   document.title = `${product.title} · Crits & Crafts`;
   renderHero(product);
   renderBuyBox(product);
+  initEditionSwitch(product);
   renderSetup(product);
   renderNight(product);
   renderArtist(product);

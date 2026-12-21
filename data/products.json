@@ -99,6 +99,8 @@
     ],
     "optionalExtra": "Softcover",
     "pricePrefix": "Starting from",
+    "softcoverPrice": null,
+    "softcoverBuyLink": "",
     "kickstarterBackers": "150+",
     "artist": {
       "name": "Luka Kunakh",
