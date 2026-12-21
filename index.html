@@ -1,419 +1,133 @@
-<!--
-  This is the homepage. It's a single self-contained HTML file — no build step,
-  no framework. All the visual styling lives in css/style.css (linked below),
-  and all the interactive behavior (nav scroll effect, the image carousel)
-  lives in js/main.js, loaded at the very bottom of this file.
--->
 <!DOCTYPE html>
+<!--
+  index.html — the front page.
+  Hand-written HTML, no framework and no build step. Styling comes from
+  css/base.css (shared by all pages) and css/home.css (this page).
+  The adventure cards are filled in by js/home.js from data/products.json.
+  Design source: the "Candlelit craft" canvas in the Claude Project.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crits & Crafts — Digital D&D Adventures</title>
-<!-- Loads the "Barlow" font from Google Fonts, used everywhere on the site -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- All CSS for the whole site lives in this one shared file -->
-<link rel="stylesheet" href="css/style.css">
+<title>Crits &amp; Crafts · Table-ready D&amp;D adventures</title>
+<meta name="description" content="Original, table-ready D&amp;D 5E one-shots with everything you need to run them: the full module, battle maps, handouts and a playlist.">
+<link rel="preload" href="fonts/fraunces-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<!-- Temporary "coming soon" password gate. Remove this line at launch. -->
 <script src="js/site-gate.js"></script>
 
-<!--
-  Site-wide navigation bar. It's "position: sticky" (see .header in the CSS),
-  meaning it stays pinned to the top of the screen as you scroll, and starts
-  see-through until you scroll down (handled by js/main.js adding a
-  ".scrolled" class), so it can sit transparently over the hero image below.
--->
-<header>
-  <nav>
-    <a href="#" class="logo">
-      <img class="logo-mark" src="Images/Crits&amp;Crafts logo.png" alt="Crits & Crafts">
-    </a>
-    <ul class="nav-links">
-      <li><a href="#" class="active">Home</a></li>
-      <li><a href="adventures.html">Adventures</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#">Blog</a></li>
-    </ul>
-    <div class="nav-right">
-      <a href="adventures.html" class="btn-cta">Browse Adventures</a>
-      <!-- Hamburger menu button — only shown on mobile widths (see CSS media queries) -->
-      <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
-    </div>
+<header class="hero">
+  <div class="art"></div><div class="shade"></div>
+  <nav class="top" style="position:relative;z-index:2">
+    <a href="index.html" class="logo"><img src="Images/Crits%26Crafts%20logo_White_Horizontal-04.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
+    <ul><li><a href="adventures.html">Adventures</a></li><li><a href="#world">The world</a></li><li><a href="#craft">How we make them</a></li><li><a href="#about">About us</a></li></ul>
+    <a href="adventures.html" class="btn btn-gold nav-browse" style="padding:10px 18px;font-size:14px">Browse adventures</a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EFE9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <div class="mobile-menu" id="mobile-menu"><a href="adventures.html">Adventures</a><a href="#world">The world</a><a href="#craft">How we make them</a><a href="#about">About us</a><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div>
   </nav>
+  <div class="hero-inner">
+    <span class="eyebrow">D&amp;D 5E adventures, table-ready</span>
+    <h1>Table-ready stories that are worth telling.</h1>
+    <p class="read">The lanterns are lit. The cider is warm. Wendell Furrow never came to claim his prize.</p>
+    <p class="lede">Original adventures with everything you need to run them: the full module, battle maps, handouts and a playlist. Written by two players, illustrated by the artists we work with.</p>
+    <div class="ctas"><a href="adventures.html" class="btn btn-gold">Browse adventures</a><a href="#about" class="btn btn-ghost">Meet the makers</a></div>
+    <div class="proof">
+      <div><strong>500+</strong>backers so far</div>
+      <div><strong>3</strong>funded Kickstarters</div>
+      <div><strong>100%</strong>human art in every<br>new title</div>
+    </div>
+  </div>
+  <p class="credit">Key art from <b>A Rotten Harvest</b>. Art credit: <b>Luka Kunakh</b></p>
 </header>
 
-<main>
-  <!--
-    HERO: the big full-width banner at the top of the page. The background
-    image + dark gradient tint are both set in the CSS (.hero), not here —
-    this HTML only holds the text and buttons that sit on top of it.
-  -->
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <h1>EVERY SESSION BECOMES<br>A STORY WORTH<br>TELLING</h1>
-      <p class="lede">Ready-to-run D&D one-shots built for Dungeon Masters who want atmosphere and story, not another generic dungeon crawl. Print it, open it, run it tonight.</p>
-      <div class="hero-ctas">
-        <a href="adventures.html" class="btn-cta">Browse Adventures</a>
-        <a href="#about" class="btn-ghost">How it works</a>
-      </div>
-      <div class="trust-row">
-        <span>Trusted by DMs on</span>
-        <div class="marks">
-          <span>Reddit r/DMAcademy</span>
-          <span>DriveThruRPG</span>
-          <span>Dungeon Masters Guild</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--
-    ABOUT: the light/white section right after the hero. Has its own
-    background color (set in CSS on .about) — everywhere else on the page
-    is dark, so this section deliberately flips to a light background for
-    visual contrast/breathing room.
-  -->
-  <section class="about" id="about">
-    <!--
-      This gold line-with-a-small-icon graphic is a small hand-drawn SVG
-      "ornamental divider" used between sections throughout the site to
-      mark a break, instead of a plain horizontal rule. It's just two short
-      gold lines with a tiny gap, plus a few short strokes/circles in the
-      middle that form a small rapier icon. The exact same SVG (just with
-      different gradient ID names, since IDs must be unique per page) is
-      reused several more times further down — those repeats aren't
-      re-explained, they work identically to this one.
-    -->
-    <div class="divider-wrap">
-      <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="divGradL1" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-            <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-            <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-          </linearGradient>
-          <linearGradient id="divGradR1" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-            <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-            <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-          </linearGradient>
-        </defs>
-        <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL1)" stroke-width="1.6"/>
-        <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR1)" stroke-width="1.6"/>
-        <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-        <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-        <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-        <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-      </svg>
-    </div>
-    <div class="wrap">
-      <span class="eyebrow">About Crits & Crafts</span>
-      <h2>Written to be run,<br>not just read.</h2>
-      <p>Every Crits & Crafts adventure is built the way we'd want to prep for our own table — a strong hook, a location worth describing out loud, and choices that actually change how the session goes. No filler encounters, no fifty pages of lore you'll never use.</p>
-      <a href="adventures.html" class="btn-cta">See what's on the shelf</a>
-    </div>
-  </section>
-
-  <!--
-    SHOWCASE CAROUSEL: a full-width image slider with 3 slides. All 3 slides
-    sit side-by-side inside .showcase-track, and js/main.js slides between
-    them by shifting that track left/right with CSS transforms — only one
-    slide is ever visible at a time, the other two are just off to the side.
-    The 3 dots below act as both a "which slide am I on" indicator and
-    clickable buttons to jump to a slide.
-  -->
-  <section class="showcase" id="showcase">
-    <div class="showcase-track">
-      <!-- Slide 1 of 3 -->
-      <div class="showcase-slide" style="background-image:url('Images/Greenhouse.png')">
-        <div class="showcase-content wrap">
-          <!-- Small version of the ornamental divider (see the About section above for how it works) -->
-          <div class="showcase-divider">
-            <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="divGradL-sc1" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-                </linearGradient>
-                <linearGradient id="divGradR-sc1" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                </linearGradient>
-              </defs>
-              <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL-sc1)" stroke-width="1.6"/>
-              <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR-sc1)" stroke-width="1.6"/>
-              <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-              <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-            </svg>
-          </div>
-          <div class="showcase-row-inner">
-            <div class="showcase-title-wrap">
-              <div class="showcase-title-inner">
-                <span class="showcase-ghost">STORY</span>
-                <h2 class="showcase-title">A story worth<br>telling</h2>
-              </div>
-            </div>
-            <p class="showcase-desc">Every adventure opens with a hook strong enough to pull your party in during session zero, and builds to a finale players will bring up months later.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Slide 2 of 3 -->
-      <div class="showcase-slide" style="background-image:url('Images/Battlemap.png')">
-        <div class="showcase-content wrap">
-          <div class="showcase-divider">
-            <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="divGradL-sc2" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-                </linearGradient>
-                <linearGradient id="divGradR-sc2" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                </linearGradient>
-              </defs>
-              <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL-sc2)" stroke-width="1.6"/>
-              <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR-sc2)" stroke-width="1.6"/>
-              <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-              <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-            </svg>
-          </div>
-          <div class="showcase-row-inner">
-            <div class="showcase-title-wrap">
-              <div class="showcase-title-inner">
-                <span class="showcase-ghost">MAPS</span>
-                <h2 class="showcase-title">Maps ready<br>to drop in</h2>
-              </div>
-            </div>
-            <p class="showcase-desc">Battle maps and location art sized for VTTs like Roll20 and Foundry, plus print-ready versions for tables that still roll physical dice.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Slide 3 of 3 -->
-      <div class="showcase-slide" style="background-image:url('Images/Character Tokens.png')">
-        <div class="showcase-content wrap">
-          <div class="showcase-divider">
-            <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="divGradL-sc3" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-                </linearGradient>
-                <linearGradient id="divGradR-sc3" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-                  <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-                  <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-                </linearGradient>
-              </defs>
-              <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL-sc3)" stroke-width="1.6"/>
-              <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR-sc3)" stroke-width="1.6"/>
-              <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-              <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-              <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-            </svg>
-          </div>
-          <div class="showcase-row-inner">
-            <div class="showcase-title-wrap">
-              <div class="showcase-title-inner">
-                <span class="showcase-ghost">PREP</span>
-                <h2 class="showcase-title">Prep in one<br>sitting</h2>
-              </div>
-            </div>
-            <p class="showcase-desc">A clear running guide, key NPCs, and stat blocks laid out so you can read it once over coffee and run it with confidence that night.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- The 3 clickable dots that control which slide is showing -->
-    <div class="showcase-dots">
-      <button class="showcase-dot active" data-index="0" aria-label="Show slide 1"></button>
-      <button class="showcase-dot" data-index="1" aria-label="Show slide 2"></button>
-      <button class="showcase-dot" data-index="2" aria-label="Show slide 3"></button>
-    </div>
-  </section>
-
-  <!-- Another ornamental divider, just marking the gap before "Featured Adventures" -->
-  <div class="divider-wrap divider-adventures">
-    <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="divGradL3" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-          <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-          <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-        </linearGradient>
-        <linearGradient id="divGradR3" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-          <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-          <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-        </linearGradient>
-      </defs>
-      <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL3)" stroke-width="1.6"/>
-      <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR3)" stroke-width="1.6"/>
-      <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-      <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-      <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-      <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-    </svg>
-  </div>
-
-  <!--
-    FEATURED ADVENTURES: the product grid. Each card below is a plain link
-    (<a>) styled to look like a card. The two that link to
-    "adventure.html?id=..." are wired up to real entries in
-    data/products.json — clicking them loads the shared adventure.html
-    template, which reads the "id" from the URL and fills itself in with
-    that product's data via js/product-loader.js. The third card is still
-    just a placeholder with no real link or data behind it yet.
-  -->
-  <section class="adventures wrap" id="adventures">
-    <div class="section-head">
-      <h2>Featured Adventures</h2>
-      <p>A rotating shelf of one-shots — pick one that fits your party, or your next open session.</p>
-    </div>
-    <div class="adventure-grid">
-
-      <!-- Card 1: links to the "the-carnival-of-forgotten-smiles" entry in data/products.json -->
-      <a href="adventure.html?id=the-carnival-of-forgotten-smiles" class="adventure-card">
-        <div class="adventure-thumb" style="background-image: url('Images/Carnival%20of%20Forgotten%20Smiles/Cover_image-Forgotten.png');">
-          <span class="genre-tag">Horror</span>
-        </div>
-        <div class="adventure-body">
-          <div class="adventure-row">
-            <h3>The Carnival of Forgotten Smiles</h3>
-            <span class="adventure-price">€5</span>
-          </div>
-          <p>Uncover the dark secrets behind a mysterious carnival in this thrilling one-shot for 5E.</p>
-          <span class="adventure-level">
-            <svg class="level-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" stroke="var(--gold)" stroke-width="1" stroke-linejoin="round"/>
-            </svg>
-            Levels 1–4
-          </span>
-        </div>
-      </a>
-
-      <!-- Card 2: links to the "murder-on-the-aurora-dawn" entry in data/products.json -->
-      <a href="adventure.html?id=murder-on-the-aurora-dawn" class="adventure-card">
-        <div class="adventure-thumb" style="background-image: url('Images/Murder%20on%20the%20Aurora%20Dawn/Cover_image-Aurora.png');">
-          <span class="genre-tag">Mystery</span>
-        </div>
-        <div class="adventure-body">
-          <div class="adventure-row">
-            <h3>Murder on the Aurora Dawn</h3>
-            <span class="adventure-price">€5</span>
-          </div>
-          <p>A steampunk murder mystery adventure for 5th Edition — a locked-room killing aboard an airship three days from port.</p>
-          <span class="adventure-level">
-            <svg class="level-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" stroke="var(--gold)" stroke-width="1" stroke-linejoin="round"/>
-            </svg>
-            Levels 3–5
-          </span>
-        </div>
-      </a>
-
-      <!-- Card 3: placeholder only — not a real link yet, has no matching entry in products.json -->
-      <div class="adventure-card">
-        <div class="adventure-thumb" style="background: linear-gradient(135deg, #2d2010, #100c05);">
-          <span class="genre-tag">Political Intrigue</span>
-        </div>
-        <div class="adventure-body">
-          <div class="adventure-row">
-            <h3>Adventure title here</h3>
-            <span class="adventure-price">€5</span>
-          </div>
-          <p>One or two sentences setting up the hook, tone, and stakes for this one-shot.</p>
-          <span class="adventure-level">
-            <svg class="level-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" stroke="var(--gold)" stroke-width="1" stroke-linejoin="round"/>
-            </svg>
-            Levels 5–7
-          </span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Simple closing call-to-action banner before the footer -->
-  <div class="cta-band">
-    <h2>Got a session to fill this week?</h2>
-    <p>Browse the full shelf and find something that fits your party, your table, and your time slot.</p>
-    <a href="adventures.html" class="btn-cta">Browse all adventures</a>
-  </div>
-</main>
-
-<!-- One more ornamental divider, marking the boundary before the footer -->
-<div class="divider-wrap">
-  <svg class="ornate-divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="divGradL4" gradientUnits="userSpaceOnUse" x1="400" y1="28" x2="560" y2="28">
-        <stop offset="0%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-        <stop offset="100%" style="stop-color:var(--gold); stop-opacity:1"/>
-      </linearGradient>
-      <linearGradient id="divGradR4" gradientUnits="userSpaceOnUse" x1="640" y1="28" x2="800" y2="28">
-        <stop offset="0%" style="stop-color:var(--gold); stop-opacity:1"/>
-        <stop offset="100%" style="stop-color:var(--gold); stop-opacity:0.15"/>
-      </linearGradient>
-    </defs>
-    <line x1="400" y1="28" x2="560" y2="28" stroke="url(#divGradL4)" stroke-width="1.6"/>
-    <line x1="640" y1="28" x2="800" y2="28" stroke="url(#divGradR4)" stroke-width="1.6"/>
-    <line x1="600" y1="10" x2="600" y2="23" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-    <circle cx="600" cy="28" r="5" stroke="var(--gold)" stroke-width="1.1" fill="none" opacity="0.9"/>
-    <line x1="600" y1="33" x2="600" y2="42" stroke="var(--gold)" stroke-width="1.1" opacity="0.9"/>
-    <circle cx="600" cy="45" r="2.5" fill="var(--gold)" opacity="0.9"/>
-  </svg>
-</div>
-
-<!--
-  FOOTER: brand blurb on the left, then 3 columns of links (Shop/Company/
-  Legal), then a copyright line at the very bottom. Reused near-identically
-  on adventure.html.
--->
-<footer>
+<section class="light shelf" id="adventures">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="logo footer-logo">
-          <img src="Images/Crits&amp;Crafts logo_White_Horizontal-04.png" alt="Crits & Crafts">
-        </a>
-        <p>Digital D&D one-shots for Dungeon Masters who care about the story as much as the fight.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="adventures.html">All adventures</a></li>
-          <li><a href="#">Bundles</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-        </ul>
-      </div>
+    <div class="head">
+      <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The adventures</span><span class="m m2" aria-hidden="true"><i></i></span><h2>Pick your next night.</h2></div>
+      <p>One-shots for 3 to 6 players. Each one is a complete story, and all of them happen in the same world.</p>
     </div>
-    <div class="footer-bottom">
-      © 2026 Crits & Crafts. All adventures written and playtested in-house.
+    <!-- The cards are built by js/home.js from data/products.json.
+         To change a card's text, colors or cover, edit that file. -->
+    <div class="cards" id="home-cards"></div>
+    <div class="all"><a href="adventures.html" class="btn btn-ghost">See all adventures</a></div>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">How we make them</span>
+      <h2>Every illustration starts as a sketch.</h2>
+      <p class="lede">We write and play-test every adventure at our own table. Then, for every new title, the artists we work with draw its locations, monsters and NPCs by hand.</p>
+      <ul class="facts">
+        <li><b>01</b>Written and run with our own group first.</li>
+        <li><b>02</b>Illustrated by hand, by artists we name on every page.</li>
+        <li><b>03</b>Every purchase supports them too.</li>
+      </ul>
+      <a href="#about" class="lnk">Meet the artists <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+    <div>
+      <!-- Sketch / finished slider. Both images are placeholders for now:
+           replace the two "layer" divs with real art from the artist
+           (an <img> or a background-image), keeping their class names. -->
+      <div class="compare">
+        <div class="layer sketch">Sketch: Wendell Furrow, pencil</div>
+        <div class="clip"><div class="layer final">Finished art: Wendell Furrow</div></div>
+        <div class="bar"></div>
+        <div class="knob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></div>
+        <span class="t l">Sketch</span><span class="t r">Finished</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the sketch with the finished illustration">
+        <div class="focus"></div>
+      </div>
+      <p class="cap">Wendell Furrow, from A Rotten Harvest. Art by Luka Kunakh. Slide to compare.</p>
     </div>
   </div>
-</footer>
+</section>
 
-<!-- Loads the site's JavaScript — placed at the very end of the page so the
-     HTML above it is already loaded by the time the script runs -->
+<section class="light makers" id="about">
+  <div class="wrap grid">
+    <div class="ph">Photo placeholder:<br>Jane &amp; Fabian at their own table, warm light</div>
+    <div>
+      <div class="eyh"><span class="eyebrow">About us</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2>Two players who want your table to remember the night.</h2>
+      <p>We're Jane and Fabian, two players who turned a long-running campaign into a small publishing house. Three funded Kickstarters later, we still write every story together and work with artists we're proud to name. Everything we make happens in one shared world, and there's plenty more of it to explore.</p>
+      <div class="sig">Jane &amp; Fabian</div>
+      <div class="artists"><span>Artists we work with:</span><span>Rio</span><span>Luka Kunakh</span><span>Gabriela Isache</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="world">
+  <div class="map"></div><div class="shade"></div>
+  <div class="inner wrap">
+    <span class="eyebrow">One world, many stories</span>
+    <h2>Every adventure is a door into Vellorin.</h2>
+    <p>Amberfield's harvest, the Aurora Dawn's last voyage, the carnival that rolls in overnight. Places, factions and faces return across our adventures, so your table can keep exploring.</p>
+    <a class="btn btn-ghost" aria-disabled="true" title="Coming soon">Explore the world map</a>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 420 24"><line x1="0" y1="12" x2="190" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="230" y1="12" x2="420" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="210" y1="2" x2="210" y2="8" stroke="#D9A441"/><circle cx="210" cy="12" r="4" stroke="#D9A441" fill="none"/><line x1="210" y1="16" x2="210" y2="20" stroke="#D9A441"/><circle cx="210" cy="22" r="1.6" fill="#D9A441"/></svg></div>
+
+<section class="band"><div class="wrap"><h2>Got a session to fill this week?</h2><p>Find the adventure that fits your party, your table and your evening.</p><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="Images/Crits%26Crafts%20logo_White_Horizontal-04.png" alt="Crits &amp; Crafts" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
+    <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="index.html#world">The world</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="bottom">© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</div>
+</div></footer>
+
 <script src="js/main.js"></script>
-
+<script src="js/cards.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

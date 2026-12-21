@@ -1,4 +1,205 @@
 {
+  "a-rotten-harvest": {
+    "title": "A Rotten Harvest",
+    "genre": "Cozy Horror",
+    "tagline": "A cozy-horror harvest festival one-shot for 5th Edition",
+    "price": 15,
+    "levelRange": "1–4",
+    "partySize": "3–4 players",
+    "sessionLength": "3–4hr session",
+    "hook": [
+      "The lanterns are lit, the cider is warm, and Amberfield's Harvest Festival is about to crown its winner: a pumpkin twice the size of anything else on the stage. But farmer Wendell Furrow never came to claim it. The mayor asks your party to walk out to his farm and check on him. What you find there makes one thing clear. Whatever took root in Wendell's fields is already sitting in the middle of town, and tonight it wakes up."
+    ],
+    "whatsIncluded": [
+      "Full adventure PDF",
+      "VTT-ready battle maps (Roll20 & Foundry)",
+      "Character token sheet",
+      "Print-ready version",
+      "Atmospheric music playlist",
+      "Theater-of-the-Mind location backdrops",
+      "Printable magic item cards"
+    ],
+    "pacing": [
+      "Festival Night",
+      "The Road to the Farm",
+      "Something in the Barn",
+      "The Pumpkin Wakes"
+    ],
+    "profile": {
+      "investigation": 50,
+      "social": 55,
+      "combat": 60,
+      "tension": 70,
+      "prepRequired": 30
+    },
+    "images": {
+      "gallery": [
+        {
+          "label": "Cover image",
+          "tone": "amber",
+          "src": "Images/A Rotten Harvest/Cover_image-Harvest.webp"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "blue",
+          "src": "Images/A Rotten Harvest/Festival_Girl.webp"
+        },
+        {
+          "label": "Key art",
+          "tone": "moss",
+          "src": "Images/A Rotten Harvest/Pumpkin devourer.png"
+        }
+      ]
+    },
+    "locationsSpotlight": {
+      "name": "Wendell's barn",
+      "description": "A red glow leaks between the boards. Something inside is still breathing.",
+      "image": "Images/site/wendells-barn.webp",
+      "tone": "amber",
+      "moreCount": 6
+    },
+    "mapsSpotlight": {
+      "name": "Festival Square Battle Map",
+      "description": "Day and night, gridded and gridless, built for the final showdown.",
+      "image": "Images/A Rotten Harvest/Amberfield Map.jpg",
+      "tone": "blue",
+      "moreCount": 1
+    },
+    "npcSpotlight": {
+      "name": "Wendell Furrow",
+      "description": "All he wanted was the biggest pumpkin in Amberfield. Nobody has seen him since he got it.",
+      "image": "Images/A Rotten Harvest/Wendell.png",
+      "tone": "moss",
+      "moreCount": 3
+    },
+    "previewEmbedUrl": "",
+    "previewNote": "",
+    "status": "available",
+    "colors": {
+      "accent": "#C8642B",
+      "onLight": "#A94F1E",
+      "tint": "#EBD9C8"
+    },
+    "cardGenre": "Cozy horror",
+    "shortHook": "A harvest festival, a missing farmer and a pumpkin that should never have grown that big.",
+    "artistLine": "Art by Luka Kunakh",
+    "coverImage": "Images/site/rotten-harvest-key-art.jpg",
+    "keyArt": "Images/A Rotten Harvest/Cover_image-Harvest.webp",
+    "keyArtMirrored": true,
+    "tags": [
+      "Horror",
+      "Adventure"
+    ],
+    "checklist": [
+      "Full module, PDF",
+      "Battle maps",
+      "Player handouts",
+      "Playlist",
+      "Instant download"
+    ],
+    "optionalExtra": "Softcover",
+    "pricePrefix": "Starting from",
+    "kickstarterBackers": "150+",
+    "artist": {
+      "name": "Luka Kunakh",
+      "shortName": "Luka",
+      "portfolio": "",
+      "noAiClaim": false
+    },
+    "setup": {
+      "heading": "A harvest festival, a missing farmer.",
+      "readAloud": "The lanterns are lit. The cider is warm. On the judging stage sits a pumpkin twice the size of anything else in Amberfield, and the farmer who grew it is nowhere to be seen.",
+      "body": "The mayor sends your party to Wendell's farm. Whatever took root in his fields is already in town, and tonight it wakes up.",
+      "acts": [
+        "The Harvest Festival",
+        "The Farmside",
+        "The Confrontation"
+      ]
+    },
+    "night": [
+      {
+        "label": "Investigation",
+        "value": "Medium",
+        "level": 50
+      },
+      {
+        "label": "Roleplay",
+        "value": "Medium",
+        "level": 55
+      },
+      {
+        "label": "Combat",
+        "value": "Medium-high",
+        "level": 60
+      },
+      {
+        "label": "Tension",
+        "value": "High",
+        "level": 70
+      }
+    ],
+    "prepTime": "Low, one read-through",
+    "box": {
+      "image": "Images/site/rotten-harvest-package.png",
+      "heading": "Everything for the evening.",
+      "items": [
+        "The full adventure module, print and screen versions",
+        "Battle maps: day and night, gridded and gridless, VTT and print",
+        "Hand-crafted NPCs & Monsters, with art and stat blocks",
+        "Player handouts and printable magic item cards",
+        "A playlist to set the mood at the table"
+      ]
+    },
+    "cast": {
+      "moreCount": 6,
+      "items": [
+        {
+          "name": "The Corrupted Harvest",
+          "type": "Monster · Boss",
+          "monster": true,
+          "image": ""
+        },
+        {
+          "name": "Karga Hollis",
+          "type": "NPC",
+          "monster": false,
+          "image": ""
+        },
+        {
+          "name": "Withered Stalker",
+          "type": "Monster",
+          "monster": true,
+          "image": ""
+        },
+        {
+          "name": "Wendell Furrow",
+          "type": "NPC",
+          "monster": false,
+          "image": ""
+        }
+      ]
+    },
+    "people": [
+      {
+        "role": "Story and play-testing",
+        "name": "Jane & Fabian",
+        "note": "Written for, and run at, our own table first."
+      },
+      {
+        "role": "Illustration",
+        "name": "Luka Kunakh",
+        "note": "Cover, locations and cast."
+      },
+      {
+        "role": "Maps",
+        "name": "Luka Kunakh",
+        "note": "Every battle map in the module."
+      }
+    ],
+    "peopleHeading": "The people behind Amberfield.",
+    "trackRecord": "We've done this before. A Rotten Harvest is our third one-shot, built the same way as the last two: play-tested and written to be run, not just read.",
+    "stickyLine": "A spooky D&D 5E one-shot"
+  },
   "murder-on-the-aurora-dawn": {
     "title": "Murder on the Aurora Dawn",
     "genre": "Mystery",
@@ -19,7 +220,12 @@
       "Atmospheric music playlist",
       "Theater-of-the-Mind location backdrops"
     ],
-    "pacing": ["Boarding", "The Body", "The Alibis Stop Adding Up", "Landfall"],
+    "pacing": [
+      "Boarding",
+      "The Body",
+      "The Alibis Stop Adding Up",
+      "Landfall"
+    ],
     "profile": {
       "investigation": 85,
       "social": 70,
@@ -29,9 +235,21 @@
     },
     "images": {
       "gallery": [
-        { "label": "Cover image", "tone": "amber", "src": "Images/Murder on the Aurora Dawn/Cover_image-Aurora.png" },
-        { "label": "Interior scene", "tone": "blue", "src": "Images/Murder on the Aurora Dawn/Top_Right-Aurora.png" },
-        { "label": "Key art", "tone": "moss", "src": "Images/Murder on the Aurora Dawn/Bottom_Right-Aurora.png" }
+        {
+          "label": "Cover image",
+          "tone": "amber",
+          "src": "Images/Murder on the Aurora Dawn/Cover_image-Aurora.png"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "blue",
+          "src": "Images/Murder on the Aurora Dawn/Top_Right-Aurora.png"
+        },
+        {
+          "label": "Key art",
+          "tone": "moss",
+          "src": "Images/Murder on the Aurora Dawn/Bottom_Right-Aurora.png"
+        }
       ]
     },
     "locationsSpotlight": {
@@ -56,7 +274,22 @@
       "moreCount": 3
     },
     "previewEmbedUrl": "",
-    "previewNote": ""
+    "previewNote": "",
+    "status": "remaster",
+    "colors": {
+      "accent": "#3E6A8A",
+      "onLight": "#2F5873",
+      "tint": "#D6DEE3"
+    },
+    "cardGenre": "Steampunk mystery",
+    "shortHook": "A locked-room killing aboard an airship, three days from port.",
+    "artistLine": "New art coming",
+    "coverImage": "Images/site/aurora-dawn-key-art.jpg",
+    "keyArt": "Images/site/aurora-dawn-key-art.jpg",
+    "tags": [
+      "Mystery",
+      "Steampunk"
+    ]
   },
   "the-carnival-of-forgotten-smiles": {
     "title": "The Carnival of Forgotten Smiles",
@@ -77,7 +310,12 @@
       "Atmospheric music playlist",
       "Theater-of-the-Mind location backdrops"
     ],
-    "pacing": ["Arrival", "The Games Begin", "A Child Vanishes", "Behind the Tents"],
+    "pacing": [
+      "Arrival",
+      "The Games Begin",
+      "A Child Vanishes",
+      "Behind the Tents"
+    ],
     "profile": {
       "investigation": 60,
       "social": 55,
@@ -87,9 +325,21 @@
     },
     "images": {
       "gallery": [
-        { "label": "Cover image", "tone": "plum", "src": "Images/Carnival of Forgotten Smiles/Cover_image-Forgotten.png" },
-        { "label": "Interior scene", "tone": "amber", "src": "Images/Carnival of Forgotten Smiles/Key_art-Forgotten.jpg" },
-        { "label": "Key art", "tone": "blue", "src": "Images/Carnival of Forgotten Smiles/Key_art2-Forgotten.jpg" }
+        {
+          "label": "Cover image",
+          "tone": "plum",
+          "src": "Images/Carnival of Forgotten Smiles/Cover_image-Forgotten.png"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "amber",
+          "src": "Images/Carnival of Forgotten Smiles/Key_art-Forgotten.jpg"
+        },
+        {
+          "label": "Key art",
+          "tone": "blue",
+          "src": "Images/Carnival of Forgotten Smiles/Key_art2-Forgotten.jpg"
+        }
       ]
     },
     "locationsSpotlight": {
@@ -114,65 +364,21 @@
       "moreCount": 3
     },
     "previewEmbedUrl": "",
-    "previewNote": ""
-  },
-  "a-rotten-harvest": {
-    "title": "A Rotten Harvest",
-    "genre": "Cozy Horror",
-    "tagline": "A cozy-horror harvest festival one-shot for 5th Edition",
-    "price": 15,
-    "levelRange": "1–4",
-    "partySize": "3–4 players",
-    "sessionLength": "3–4hr session",
-    "hook": [
-      "The lanterns are lit, the cider is warm, and Amberfield's Harvest Festival is about to crown its winner: a pumpkin twice the size of anything else on the stage. But farmer Wendell Furrow never came to claim it. The mayor asks your party to walk out to his farm and check on him. What you find there makes one thing clear. Whatever took root in Wendell's fields is already sitting in the middle of town, and tonight it wakes up."
-    ],
-    "whatsIncluded": [
-      "Full adventure PDF",
-      "VTT-ready battle maps (Roll20 & Foundry)",
-      "Character token sheet",
-      "Print-ready version",
-      "Atmospheric music playlist",
-      "Theater-of-the-Mind location backdrops",
-      "Printable magic item cards"
-    ],
-    "pacing": ["Festival Night", "The Road to the Farm", "Something in the Barn", "The Pumpkin Wakes"],
-    "profile": {
-      "investigation": 50,
-      "social": 55,
-      "combat": 60,
-      "tension": 70,
-      "prepRequired": 30
+    "previewNote": "",
+    "status": "remaster",
+    "colors": {
+      "accent": "#7A3E6E",
+      "onLight": "#6A3260",
+      "tint": "#E2D5DE"
     },
-    "images": {
-      "gallery": [
-        { "label": "Cover image", "tone": "amber", "src": "Images/A Rotten Harvest/Cover_image-Harvest.webp" },
-        { "label": "Interior scene", "tone": "blue", "src": "Images/A Rotten Harvest/Festival_Girl.webp" },
-        { "label": "Key art", "tone": "moss", "src": "Images/A Rotten Harvest/Pumpkin devourer.png" }
-      ]
-    },
-    "locationsSpotlight": {
-      "name": "Wendell's Barn",
-      "description": "A red glow leaks between the boards. Something inside is still breathing.",
-      "image": "Images/A Rotten Harvest/Barn by night.png",
-      "tone": "amber",
-      "moreCount": 6
-    },
-    "mapsSpotlight": {
-      "name": "Festival Square Battle Map",
-      "description": "Day and night, gridded and gridless, built for the final showdown.",
-      "image": "Images/A Rotten Harvest/Amberfield Map.jpg",
-      "tone": "blue",
-      "moreCount": 1
-    },
-    "npcSpotlight": {
-      "name": "Wendell Furrow",
-      "description": "All he wanted was the biggest pumpkin in Amberfield. Nobody has seen him since he got it.",
-      "image": "Images/A Rotten Harvest/Wendell.png",
-      "tone": "moss",
-      "moreCount": 3
-    },
-    "previewEmbedUrl": "",
-    "previewNote": ""
+    "cardGenre": "Horror",
+    "shortHook": "Every reflection in the hall of mirrors smiles back a little too wide.",
+    "artistLine": "New art by Rio",
+    "coverImage": "Images/site/carnival-key-art.jpg",
+    "keyArt": "Images/Carnival of Forgotten Smiles/Key_art-Forgotten.jpg",
+    "tags": [
+      "Horror",
+      "Mystery"
+    ]
   }
 }

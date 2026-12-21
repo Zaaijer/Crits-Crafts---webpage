@@ -1,323 +1,328 @@
-// This file only runs on adventure.html (the one shared product-page
-// template). Its job: figure out which adventure to show from the page's
-// URL, fetch that adventure's data, and fill it into the page.
+// product-loader.js — only runs on adventure.html, the one page template
+// shared by every adventure. It reads which adventure to show from the URL
+// (adventure.html?id=a-rotten-harvest), finds it in data/products.json and
+// fills the page in.
 //
-// The overall flow happens at the bottom, in initProductPage() — everything
-// above it is just helper functions that initProductPage() calls.
+// The rule throughout: if an adventure doesn't have the data for a
+// section yet, that section is hidden instead of showing empty boxes.
+// So older adventures with less data still get a clean page.
+//
+// The overall flow is at the bottom, in initProductPage(); everything above
+// it is a small helper that initProductPage() calls.
 
-// Fetches product data from the local JSON file. Swap this function's
-// internals for a live API call later — nothing below it should need to change.
+// --- Small helpers ---------------------------------------------------------
+
+// Fetches one adventure. To move to a real shop/API later, only this
+// function needs to change.
 async function fetchProduct(id) {
   const res = await fetch('data/products.json');
-  if (!res.ok) {
-    throw new Error('Could not load product data');
-  }
+  if (!res.ok) throw new Error('Could not load product data');
   const products = await res.json();
   return products[id] || null;
 }
 
-// Finds every element on the page tagged data-field="name" (there can be
-// more than one — e.g. the price shows up both in the info bar and the
-// sticky buy bar) and sets its visible text to "value".
+// Sets the text of every element tagged data-field="name". Text is always
+// set with textContent, so special characters can't break the page.
 function setField(name, value) {
   document.querySelectorAll(`[data-field="${name}"]`).forEach(el => {
     el.textContent = value;
   });
 }
 
-// Builds one "no real art yet" placeholder box: a colored gradient
-// background (see the tone-* classes in the CSS) with a small text label.
-function placeholderBlock(label, tone, extraClass) {
-  const block = document.createElement('div');
-  block.className = `placeholder-block tone-${tone}${extraClass ? ' ' + extraClass : ''}`;
-  const caption = document.createElement('span');
-  caption.className = 'placeholder-label';
-  caption.textContent = label;
-  block.appendChild(caption);
-  return block;
+// Shows an element (removes the "hidden" attribute).
+function show(id) {
+  const el = document.getElementById(id);
+  if (el) el.hidden = false;
 }
 
-// Builds one real-image box instead of a placeholder — used once actual
-// art exists for a slot. "encodeURI" makes sure spaces/special characters
-// in a file path (e.g. a folder named "Murder on the Aurora Dawn") don't
-// break the URL.
-function imageBlock(src, extraClass) {
-  const block = document.createElement('div');
-  block.className = `placeholder-block${extraClass ? ' ' + extraClass : ''}`;
-  block.style.backgroundImage = `url("${encodeURI(src)}")`;
-  block.style.backgroundSize = 'cover';
-  block.style.backgroundPosition = 'center';
-  return block;
+// Turns a file path from products.json into a safe CSS url().
+// encodeURI handles spaces in folder names like "A Rotten Harvest".
+function cssUrl(path) {
+  return `url("${encodeURI(path)}")`;
 }
 
-// Fills a gallery-style container (the opening gallery, or the scene
-// strip) with one box per item in "items". Each item either has a "src"
-// (real art — show the actual image) or just a "label"/"tone" (no art
-// yet — show a placeholder).
-function renderPlaceholderGrid(fieldName, items) {
-  const container = document.querySelector(`[data-field="${fieldName}"]`);
-  items.forEach(item => {
-    const block = item.src ? imageBlock(item.src) : placeholderBlock(item.label, item.tone);
-    container.appendChild(block);
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// The icons used in the checklist. Fixed markup, never filled from data.
+const CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg>';
+const PLUS_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 8v8M8 12h8"></path></svg>';
+const BOOK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4.5 8 4.5 12 6.5c4-2 7.5-2 10-1V19c-2.5-1-6-1-10 1-4-2-7.5-2-10-1z"></path><path d="M12 6.5V20"></path></svg>';
+
+// --- Section by section ----------------------------------------------------
+
+// Hero key art, plus the adventure's own accent color. The color goes into
+// the --world CSS variable, which the ornament, act dots and monster
+// labels use, so every adventure gets its own color automatically.
+function renderHero(product) {
+  const colors = product.colors || {};
+  if (colors.accent) document.body.style.setProperty('--world', colors.accent);
+
+  const bg = document.getElementById('hero-bg');
+  const art = product.keyArt || (product.images && product.images.gallery[0] && product.images.gallery[0].src);
+  if (art) bg.style.backgroundImage = cssUrl(art);
+  if (product.keyArtMirrored) bg.classList.add('mirrored');
+}
+
+// The buy box: tags, title, the three fact tiles, checklist and price.
+function renderBuyBox(product) {
+  const tags = document.getElementById('tags');
+  (product.tags || [product.genre]).forEach(tag => {
+    tags.appendChild(makeEl('span', 'tag-pill', tag));
+  });
+
+  setField('title', product.title);
+  setField('levels', product.levelRange);
+  // "3–4 players" becomes "3–4", and "3–4hr session" becomes "3–4 hr"
+  setField('players', product.partySize.replace(/\s*players?/i, ''));
+  setField('hours', product.sessionLength.replace(/\s*hr.*$/i, ' hr'));
+
+  const list = document.getElementById('checklist');
+  (product.checklist || product.whatsIncluded).forEach(item => {
+    const li = makeEl('li');
+    li.innerHTML = CHECK_SVG;
+    li.appendChild(document.createTextNode(item));
+    list.appendChild(li);
+  });
+  if (product.optionalExtra) {
+    const li = makeEl('li', 'opt');
+    li.innerHTML = PLUS_SVG;
+    const label = makeEl('span', '', `${product.optionalExtra} `);
+    label.appendChild(makeEl('em', '', '(optional)'));
+    li.appendChild(label);
+    list.appendChild(li);
+  }
+
+  setField('price', `€${product.price}`);
+  setField('price-prefix', product.pricePrefix || 'Price');
+
+  if (product.kickstarterBackers) {
+    setField('backers', product.kickstarterBackers);
+    show('proof');
+  }
+
+  // Both "Get the adventure" buttons go to the real checkout, once the
+  // adventure has a buyLink. Without one they stay on "#".
+  if (product.buyLink) {
+    ['buy-main', 'buy-sticky'].forEach(id => {
+      const btn = document.getElementById(id);
+      btn.href = product.buyLink;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    });
+  }
+}
+
+// "The setup": a heading, the read-aloud box, a short line, and the acts.
+// Older adventures without a "setup" block fall back to their "hook" and
+// "pacing" fields, so they still get this section.
+function renderSetup(product) {
+  const setup = product.setup || {};
+  setField('setup-heading', setup.heading || product.tagline);
+  setField('setup-readaloud', setup.readAloud || product.hook.join(' '));
+  setField('setup-body', setup.body || '');
+
+  const acts = document.getElementById('acts');
+  (setup.acts || product.pacing || []).forEach((name, i) => {
+    const act = makeEl('div');
+    act.appendChild(makeEl('b', '', name));
+    act.appendChild(document.createTextNode(setup.acts ? `Act ${i + 1}` : `Part ${i + 1}`));
+    acts.appendChild(act);
   });
 }
 
-// Builds "The Setup" synopsis: one <p> per entry in the product's "hook"
-// array. Usually just one paragraph, but a product can have more (e.g. to
-// balance the column's height against the mockup + What's Included on
-// the other side).
-function renderHook(paragraphs) {
-  const container = document.querySelector('[data-field="hook"]');
-  paragraphs.forEach(text => {
-    const p = document.createElement('p');
-    p.textContent = text;
-    container.appendChild(p);
-  });
-}
+// "What kind of night is this?" — uses the "night" list if there is one,
+// otherwise turns the older "profile" numbers into the same kind of bars.
+function renderNight(product) {
+  const describe = n => (n >= 75 ? 'High' : n >= 60 ? 'Medium-high' : n >= 40 ? 'Medium' : 'Low');
+  const rows = product.night || (product.profile ? [
+    { label: 'Investigation', level: product.profile.investigation },
+    { label: 'Roleplay', level: product.profile.social },
+    { label: 'Combat', level: product.profile.combat },
+    { label: 'Tension', level: product.profile.tension }
+  ].map(r => ({ ...r, value: describe(r.level) })) : []);
 
-// Builds the story-beats pacing bar: one dot+label per beat, in order.
-// Handles any array length, not just 4 — the connecting line between
-// dots is pure CSS (see .pacing-beat::after), not drawn here.
-function renderPacingBar(beats) {
-  const bar = document.querySelector('[data-field="pacing"]');
-  beats.forEach(beat => {
-    const item = document.createElement('div');
-    item.className = 'pacing-beat';
-
-    const dot = document.createElement('span');
-    dot.className = 'pacing-dot';
-
-    const label = document.createElement('span');
-    label.className = 'pacing-label';
-    label.textContent = beat;
-
-    item.appendChild(dot);
-    item.appendChild(label);
-    bar.appendChild(item);
-  });
-}
-
-// Builds the Adventure Profile card's 5 stat rows from the product's
-// "profile" object. Each bar's fill width is set directly from the
-// 0–100 value in the data — no numeric label shown, the bar length is
-// the whole point.
-function renderProfile(profile) {
-  const container = document.querySelector('[data-field="profile"]');
-  const rows = [
-    ['Investigation', profile.investigation],
-    ['Social', profile.social],
-    ['Combat', profile.combat],
-    ['Tension', profile.tension],
-    ['Prep Required', profile.prepRequired]
-  ];
-
-  rows.forEach(([label, value]) => {
-    const row = document.createElement('div');
-    row.className = 'profile-stat';
-
-    const labelEl = document.createElement('span');
-    labelEl.className = 'profile-stat-label';
-    labelEl.textContent = label;
-
-    const track = document.createElement('div');
-    track.className = 'profile-stat-track';
-    const fill = document.createElement('div');
-    fill.className = 'profile-stat-fill';
-    fill.style.width = `${value}%`;
+  const container = document.getElementById('night-bars');
+  rows.forEach(row => {
+    const bar = makeEl('div', 'bar');
+    const labels = makeEl('div', 'l');
+    labels.appendChild(makeEl('span', '', row.label));
+    labels.appendChild(makeEl('span', '', row.value));
+    const track = makeEl('div', 't');
+    const fill = makeEl('div', 'f');
+    fill.style.width = `${row.level}%`;
     track.appendChild(fill);
-
-    row.appendChild(labelEl);
-    row.appendChild(track);
-    container.appendChild(row);
+    bar.appendChild(labels);
+    bar.appendChild(track);
+    container.appendChild(bar);
   });
+
+  if (product.prepTime) {
+    setField('prep-time', product.prepTime);
+  } else {
+    document.getElementById('prep-row').hidden = true;
+  }
+  if (!rows.length) document.getElementById('night-panel').hidden = true;
 }
 
-// Builds the "What's Included" list: one <li> per item, each with a small
-// checkmark icon (inline SVG) plus the item's text.
-function renderIncluded(items) {
-  const list = document.querySelector('[data-field="whatsIncluded"]');
-  items.forEach(item => {
-    const li = document.createElement('li');
-    li.innerHTML = `<svg class="included-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 8.5L6.5 12L13 4" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`;
-    const text = document.createElement('span');
-    text.textContent = item; // set separately from the SVG above so the text is always safely escaped, even if it contains special characters
-    li.appendChild(text);
+// Artist credits: the key-art credit, the "Illustrated by hand" block and
+// the "All art by" lines. All of these only appear when the adventure has
+// an "artist" in its data.
+function renderArtist(product) {
+  const artist = product.artist;
+  if (!artist) return;
+  setField('artist-name', artist.name);
+  show('key-art-credit');
+  show('spot-credit');
+  show('cast-credit');
+
+  // Only say "No AI-generated art" when that is true for this adventure.
+  // Set "noAiClaim": true in products.json once all of its art is human-made.
+  let line = `Every illustration is by ${artist.name}.`;
+  if (artist.noAiClaim) line += ' No AI-generated art.';
+  document.getElementById('collab-line').textContent = line;
+  if (artist.portfolio) {
+    const link = document.getElementById('collab-portfolio');
+    link.href = artist.portfolio;
+    setField('portfolio-label', `See ${artist.shortName || artist.name}'s portfolio`);
+    link.hidden = false;
+  }
+  show('collab');
+}
+
+// "What's in the box": the package image and the numbered list.
+function renderBox(product) {
+  const box = product.box || {};
+  const img = document.getElementById('box-image');
+  if (box.image) {
+    img.src = encodeURI(box.image);
+    img.alt = `Everything in the ${product.title} package`;
+  } else {
+    document.getElementById('box-image-wrap').hidden = true;
+  }
+  setField('box-heading', box.heading || 'Everything for the evening.');
+  const list = document.getElementById('box-items');
+  (box.items || product.whatsIncluded).forEach((item, i) => {
+    const li = makeEl('li');
+    li.appendChild(makeEl('span', '', String(i + 1).padStart(2, '0')));
+    li.appendChild(document.createTextNode(item));
     list.appendChild(li);
   });
 }
 
-// Shared by the "Striking Locations" and "Maps Worth Exploring" sections —
-// they're structurally identical, so one function handles both. "prefix"
-// picks which section's data-field elements to fill in (e.g. "locations"
-// or "maps"). Sets the section's own background image if real art exists,
-// otherwise falls back to a gradient tone (same placeholder system used
-// elsewhere on this page).
-function renderSpotlight(prefix, sectionId, data) {
-  setField(`${prefix}-name`, data.name);
-  setField(`${prefix}-desc`, data.description);
-  setField(`${prefix}-more`, data.moreCount);
-
-  const section = document.getElementById(sectionId);
-  if (data.image) {
-    section.style.backgroundImage = `url("${encodeURI(data.image)}")`;
-  } else {
-    section.classList.add(`tone-${data.tone}`);
-  }
+// One location, shown large over its art.
+function renderSpotlight(product) {
+  const spot = product.locationsSpotlight;
+  if (!spot || !spot.image) return; // no art yet: skip the section
+  setField('spot-label', spot.moreCount ? `Location · 1 of ${spot.moreCount + 1}` : 'Location');
+  setField('spot-name', spot.name);
+  setField('spot-desc', spot.description);
+  document.getElementById('spot-image').style.background = `${cssUrl(spot.image)} center / cover no-repeat`;
+  show('spot');
 }
 
-// "Colorful NPCs" — different from the two spotlights above because it's a
-// two-column layout, not a full-width background image. If real character
-// art exists, it's layered between the frame's two SVG borders (see the
-// CSS for .npc-frame-back / .npc-frame-front) so it can visually break
-// past the frame's top edge — that only looks right with a
-// transparent-background cutout image, not a plain rectangular photo.
-// Built as a background-image div rather than an <img> so the crop/zoom
-// (background-size/background-position) is directly tunable, rather than
-// fighting object-fit's automatic aspect-ratio math. Without real art yet,
-// it falls back to a plain gradient-filled panel like the other
-// placeholder art on this page.
-function renderNpcSpotlight(data) {
-  setField('npc-name', data.name);
-  setField('npc-desc', data.description);
-  setField('npc-more', data.moreCount);
+// NPCs & Monsters: the first character is shown large (the boss), then the
+// rest, then a "+N more" tile.
+function renderCast(product) {
+  const cast = product.cast;
+  if (!cast || !cast.items || !cast.items.length) return;
+  const grid = document.getElementById('cast-grid');
 
-  const frame = document.getElementById('npc-portrait-frame');
-  if (data.image) {
-    const bg = `url("${encodeURI(data.image)}")`;
-
-    const portrait = document.createElement('div');
-    portrait.className = 'npc-portrait-img';
-    portrait.style.backgroundImage = bg;
-    frame.appendChild(portrait);
-
-    // A second, identical copy of the portrait — clipped to just its top
-    // half and layered above the frame's border (see the CSS), so the
-    // escaping part of the character visually sits in front of the gold
-    // border instead of the border cutting across it.
-    const overlapWrap = document.createElement('div');
-    overlapWrap.className = 'npc-portrait-img-overlap';
-    const overlapDup = document.createElement('div');
-    overlapDup.className = 'npc-portrait-img-dup';
-    overlapDup.style.backgroundImage = bg;
-    overlapWrap.appendChild(overlapDup);
-    frame.appendChild(overlapWrap);
-  } else {
-    frame.querySelector('.npc-portrait-panel').classList.add(`tone-${data.tone}`);
-  }
-}
-
-// "Peek Inside" — an optional hosted-flipbook (Heyzine) preview embed.
-// Only runs if this product has a previewEmbedUrl; otherwise the section
-// (which starts "hidden" in the HTML) is left exactly as-is, so nothing
-// loads and nothing shows — no empty gap, no orphan heading. The iframe
-// never gets a "src" at all unless there's a real URL, which is what
-// actually guarantees nothing is fetched for products without a preview.
-function renderPeekInside(product) {
-  if (!product.previewEmbedUrl) return;
-
-  const iframe = document.getElementById('peek-inside-iframe');
-  iframe.src = product.previewEmbedUrl;
-  iframe.title = `Preview pages of ${product.title}`;
-
-  if (product.previewNote) {
-    const note = document.getElementById('peek-inside-note');
-    note.textContent = product.previewNote;
-    note.hidden = false;
-  }
-
-  document.getElementById('peek-inside').hidden = false;
-}
-
-// Points both "Buy Now" buttons (info bar + sticky bar) at the product's
-// real checkout link, if it has one. Products without a buyLink yet (like
-// ones still using placeholder data) just keep the "#" placeholder so the
-// button doesn't error out, it just won't go anywhere real.
-function renderBuyLinks(buyLink) {
-  const buttons = [
-    document.getElementById('info-bar-buy'),
-    document.getElementById('sticky-bar-buy')
-  ];
-  buttons.forEach(btn => {
-    if (!btn || !buyLink) return;
-    btn.href = buyLink;
-    btn.target = '_blank';
-    btn.rel = 'noopener';
+  cast.items.forEach((member, i) => {
+    const tile = makeEl('div', 'stile' + (i === 0 ? ' boss' : ''));
+    const art = makeEl('div', 'sart' + (member.monster ? ' m' : ''));
+    if (member.image) {
+      art.classList.add('has-img');
+      art.style.backgroundImage = cssUrl(member.image);
+    } else {
+      art.textContent = `${member.monster ? 'Monster art' : 'Portrait'}: ${member.name}`;
+    }
+    const overlay = makeEl('div', 'sov');
+    overlay.appendChild(makeEl('span', 'stag' + (member.monster ? ' m' : ''), member.type));
+    overlay.appendChild(makeEl('span', 'snm', member.name));
+    tile.appendChild(art);
+    tile.appendChild(overlay);
+    grid.appendChild(tile);
   });
+
+  if (cast.moreCount) {
+    const tile = makeEl('div', 'stile');
+    const more = makeEl('div', 'shid');
+    more.innerHTML = BOOK_SVG;
+    more.appendChild(makeEl('b', '', `+${cast.moreCount} more`));
+    more.appendChild(makeEl('span', '', 'NPCs and monsters waiting in the book'));
+    tile.appendChild(more);
+    grid.appendChild(tile);
+  }
+  show('cast');
 }
 
-// Hides the real product content and shows the "Adventure not found"
-// message instead — used when the URL's id doesn't match anything.
+// "Made by people": who wrote, illustrated and mapped this adventure.
+function renderPeople(product) {
+  if (!product.people || !product.people.length) return;
+  setField('people-heading', product.peopleHeading || 'The people behind this adventure.');
+  const container = document.getElementById('people');
+  product.people.forEach(person => {
+    const block = makeEl('div');
+    block.appendChild(makeEl('span', 'role', person.role));
+    block.appendChild(makeEl('div', 'name', person.name));
+    block.appendChild(makeEl('p', '', person.note));
+    container.appendChild(block);
+  });
+  setField('track-record', product.trackRecord || '');
+  show('people-section');
+}
+
+// The buy bar at the bottom slides in once the main "Get the adventure"
+// button has scrolled up out of view.
+function initStickyBar(product) {
+  setField('sticky-line', product.stickyLine ? `· ${product.stickyLine}` : '');
+  const mainButton = document.getElementById('buy-main');
+  const bar = document.querySelector('.sticky');
+  const update = () => {
+    bar.classList.toggle('visible', mainButton.getBoundingClientRect().bottom < 0);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 function showNotFound() {
   document.getElementById('product-content').hidden = true;
   document.getElementById('product-not-found').hidden = false;
 }
 
-// Desktop: reveal the sticky top bar once the user scrolls past the info
-// bar's buy button. Mobile's bottom bar is always visible via CSS alone —
-// this listener runs regardless, but only the desktop CSS acts on it.
-function initStickyBuyBar() {
-  const infoBarBuy = document.getElementById('info-bar-buy');
-  const stickyBar = document.getElementById('sticky-buy-bar');
-  if (!infoBarBuy || !stickyBar) return;
-
-  window.addEventListener('scroll', () => {
-    // getBoundingClientRect() tells us where an element currently is on
-    // screen. Once the Buy button has scrolled above the top of the
-    // viewport (rect.bottom < 0, meaning even its bottom edge is off the
-    // top of the screen), we show the sticky bar as a replacement.
-    const rect = infoBarBuy.getBoundingClientRect();
-    stickyBar.classList.toggle('visible', rect.bottom < 0);
-  });
-}
-
-// The main entry point — runs immediately when this script loads (see the
-// initProductPage() call at the very bottom of this file).
+// --- The main flow ---------------------------------------------------------
 async function initProductPage() {
-  // Read "?id=..." from the current page's URL. Example: for
-  // "adventure.html?id=murder-on-the-aurora-dawn", this gives us
-  // "murder-on-the-aurora-dawn".
   const id = new URLSearchParams(window.location.search).get('id');
-  if (!id) {
-    showNotFound();
-    return;
-  }
+  if (!id) return showNotFound();
 
   let product;
   try {
     product = await fetchProduct(id);
   } catch (err) {
-    // fetch() fails entirely if, for example, the page was opened by
-    // double-clicking the file instead of through Live Server.
-    showNotFound();
-    return;
+    // fetch() fails if the page is opened by double-clicking the file
+    // instead of through Live Server or the real site.
+    return showNotFound();
   }
+  if (!product) return showNotFound();
 
-  if (!product) {
-    // fetch succeeded, but no product in the JSON matched this id
-    showNotFound();
-    return;
-  }
-
-  // Found a matching product — fill every part of the page in with its data.
-  document.title = `${product.title} — Crits & Crafts`;
-  setField('title', product.title);
-  setField('genre', product.genre);
-  setField('price', `€${product.price}`);
-  renderHook(product.hook);
-  renderPacingBar(product.pacing);
-  renderProfile(product.profile);
-  renderIncluded(product.whatsIncluded);
-  renderPlaceholderGrid('gallery', product.images.gallery);
-  renderSpotlight('locations', 'locations-spotlight', product.locationsSpotlight);
-  renderSpotlight('maps', 'maps-spotlight', product.mapsSpotlight);
-  renderNpcSpotlight(product.npcSpotlight);
-  renderPeekInside(product);
-  renderBuyLinks(product.buyLink);
+  document.title = `${product.title} · Crits & Crafts`;
+  renderHero(product);
+  renderBuyBox(product);
+  renderSetup(product);
+  renderNight(product);
+  renderArtist(product);
+  renderBox(product);
+  renderSpotlight(product);
+  renderCast(product);
+  renderPeople(product);
 
   document.getElementById('product-content').hidden = false;
-  initStickyBuyBar();
+  initStickyBar(product);
 }
 
 initProductPage();
