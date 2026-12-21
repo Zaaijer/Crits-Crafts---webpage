@@ -217,22 +217,54 @@ nav.top{position:relative}
 
 /* --- Edition switch: Digital / + Softcover ------------------------------
    Two real radio buttons (so keyboards and screen readers treat it as one
-   choice), hidden and replaced by the two styled halves of the switch. */
-.seg{display:flex;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;margin:0 0 20px}
+   choice), hidden and replaced by the two halves of the switch. A gold
+   "thumb" slides behind the chosen half. */
+.seg{position:relative;display:flex;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;margin:0 0 20px}
 .seg[hidden]{display:none}
-.seg label{flex:1;position:relative;cursor:pointer}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:4px;background:var(--ink-raised-2);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);transition:transform .24s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.seg.soft .thumb{transform:translateX(100%)}
+.seg label{flex:1;position:relative;z-index:1;cursor:pointer}
 .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:4px;font-size:15px;font-weight:500;color:var(--text-light-dim);white-space:nowrap;transition:background .2s ease,color .2s ease}
-.seg label:hover span{color:var(--text-light)}
-.seg input:checked+span{background:var(--ink-raised-2);color:var(--text-light);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
+.seg label span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:4px;font-size:15px;font-weight:500;color:var(--text-light-dim);white-space:nowrap;transition:color .2s ease}
+.seg label:hover span,.seg input:checked+span{color:var(--text-light)}
 .seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.seg.sm{margin:0;padding:3px}
-.seg.sm span{min-height:34px;font-size:14px;padding:0 12px}
-.buy .ship{font-size:13px;color:var(--text-light-mute);margin:12px 0 0;line-height:1.45}
-/* Price keeps the same width in both editions, so the button doesn't resize */
+.seg.sm{margin:0;padding:3px;width:224px;flex:none}
+.seg label{min-width:0;flex:1 1 0}
+.seg.sm .thumb{top:3px;bottom:3px;left:3px;width:calc(50% - 3px)}
+.seg.sm label span{min-height:34px;font-size:14px;padding:0 12px}
+
+/* Prices that "roll" to the new number: the old one slides out, the new one
+   slides in (up when the price goes up, down when it goes down). */
+.has-editions .roll{position:relative;display:block;overflow:hidden;height:1.15em;line-height:1.15em;min-width:2.3em}
+.has-editions .roll span{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* "+ shipping" under the price, only with the softcover. With Digital the
+   price sits centered next to the button; with the softcover it moves up a
+   little and "+ shipping" fades in underneath, so the pair stays centered.
+   The tag never takes up space, so nothing else on the page moves. */
+.ship-tag{display:none}
+.has-editions .ship-tag{display:block;position:absolute;left:0;top:100%;font-family:var(--sans);font-size:13px;line-height:16px;color:var(--text-light-mute);white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+.has-editions .pb,.has-editions .st-pb{position:relative;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.has-editions.soft-chosen .pb,.has-editions.soft-chosen .st-pb{transform:translateY(-9px)}
+.has-editions.soft-chosen .ship-tag{opacity:1;transform:none}
 .has-editions .buyrow{align-items:center}
 .has-editions .buyrow .pb{margin-bottom:0}
-.has-editions .buyrow .p{min-width:2.3em}
+.has-editions .st-pb .ship-tag{font-size:12px;line-height:14px}
+.has-editions.soft-chosen .st-pb{transform:translateY(-7px)}
 .st-price{white-space:nowrap}
+
+/* Checklist echo: the Softcover line answers the switch */
+.incl .ic{display:inline-flex;flex:none}
+.incl .ic.pop{animation:ic-pop .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes ic-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+.buy .incl li.opt em{display:inline-block;max-width:6em;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .24s ease,opacity .18s ease}
+.buy .incl li.opt em.gone{max-width:0;opacity:0}
+
 /* On phones the sticky bar has no room for the switch: price and button only */
 @media (max-width:700px){.sticky .seg{display:none}}
+
+/* Visitors who asked their device for less motion get instant changes */
+@media (prefers-reduced-motion:reduce){
+  .seg .thumb,.seg label span,.ship-tag,.has-editions .pb,.has-editions .st-pb,.buy .incl li.opt em{transition:none !important}
+  .incl .ic.pop{animation:none}
+}

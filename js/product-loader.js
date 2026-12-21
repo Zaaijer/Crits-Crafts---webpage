@@ -130,38 +130,91 @@ function setBuyLink(url) {
 // The Digital / + Softcover switch in the buy box and the sticky bar.
 // It only appears once the adventure has a "softcoverPrice" in products.json;
 // until then the box looks exactly as before ("Starting from €15").
-// Choosing an edition changes the price, the Softcover line in the checklist,
-// the shipping note and where the buy buttons go. Both switches stay in sync.
+// Choosing an edition slides the switch, rolls the price to the new number,
+// shows "+ shipping" for the softcover, updates the Softcover line in the
+// checklist and changes where the buy buttons go. Both switches stay in sync.
 function initEditionSwitch(product) {
   if (product.softcoverPrice == null || !product.optionalExtra) return;
 
   show('edition-switch');
   show('edition-switch-sticky');
-  document.querySelector('.buy').classList.add('has-editions');
+  document.body.classList.add('has-editions');
   // No "Starting from" label: the switch already says which edition it is.
   document.querySelectorAll('[data-field="price-prefix"]').forEach(el => { el.hidden = true; });
 
-  const softLine = document.querySelector('#checklist li.opt');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const switches = document.querySelectorAll('.seg');
   const radios = document.querySelectorAll('input[name="edition"], input[name="edition-sticky"]');
+  const prices = document.querySelectorAll('[data-field="price"]');
 
+  // Each price gets an inner <span>, so the old and new number can slide
+  prices.forEach(el => {
+    el.classList.add('roll');
+    el.replaceChildren(makeEl('span', '', `€${product.price}`));
+  });
+
+  // The Softcover line in the checklist: an icon that can swap, and
+  // "(optional)" that can fold away
+  const softLine = document.querySelector('#checklist li.opt');
+  let softIcon, optionalWord;
+  if (softLine) {
+    softIcon = makeEl('span', 'ic');
+    softIcon.innerHTML = PLUS_SVG;
+    optionalWord = makeEl('em', '', '(optional)');
+    const label = makeEl('span', '', `${product.optionalExtra} `);
+    label.appendChild(optionalWord);
+    softLine.replaceChildren(softIcon, label);
+  }
+
+  let current = 'digital';
   const choose = (edition) => {
+    if (edition === current) return;
     const soft = edition === 'softcover';
+    current = edition;
+
     radios.forEach(radio => { radio.checked = radio.value === edition; });
-    setField('price', `€${soft ? product.softcoverPrice : product.price}`);
-    document.getElementById('ship-note').hidden = !soft;
+    switches.forEach(sw => sw.classList.toggle('soft', soft));
+    document.body.classList.toggle('soft-chosen', soft);
+    document.querySelectorAll('.ship-tag').forEach(tag => {
+      tag.setAttribute('aria-hidden', String(!soft));
+    });
     setBuyLink(soft ? product.softcoverBuyLink : product.buyLink);
 
-    // "Softcover (optional)" with a plus icon, or "Softcover" with a checkmark
+    const text = `€${soft ? product.softcoverPrice : product.price}`;
+    prices.forEach(el => rollPrice(el, text, soft ? 1 : -1, reduceMotion));
+
     if (softLine) {
-      softLine.innerHTML = soft ? CHECK_SVG : PLUS_SVG;
-      const label = makeEl('span', '', soft ? product.optionalExtra : `${product.optionalExtra} `);
-      if (!soft) label.appendChild(makeEl('em', '', '(optional)'));
-      softLine.appendChild(label);
+      softIcon.innerHTML = soft ? CHECK_SVG : PLUS_SVG;
+      optionalWord.classList.toggle('gone', soft);
+      if (!reduceMotion) {
+        softIcon.classList.remove('pop');
+        void softIcon.offsetWidth; // restarts the animation
+        softIcon.classList.add('pop');
+      }
     }
   };
 
   radios.forEach(radio => radio.addEventListener('change', () => choose(radio.value)));
-  choose('digital');
+}
+
+// Slides the old price out and the new one in. direction 1 = up, -1 = down.
+function rollPrice(el, text, direction, reduceMotion) {
+  const old = el.lastElementChild;
+  if (reduceMotion || !old || !el.animate) {
+    el.replaceChildren(makeEl('span', '', text));
+    return;
+  }
+  const next = makeEl('span', '', text);
+  el.appendChild(next);
+  const timing = { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' };
+  old.animate([
+    { transform: 'translateY(0)', opacity: 1 },
+    { transform: `translateY(${-direction * 100}%)`, opacity: 0 },
+  ], timing).onfinish = () => old.remove();
+  next.animate([
+    { transform: `translateY(${direction * 100}%)`, opacity: 0 },
+    { transform: 'translateY(0)', opacity: 1 },
+  ], timing);
 }
 
 // "The setup": a heading, the read-aloud box, a short line, and the acts.

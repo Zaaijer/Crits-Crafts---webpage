@@ -68,14 +68,14 @@
       <ul class="incl" id="checklist"></ul>
       <!-- Edition switch: only shown once the adventure has a softcoverPrice -->
       <div class="seg" id="edition-switch" role="radiogroup" aria-label="Edition" hidden>
+        <span class="thumb" aria-hidden="true"></span>
         <label><input type="radio" name="edition" value="digital" checked><span>Digital</span></label>
         <label><input type="radio" name="edition" value="softcover"><span>+ Softcover</span></label>
       </div>
       <div class="buyrow">
-        <div class="pb"><small data-field="price-prefix"></small><span class="p" data-field="price"></span></div>
+        <div class="pb"><small data-field="price-prefix"></small><span class="p" data-field="price"></span><span class="ship-tag" aria-hidden="true">+ shipping</span></div>
         <a href="#" class="btn btn-gold" id="buy-main">Get the adventure</a>
       </div>
-      <p class="ship" id="ship-note" hidden>Softcover shipping is calculated at checkout.</p>
       <p class="proof" id="proof" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"></path><path d="M8.8 12l2.2 2.2 4.2-4.4"></path></svg><span>Funded on Kickstarter by <b data-field="backers"></b> backers</span></p>
     </aside>
 
@@ -142,7 +142,7 @@
 </section>
 
 <!-- Buy bar that stays at the bottom of the screen -->
-<div class="sticky"><div class="wrap"><span class="t"><span data-field="title"></span> <span class="st-sub" style="color:var(--text-light-mute);font-family:var(--sans);font-size:15px" data-field="sticky-line"></span></span><span class="st-buy" style="display:flex;gap:18px;align-items:center"><span class="seg sm" id="edition-switch-sticky" role="radiogroup" aria-label="Edition" hidden><label><input type="radio" name="edition-sticky" value="digital" checked><span>Digital</span></label><label><input type="radio" name="edition-sticky" value="softcover"><span>+ Softcover</span></label></span><span class="st-price" style="font-family:var(--serif);font-size:24px" data-field="price"></span><a href="#" class="btn btn-gold" id="buy-sticky">Get the adventure</a></span></div></div>
+<div class="sticky"><div class="wrap"><span class="t"><span data-field="title"></span> <span class="st-sub" style="color:var(--text-light-mute);font-family:var(--sans);font-size:15px" data-field="sticky-line"></span></span><span class="st-buy" style="display:flex;gap:18px;align-items:center"><span class="seg sm" id="edition-switch-sticky" role="radiogroup" aria-label="Edition" hidden><span class="thumb" aria-hidden="true"></span><label><input type="radio" name="edition-sticky" value="digital" checked><span>Digital</span></label><label><input type="radio" name="edition-sticky" value="softcover"><span>+ Softcover</span></label></span><span class="st-pb"><span class="st-price" style="font-family:var(--serif);font-size:24px" data-field="price"></span><span class="ship-tag" aria-hidden="true">+ shipping</span></span><a href="#" class="btn btn-gold" id="buy-sticky">Get the adventure</a></span></div></div>
 
 </div>
 
