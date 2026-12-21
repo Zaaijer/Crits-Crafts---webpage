@@ -1,0 +1,68 @@
+# Design direction: "Candlelit craft"
+
+The design behind the redesigned site, written for whoever builds it next. The mockups live on the "Candlelit craft" design canvas in the Crits & Crafts Claude Project; the decisions and their reasons are logged in the project doc *Website design direction: Candlelit craft*. This file is the coding-side copy. Last synced: 21 December 2026.
+
+## The idea in one paragraph
+The old site was built from a "AAA game launch" brief: cinematic, dark, all-caps. The brand now describes a **Creator** brand first (hand-made work, named artists, the craft visible) with a **Magician** side (immersive, candlelit, one shared world). Direction: evolve, don't replace. Keep the dark base, the single gold accent and the rapier divider; add paper, people, artists and the world.
+
+## Tokens (in `css/base.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#15110D` | Dark background |
+| `--ink-raised`, `--ink-raised-2` | `#1E1914`, `#27211A` | Panels and cards on dark |
+| `--page` | `#F2EFE9` | Light sections |
+| `--gold` | `#D9A441` | The one accent, on dark only |
+| `--antique` | `#7A5A1E` | Gold for text on light backgrounds (gold itself fails contrast there) |
+| `--ember` | `#8C3B2A` | Quiet secondary, use rarely |
+| `--world` | per adventure | Set by `js/product-loader.js` from `colors.accent` |
+
+Per adventure, in `data/products.json` → `colors`:
+| Adventure | `accent` (on dark) | `onLight` (text on light) | `tint` (book backdrop) |
+|---|---|---|---|
+| A Rotten Harvest | `#C8642B` | `#A94F1E` | `#EBD9C8` |
+| Murder on the Aurora Dawn | `#3E6A8A` | `#2F5873` | `#D6DEE3` |
+| The Carnival of Forgotten Smiles | `#7A3E6E` | `#6A3260` | `#E2D5DE` |
+
+**Type:** Fraunces tells the story (headlines, read-aloud text, prices), Barlow gives the structure (labels, buttons, specs). Self-hosted in `fonts/`. Headlines in sentence case; small spaced capitals only for eyebrow labels and tags.
+
+## Components and rules
+- **Sword ornament** (abstract sword: dot = pommel, line, ring = guard, line = blade). Upright next to a section title, with the dot level with the label and the ring level with the heading (`.ttl` in `css/home.css`, used on "The adventures" and "All adventures"). On its side after a label: dot, short line, ring, longer line (`.orn-h`, used on "About us"). Straight lines, no fades.
+- **Rapier divider** between "One world, many stories" and the closing band.
+- **Buy box ornament:** a 2px line in the adventure's color along the top edge that fades out at both corners, with a hollow diamond flanked by two dots in the middle.
+- **Tags:** outlined pills, small spaced capitals. Gold on dark (adventure page); the adventure's `onLight` color on light (cards).
+- **Round arrow button:** marks something clickable (cards, "Meet the artists"). Fills with the adventure's color on hover.
+- **Text over art:** always a dark gradient behind it.
+- **Icons:** thin line icons, 1.5px stroke, round caps, gold on dark. Crop each icon to its drawn shape so groups center optically.
+- **Never:** colored top stripes on cards, gradient washes, emoji, fades on the ornament lines.
+
+## Front page (`index.html`)
+Sections alternate dark and light:
+1. **Hero (dark):** "Table-ready stories that are worth telling.", a serif italic read-aloud line, two buttons, and a proof row (500+ backers, 3 funded Kickstarters, 100% human art in every new title).
+2. **The adventures (light):** "Pick your next night." with the upright sword. Three identical cards built from the data: a 3D book in front of the adventure's tint, a light label overlapping it (genre tag, levels, title, one-line hook, artist line, price or "Get notified", round arrow). Hover: the book turns and lifts, the label rises, the arrow fills; text doesn't change. On phones the cards turn sideways (book left, text right) so all three fit on about one screen. "See all adventures" sits centered under the cards.
+3. **How we make them (dark):** "Every illustration starts as a sketch." with a draggable before/after slider (sketch vs finished art). Both images are still placeholders.
+4. **About us (light):** photo placeholder, "Two players who want your table to remember the night.", the body text, the signature and the artists (Rio, Luka Kunakh, Gabriela Isache).
+5. **One world, many stories (dark):** "Every adventure is a door into Vellorin." over a faded map.
+6. Divider, the closing band "Got a session to fill this week?", footer.
+
+## Adventure page (`adventure.html?id=…`)
+- **Hero:** full-width key art with a dark fade at the top behind "← All adventures".
+- **Buy box** overlapping the art: ornament, tags, title, three fact tiles (levels, players, hours), a two-column checklist with an optional softcover marked by a plus icon, "Starting from" + price + "Get the adventure", and the Kickstarter backers line.
+- **The setup** under the art: heading, the read-aloud box, a short line, the acts as a timeline.
+- **"What kind of night is this?"** bars and prep time, then the artist block ("Illustrated by hand.", the artist, a logo × artist mark lockup).
+- **What's in the box** (light), a **location spotlight** over its art, **NPCs & Monsters** (boss large, three tiles, "+N more"), **Made by people** (light) and a buy bar that slides in at the bottom once the main button scrolls away.
+- Sections without data for an adventure are hidden.
+
+## All adventures (`adventures.html`)
+Same cards as the front page in a grid, a search field, one filter button per genre, and the FAQ on dark.
+
+## Imagery
+- Show the craft (sketches next to finished art) and the table (printed modules, cards, dice). Credit every image.
+- Phase out AI-made art. Only claim "human-made" for a title once it is true (`artist.noAiClaim`).
+- Web-sized copies of images used by the new pages are in `Images/site/`. The originals in the other `Images/` folders are large; resize before adding new ones (aim for under 400 KB).
+
+## Still open
+- Real images: the sketch and finished piece for the slider, the photo of Jane & Fabian, character art, the artist's logo or signature, photos or renders of each printed book.
+- Pages that don't exist yet: the world map, contact, terms, privacy.
+- A checkout link for A Rotten Harvest; whether Murder on the Aurora Dawn stays on sale while it's being remastered.
+- Where softcover shipping costs are shown to buyers.
+- Unverified numbers: levels, player counts, session lengths, the €15 web price, the "+6 more" count; the night profile bars are estimates.
