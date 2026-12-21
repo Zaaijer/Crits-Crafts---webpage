@@ -253,18 +253,10 @@ nav.top{position:relative}
 .has-editions.soft-chosen .st-pb{transform:translateY(-6px)}
 .st-price{white-space:nowrap}
 
-/* Checklist echo: the Softcover line answers the switch */
-.incl .ic{display:inline-flex;flex:none}
-.incl .ic.pop{animation:ic-pop .32s cubic-bezier(.2,.8,.2,1)}
-@keyframes ic-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
-.buy .incl li.opt em{display:inline-block;max-width:6em;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .24s ease,opacity .18s ease}
-.buy .incl li.opt em.gone{max-width:0;opacity:0}
-
 /* On phones the sticky bar has no room for the switch: price and button only */
 @media (max-width:700px){.sticky .seg{display:none}}
 
 /* Visitors who asked their device for less motion get instant changes */
 @media (prefers-reduced-motion:reduce){
-  .seg .thumb,.seg label span,.ship-tag,.has-editions .pb,.has-editions .st-pb,.buy .incl li.opt em{transition:none !important}
-  .incl .ic.pop{animation:none}
+  .seg .thumb,.seg label span,.ship-tag,.has-editions .pb,.has-editions .st-pb{transition:none !important}
 }

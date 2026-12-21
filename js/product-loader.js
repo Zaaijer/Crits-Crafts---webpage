@@ -131,8 +131,7 @@ function setBuyLink(url) {
 // It only appears once the adventure has a "softcoverPrice" in products.json;
 // until then the box looks exactly as before ("Starting from €15").
 // Choosing an edition slides the switch, rolls the price to the new number,
-// shows "+ shipping" for the softcover, updates the Softcover line in the
-// checklist and changes where the buy buttons go. Both switches stay in sync.
+// shows "+ shipping" for the softcover and changes where the buy buttons go. Both switches stay in sync.
 function initEditionSwitch(product) {
   if (product.softcoverPrice == null || !product.optionalExtra) return;
 
@@ -153,18 +152,9 @@ function initEditionSwitch(product) {
     el.replaceChildren(makeEl('span', '', `€${product.price}`));
   });
 
-  // The Softcover line in the checklist: an icon that can swap, and
-  // "(optional)" that can fold away
+  // The switch already offers the softcover, so the checklist doesn't list it
   const softLine = document.querySelector('#checklist li.opt');
-  let softIcon, optionalWord;
-  if (softLine) {
-    softIcon = makeEl('span', 'ic');
-    softIcon.innerHTML = PLUS_SVG;
-    optionalWord = makeEl('em', '', '(optional)');
-    const label = makeEl('span', '', `${product.optionalExtra} `);
-    label.appendChild(optionalWord);
-    softLine.replaceChildren(softIcon, label);
-  }
+  if (softLine) softLine.remove();
 
   let current = 'digital';
   const choose = (edition) => {
@@ -183,15 +173,6 @@ function initEditionSwitch(product) {
     const text = `€${soft ? product.softcoverPrice : product.price}`;
     prices.forEach(el => rollPrice(el, text, soft ? 1 : -1, reduceMotion));
 
-    if (softLine) {
-      softIcon.innerHTML = soft ? CHECK_SVG : PLUS_SVG;
-      optionalWord.classList.toggle('gone', soft);
-      if (!reduceMotion) {
-        softIcon.classList.remove('pop');
-        void softIcon.offsetWidth; // restarts the animation
-        softIcon.classList.add('pop');
-      }
-    }
   };
 
   radios.forEach(radio => radio.addEventListener('change', () => choose(radio.value)));

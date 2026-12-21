@@ -87,8 +87,8 @@
     "keyArt": "Images/A Rotten Harvest/Cover_image-Harvest.webp",
     "keyArtMirrored": true,
     "tags": [
-      "Horror",
-      "Adventure"
+      "D&D 5E",
+      "Horror"
     ],
     "checklist": [
       "Full module, PDF",
@@ -289,6 +289,7 @@
     "coverImage": "Images/site/aurora-dawn-key-art.jpg",
     "keyArt": "Images/site/aurora-dawn-key-art.jpg",
     "tags": [
+      "D&D 5E",
       "Mystery",
       "Steampunk"
     ]
@@ -379,6 +380,7 @@
     "coverImage": "Images/site/carnival-key-art.jpg",
     "keyArt": "Images/Carnival of Forgotten Smiles/Key_art-Forgotten.jpg",
     "tags": [
+      "D&D 5E",
       "Horror",
       "Mystery"
     ]
