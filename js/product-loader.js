@@ -324,6 +324,7 @@ function renderLookInside(product) {
   let current = 0;
 
   const showSpread = (i) => {
+    const previous = current;
     current = i;
     tabs.querySelectorAll('button').forEach((tab, n) => tab.setAttribute('aria-selected', String(n === i)));
     const spread = spreads[i];
@@ -332,11 +333,44 @@ function renderLookInside(product) {
     img.alt = `${spread.caption}, pages ${spread.pages} of the module`;
     if (img.getAttribute('src') === spread.image) return;
     if (!img.getAttribute('src')) { img.src = spread.image; return; }
-    img.classList.add('swap'); // fade out, swap, fade back in
-    setTimeout(() => {
-      img.src = spread.image;
-      img.onload = () => img.classList.remove('swap');
-    }, 200);
+    turnPage(spread.image, i > previous ? 1 : -1);
+  };
+
+  // Turns the page from the current spread to the next one, like a book:
+  // forward, the right page turns over to the left; back, the left page turns
+  // over to the right. Visitors who prefer less motion get a plain swap.
+  let flip = null;
+  const turnPage = (nextSrc, direction) => {
+    const oldSrc = img.getAttribute('src');
+    if (flip) { flip.remove(); flip = null; } // a new click finishes the last turn
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = nextSrc; return; }
+
+    const loader = new Image();
+    loader.src = nextSrc;
+    const ready = loader.decode ? loader.decode().catch(() => {}) : Promise.resolve();
+    ready.then(() => {
+      const bg = (src) => `url("${src}")`;
+      const forward = direction > 0;
+      const layer = makeEl('div', 'flip');
+      const still = makeEl('div', 'half ' + (forward ? 'l' : 'r')); // the half that stays
+      still.style.backgroundImage = bg(oldSrc);
+      const leaf = makeEl('div', 'leaf ' + (forward ? 'fwd' : 'back'));
+      const front = makeEl('div', 'face a ' + (forward ? 'pr' : 'pl')); // old page
+      front.style.backgroundImage = bg(oldSrc);
+      const back = makeEl('div', 'face b ' + (forward ? 'pl' : 'pr')); // new page
+      back.style.backgroundImage = bg(nextSrc);
+      leaf.append(front, back);
+      layer.append(still, leaf);
+      book.appendChild(layer);
+      flip = layer;
+      img.src = nextSrc; // the new spread lies underneath
+      void leaf.offsetWidth; // start the turn on the next frame
+      leaf.style.transform = `rotateY(${forward ? -180 : 180}deg)`;
+      leaf.addEventListener('transitionend', () => {
+        layer.remove();
+        if (flip === layer) flip = null;
+      }, { once: true });
+    });
   };
 
   if (spreads.length > 1) {
