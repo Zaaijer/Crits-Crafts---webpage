@@ -554,9 +554,14 @@ function renderLookInside(product) {
   show('look');
 }
 
-// Placeholder entries (marked "placeholder": true in products.json) only show
-// when the address ends in &preview=1, so unconfirmed text never goes live.
-const PREVIEW = new URLSearchParams(location.search).has('preview');
+// Placeholder entries (marked "placeholder": true in products.json) show while
+// you work: on your own computer (Live Preview runs on localhost / 127.0.0.1),
+// on Netlify preview links (their address contains "--"), or with &preview=1
+// in the address. On the real live site they stay hidden, so unconfirmed text
+// never reaches visitors.
+const PREVIEW = new URLSearchParams(location.search).has('preview')
+  || ['localhost', '127.0.0.1', ''].includes(location.hostname)
+  || location.hostname.includes('--');
 const live = (items) => (items || []).filter(item => PREVIEW || !item.placeholder);
 
 // From other tables: quotes from DMs who ran the adventure, as three cards.
