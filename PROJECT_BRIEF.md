@@ -8,7 +8,7 @@ A solo project by someone with UX design experience who is new to coding. Not ai
 
 ## Design direction: "Candlelit craft" (redesign, December 2026)
 The full design lives on the "Candlelit craft" design canvas in the Crits & Crafts Claude Project, with a written handoff in the project doc *Website design direction: Candlelit craft*. In short:
-- **Brand:** a Creator brand first (hand-made, artists named and credited, the craft visible), with a Magician side (immersive, candlelit, one shared world called Vellorin). Essence: *Immersive. Crafted. Complete.*
+- **Brand:** a Creator brand first (hand-made, artists named and credited, the craft visible), with a Magician side (immersive, candlelit, one shared world called Vertellen). Essence: *Immersive. Crafted. Complete.*
 - **Palette:** warm near-black `--ink #15110D`, paper `--page #F2EFE9`, one gold accent `--gold #D9A441` (on dark only), antique gold `--antique #7A5A1E` for gold text on light backgrounds. Each adventure has its own accent, backdrop tint and text color, set in `data/products.json` under `colors`.
 - **Type:** Fraunces (serif) tells the story: headlines, read-aloud text. Barlow (sans) gives the structure: labels, buttons, prices. Both self-hosted in `fonts/` (no Google Fonts requests). Headlines in sentence case.
 - **Rhythm:** sections alternate dark and light.

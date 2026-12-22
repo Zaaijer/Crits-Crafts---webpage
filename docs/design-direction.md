@@ -41,7 +41,7 @@ Sections alternate dark and light:
 2. **The adventures (light):** "Pick your next night." with the upright sword. Three identical cards built from the data: a 3D book in front of the adventure's tint, a light label overlapping it (genre tag, levels, title, one-line hook, artist line, price or "Get notified", round arrow). Hover: the book turns and lifts, the label rises, the arrow fills; text doesn't change. On phones the cards turn sideways (book left, text right) so all three fit on about one screen. "See all adventures" sits centered under the cards.
 3. **How we make them (dark):** "Every illustration starts as a sketch." with a draggable before/after slider (sketch vs finished art). Both images are still placeholders.
 4. **About us (light):** photo placeholder, "Two players who want your table to remember the night.", the body text, the signature and the artists (Rio, Luka Kunakh, Gabriela Isache).
-5. **One world, many stories (dark):** "Every adventure is a door into Vellorin." over a faded map.
+5. **One world, many stories (dark):** "Every adventure is a door into Vertellen." over a faded map.
 6. Divider, the closing band "Got a session to fill this week?", footer.
 
 ## Adventure page (`adventure.html?id=…`)

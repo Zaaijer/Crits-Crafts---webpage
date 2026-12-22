@@ -9,7 +9,7 @@ A copy of the parts of the brand platform and brand voice that matter when build
 - **Tagline:** "Table-ready stories that are worth telling."
 - **Elevator pitch:** Crits & Crafts makes ready-to-run D&D adventures for passionate DMs. Engaging stories and complete experiences, human-crafted by two players who love to play.
 - **Team:** Jane (writing, story, social, photography) and Fabian (writing, visuals, layout, business). Both long-time players with a design background; Fabian has DMed for years.
-- **The shared world:** all adventures happen in one world, **Vellorin** (working name, not yet trademark-checked). Places so far: Amberfield (A Rotten Harvest), Luminspire (Murder on the Aurora Dawn), Grimstone Crossing (The Carnival of Forgotten Smiles).
+- **The shared world:** all adventures happen in one world, **Vertellen** (Dutch for "to tell"; not yet trademark-checked). Places so far: Amberfield (A Rotten Harvest), Luminspire (Murder on the Aurora Dawn), Grimstone Crossing (The Carnival of Forgotten Smiles).
 
 ## Values
 | Value | On the site this means |
