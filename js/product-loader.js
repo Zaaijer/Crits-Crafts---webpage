@@ -154,7 +154,15 @@ function initEditionSwitch(product) {
 
   // The switch already offers the softcover, so the checklist doesn't list it
   const softLine = document.querySelector('#checklist li.opt');
-  if (softLine) softLine.remove();
+  if (softLine) {
+    // The Softcover line only shows while the softcover is chosen. It takes the
+    // empty spot at the end of the list, so the box doesn't change height, and
+    // fades in or out with the switch (see .soft-in in product.css).
+    softLine.className = 'soft-in';
+    softLine.setAttribute('aria-hidden', 'true');
+    softLine.innerHTML = CHECK_SVG;
+    softLine.appendChild(makeEl('span', '', product.optionalExtra));
+  }
 
   let current = 'digital';
   const choose = (edition) => {
@@ -165,6 +173,7 @@ function initEditionSwitch(product) {
     radios.forEach(radio => { radio.checked = radio.value === edition; });
     switches.forEach(sw => sw.classList.toggle('soft', soft));
     document.body.classList.toggle('soft-chosen', soft);
+    if (softLine) softLine.setAttribute('aria-hidden', String(!soft));
     document.querySelectorAll('.ship-tag').forEach(tag => {
       tag.setAttribute('aria-hidden', String(!soft));
     });

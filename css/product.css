@@ -75,6 +75,10 @@
 .buy .incl li{display:flex;align-items:center;gap:8px}
 .buy .incl svg{flex:none}
 .buy .incl li.opt em{font-style:normal;color:var(--text-light-mute)}
+/* Softcover line: hidden with Digital, fades in when the softcover is chosen */
+.buy .incl li.soft-in{opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+body.soft-chosen .buy .incl li.soft-in{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .1s,transform .35s ease .1s,visibility 0s}
+@media (prefers-reduced-motion:reduce){.buy .incl li.soft-in{transition:none !important;transform:none}}
 .buyrow{display:flex;align-items:flex-end;gap:20px}
 .buyrow .pb{flex:none;margin-bottom:5px}
 .buyrow .pb small{display:block;font-size:12px;color:var(--text-light-mute);margin-bottom:6px}
