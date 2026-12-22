@@ -434,13 +434,43 @@ function renderLookInside(product) {
       tab.setAttribute('role', 'tab');
       tab.appendChild(makeEl('small', '', spread.label));
       tab.appendChild(document.createTextNode(spread.title));
-      tab.addEventListener('click', () => showSpread(i));
+      tab.addEventListener('click', () => { cancelAutoTurn(); showSpread(i); });
       tabs.appendChild(tab);
     });
   } else {
     tabs.hidden = true;
   }
   showSpread(0);
+
+  // The section opens on the first spread. The first time the book is well in
+  // view, it waits a moment and then turns to the second spread by itself, once.
+  // Clicking a tab before that cancels it. The next spread is loaded in the
+  // background as the section comes near, so the turn doesn't have to wait.
+  let autoTurn = null;
+  let autoObserver = null;
+  const cancelAutoTurn = () => {
+    clearTimeout(autoTurn);
+    autoTurn = null;
+    if (autoObserver) { autoObserver.disconnect(); autoObserver = null; }
+  };
+  if (spreads.length > 1 && 'IntersectionObserver' in window) {
+    const preload = new IntersectionObserver((entries) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      preload.disconnect();
+      spreads.slice(1).forEach(spread => { new Image().src = spread.image; });
+    }, { rootMargin: '600px 0px' });
+    preload.observe(book);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      autoObserver = new IntersectionObserver((entries) => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        autoObserver.disconnect();
+        autoObserver = null;
+        autoTurn = setTimeout(() => { autoTurn = null; if (current === 0) showSpread(1); }, 900);
+      }, { threshold: 0.6 });
+      autoObserver.observe(book);
+    }
+  }
 
   // ----- the reader -----
   const reader = document.getElementById('reader');
@@ -486,7 +516,7 @@ function renderLookInside(product) {
     book.focus();
   };
 
-  book.addEventListener('click', open);
+  book.addEventListener('click', () => { cancelAutoTurn(); open(); });
   document.getElementById('reader-close').addEventListener('click', close);
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
