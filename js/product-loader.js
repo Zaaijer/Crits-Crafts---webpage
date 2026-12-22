@@ -338,38 +338,92 @@ function renderLookInside(product) {
 
   // Turns the page from the current spread to the next one, like a book:
   // forward, the right page turns over to the left; back, the left page turns
-  // over to the right. Visitors who prefer less motion get a plain swap.
+  // over to the right. The turning page is made of narrow strips hinged to each
+  // other; giving the outer strips a bit more angle than the inner ones bends
+  // the page into a curve, which straightens again as it lands. Each strip
+  // darkens a little as it tilts away. Reduced motion: a plain swap.
   let flip = null;
+  let flipFrame = null;
+  const STRIPS = 10, TURN_MS = 800, CURL = 38; // curl: extra degrees at the outer edge
   const turnPage = (nextSrc, direction) => {
     const oldSrc = img.getAttribute('src');
-    if (flip) { flip.remove(); flip = null; } // a new click finishes the last turn
+    if (flip) { cancelAnimationFrame(flipFrame); flip.remove(); flip = null; }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = nextSrc; return; }
 
     const loader = new Image();
     loader.src = nextSrc;
     const ready = loader.decode ? loader.decode().catch(() => {}) : Promise.resolve();
     ready.then(() => {
-      const bg = (src) => `url("${src}")`;
+      const W = img.clientWidth, H = img.clientHeight, half = W / 2, sw = half / STRIPS;
       const forward = direction > 0;
+      const size = `${W}px ${H}px`;
+      const face = (cls, src, x) => {
+        const el = makeEl('div', cls);
+        el.style.backgroundImage = `url("${src}")`;
+        el.style.backgroundSize = size;
+        el.style.backgroundPosition = `${-x}px 0`;
+        const shade = makeEl('span', 'sh');
+        el.appendChild(shade);
+        return [el, shade];
+      };
+
       const layer = makeEl('div', 'flip');
-      const still = makeEl('div', 'half ' + (forward ? 'l' : 'r')); // the half that stays
-      still.style.backgroundImage = bg(oldSrc);
-      const leaf = makeEl('div', 'leaf ' + (forward ? 'fwd' : 'back'));
-      const front = makeEl('div', 'face a ' + (forward ? 'pr' : 'pl')); // old page
-      front.style.backgroundImage = bg(oldSrc);
-      const back = makeEl('div', 'face b ' + (forward ? 'pl' : 'pr')); // new page
-      back.style.backgroundImage = bg(nextSrc);
-      leaf.append(front, back);
-      layer.append(still, leaf);
+      // the half of the old spread that doesn't move
+      const [still] = face('half ' + (forward ? 'l' : 'r'), oldSrc, forward ? 0 : half);
+      layer.appendChild(still);
+
+      // the turning page: strip 0 sits at the spine, each next strip hangs off the last
+      const strips = [];
+      let parent = layer;
+      for (let i = 0; i < STRIPS; i++) {
+        const strip = makeEl('div', 'strip');
+        strip.style.width = `${sw + 1}px`; // 1px overlap hides the seams between strips
+        if (forward) {
+          strip.style.left = i === 0 ? `${half}px` : `${sw}px`;
+          strip.style.transformOrigin = 'left center';
+        } else {
+          strip.style.left = i === 0 ? `${half - sw - 1}px` : `${-sw}px`;
+          strip.style.transformOrigin = 'right center';
+        }
+        // front: the old page at this spot; back: the new page where it lands
+        const frontX = forward ? half + i * sw : half - (i + 1) * sw - 1;
+        const backX = forward ? half - (i + 1) * sw - 1 : half + i * sw;
+        const [front, frontShade] = face('f', oldSrc, frontX);
+        const [back, backShade] = face('k', nextSrc, backX);
+        strip.append(front, back);
+        parent.appendChild(strip);
+        strips.push({ strip, frontShade, backShade });
+        parent = strip;
+      }
+
       book.appendChild(layer);
       flip = layer;
       img.src = nextSrc; // the new spread lies underneath
-      void leaf.offsetWidth; // start the turn on the next frame
-      leaf.style.transform = `rotateY(${forward ? -180 : 180}deg)`;
-      leaf.addEventListener('transitionend', () => {
-        layer.remove();
-        if (flip === layer) flip = null;
-      }, { once: true });
+
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const sign = forward ? -1 : 1;
+      const start = performance.now();
+      const step = (now) => {
+        const p = ease(Math.min(1, (now - start) / TURN_MS));
+        const base = 180 * p;
+        const curl = Math.sin(Math.PI * p) * CURL; // strongest halfway, flat at both ends
+        let before = 0;
+        strips.forEach(({ strip, frontShade, backShade }, i) => {
+          const angle = Math.max(0, Math.min(180, base + curl * (i / (STRIPS - 1) - 0.35)));
+          strip.style.transform = `rotateY(${sign * (angle - before)}deg)`;
+          before = angle;
+          const dark = Math.sin((angle * Math.PI) / 180) * 0.32;
+          frontShade.style.opacity = dark;
+          backShade.style.opacity = dark;
+        });
+        if (p < 1) {
+          flipFrame = requestAnimationFrame(step);
+        } else {
+          layer.remove();
+          if (flip === layer) flip = null;
+        }
+      };
+      flipFrame = requestAnimationFrame(step);
     });
   };
 

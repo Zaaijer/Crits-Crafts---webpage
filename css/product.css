@@ -323,25 +323,18 @@ nav.top{position:relative}
 .book:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 .book .read{position:absolute;z-index:4;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;background:rgba(21,17,13,.9);color:var(--text-light);font-family:var(--sans);font-size:14px;font-weight:500;padding:9px 14px;border-radius:4px;transition:background .2s}
 .book:hover .read{background:rgba(21,17,13,1)}
-/* Page flip between spreads: the old spread is cut into its two halves. One
-   half stays put, the other turns over the spine like a real page; its back
-   shows the matching half of the new spread, which already lies underneath. */
-.flip{position:absolute;inset:0;z-index:3;perspective:5000px;pointer-events:none;border-radius:2px;overflow:visible}
-.flip .half,.flip .face{position:absolute;top:0;bottom:0;background-size:200% 100%;background-repeat:no-repeat}
-.flip .half{width:50%}
-.flip .half.l{left:0;background-position:left center}
-.flip .half.r{left:50%;background-position:right center}
-.flip .leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.35,1)}
-.flip .leaf.fwd{left:50%;transform-origin:left center}
-.flip .leaf.back{left:0;transform-origin:right center}
-.flip .face{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flip .face.b{transform:rotateY(180deg)}
-.flip .face.pl{background-position:left center}
-.flip .face.pr{background-position:right center}
-/* a soft shadow on the turning page, strongest halfway through the turn */
-.flip .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 35%);opacity:0;animation:flip-shade .7s ease-in-out}
-.flip .face.pr::after,.flip .leaf.back .face.a::after{background:linear-gradient(270deg,rgba(0,0,0,.28),rgba(0,0,0,0) 35%)}
-@keyframes flip-shade{0%,100%{opacity:0}50%{opacity:1}}
+/* Page turn between spreads: the turning page is cut into narrow vertical
+   strips, each hinged to the one before it. Turning them by slightly
+   different angles makes the page curve like paper (see turnPage in
+   product-loader.js). One half of the old spread stays put underneath. */
+.flip{position:absolute;inset:0;z-index:3;perspective:5000px;pointer-events:none}
+.flip .half{position:absolute;top:0;bottom:0;width:50%;background-repeat:no-repeat}
+.flip .half.l{left:0}
+.flip .half.r{left:50%}
+.flip .strip{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.flip .strip > .f,.flip .strip > .k{position:absolute;inset:0;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .strip > .k{transform:rotateY(180deg)}
+.flip .sh{position:absolute;inset:0;background:#000;opacity:0}
 .look-foot{margin:30px 0 0;font-size:14px;color:var(--text-light-mute)}
 .look-foot b{color:var(--text-light-dim);font-weight:500}
 
