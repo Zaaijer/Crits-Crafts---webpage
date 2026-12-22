@@ -118,6 +118,38 @@
   </div>
 </section>
 
+<!-- Look inside: real spreads from the module, one at a time, with tabs.
+     Click a spread to read it full size (on phones: one page at a time). -->
+<section class="look" id="look" hidden>
+  <div class="wrap">
+    <div class="look-head">
+      <div>
+        <div class="eyh"><span class="eyebrow">Look inside</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+        <h2 data-field="look-heading"></h2>
+        <p class="look-text" data-field="look-text"></p>
+      </div>
+      <div class="look-tabs" role="tablist" aria-label="Spreads" id="look-tabs"></div>
+    </div>
+    <button type="button" class="book" id="look-book" aria-label="Read this spread full size">
+      <img id="look-img" alt="">
+      <span class="read"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Read full size</span>
+    </button>
+    <p class="look-foot"><b id="look-caption"></b> · pages <span id="look-pages"></span></p>
+  </div>
+</section>
+
+<!-- Full-size reader for the spreads -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Look inside" hidden>
+  <div class="reader-top">
+    <div class="reader-cap"><b id="reader-label"></b><span id="reader-title"></span></div>
+    <button type="button" class="circ" id="reader-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="reader-stage" id="reader-stage"><img id="reader-img" alt=""></div>
+  <button type="button" class="circ reader-prev" id="reader-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="circ reader-next" id="reader-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="reader-hint" id="reader-hint" aria-live="polite"></p>
+</div>
+
 <!-- One location, shown large -->
 <section class="spot" id="spot" hidden>
   <div class="bg"></div><div class="shade" id="spot-image"></div>

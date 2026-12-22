@@ -306,6 +306,127 @@ function renderSpotlight(product) {
   show('spot');
 }
 
+// Look inside: real spreads from the module. Tabs switch the spread shown;
+// clicking it opens a full-size reader. On desktop the reader shows whole
+// spreads; on phones (under 700px) it shows one page at a time, so the text
+// is big enough to read, and you swipe or tap the arrows to turn the page.
+function renderLookInside(product) {
+  const look = product.lookInside;
+  if (!look || !look.spreads || !look.spreads.length) return;
+  const spreads = look.spreads;
+
+  setField('look-heading', look.heading);
+  setField('look-text', look.text);
+
+  const tabs = document.getElementById('look-tabs');
+  const book = document.getElementById('look-book');
+  const img = document.getElementById('look-img');
+  let current = 0;
+
+  const showSpread = (i) => {
+    current = i;
+    tabs.querySelectorAll('button').forEach((tab, n) => tab.setAttribute('aria-selected', String(n === i)));
+    const spread = spreads[i];
+    document.getElementById('look-caption').textContent = spread.caption;
+    document.getElementById('look-pages').textContent = spread.pages;
+    img.alt = `${spread.caption}, pages ${spread.pages} of the module`;
+    if (img.getAttribute('src') === spread.image) return;
+    if (!img.getAttribute('src')) { img.src = spread.image; return; }
+    img.classList.add('swap'); // fade out, swap, fade back in
+    setTimeout(() => {
+      img.src = spread.image;
+      img.onload = () => img.classList.remove('swap');
+    }, 200);
+  };
+
+  if (spreads.length > 1) {
+    spreads.forEach((spread, i) => {
+      const tab = makeEl('button');
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.appendChild(makeEl('small', '', spread.label));
+      tab.appendChild(document.createTextNode(spread.title));
+      tab.addEventListener('click', () => showSpread(i));
+      tabs.appendChild(tab);
+    });
+  } else {
+    tabs.hidden = true;
+  }
+  showSpread(0);
+
+  // ----- the reader -----
+  const reader = document.getElementById('reader');
+  const stage = document.getElementById('reader-stage');
+  const readerImg = document.getElementById('reader-img');
+  const prev = document.getElementById('reader-prev');
+  const next = document.getElementById('reader-next');
+  const hint = document.getElementById('reader-hint');
+  const phone = () => window.matchMedia('(max-width: 700px)').matches;
+  let position = 0; // desktop: spread number; phone: page number (2 per spread)
+
+  const draw = () => {
+    const onPhone = phone();
+    const total = onPhone ? spreads.length * 2 : spreads.length;
+    const spread = spreads[onPhone ? Math.floor(position / 2) : position];
+    if (readerImg.getAttribute('src') !== spread.image) readerImg.src = spread.image;
+    readerImg.alt = `${spread.caption}, pages ${spread.pages} of the module`;
+    stage.classList.toggle('page', onPhone);
+    stage.classList.toggle('right', onPhone && position % 2 === 1);
+    document.getElementById('reader-label').textContent = spread.label;
+    document.getElementById('reader-title').textContent = `${spread.caption} · pages ${spread.pages}`;
+    prev.disabled = position === 0;
+    next.disabled = position === total - 1;
+    hint.textContent = onPhone
+      ? `Page ${position + 1} of ${total} · swipe to turn the page`
+      : `${position + 1} of ${total} · Esc to close · arrow keys to turn the page`;
+  };
+  const go = (step) => {
+    const total = phone() ? spreads.length * 2 : spreads.length;
+    position = Math.max(0, Math.min(total - 1, position + step));
+    draw();
+  };
+  const open = () => {
+    position = phone() ? current * 2 : current;
+    reader.hidden = false;
+    document.body.classList.add('reader-open');
+    draw();
+    document.getElementById('reader-close').focus();
+  };
+  const close = () => {
+    reader.hidden = true;
+    document.body.classList.remove('reader-open');
+    book.focus();
+  };
+
+  book.addEventListener('click', open);
+  document.getElementById('reader-close').addEventListener('click', close);
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  reader.addEventListener('click', (e) => { if (e.target === reader || e.target === stage) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (reader.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'Tab') { // keep keyboard focus inside the reader
+      const items = [...reader.querySelectorAll('button:not([disabled])')];
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  let startX = null; // swipe on phones
+  stage.addEventListener('touchstart', (e) => { if (e.touches.length === 1) startX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+
+  show('look');
+}
+
 // Battle maps: one map in eight versions (dawn or night, gridless or gridded,
 // interior or exterior). Each switch fades the map to the matching image.
 // The first time the map is well in view, it shows each switch once (night,
@@ -484,6 +605,7 @@ async function initProductPage() {
   renderNight(product);
   renderArtist(product);
   renderBox(product);
+  renderLookInside(product);
   if (!renderBattleMap(product)) renderSpotlight(product);
   renderCast(product);
   renderPeople(product);

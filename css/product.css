@@ -266,15 +266,15 @@ nav.top{position:relative}
    top. The panel in the corner has three two-way switches. */
 .maps{padding:112px 0;background:#0E0B08}
 .maps-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:64px;align-items:center}
-.maps .eyh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.maps .eyh .eyebrow{margin:0}
-.maps .orn-h{display:inline-flex;align-items:center;flex:none}
-.maps .orn-h i{display:block;flex:none;box-sizing:border-box}
-.maps .orn-h .d{width:4px;height:4px;border-radius:50%;background:var(--gold)}
-.maps .orn-h .l,.maps .orn-h .b{height:1.5px;background:var(--gold);opacity:.7}
-.maps .orn-h .l{width:12px;margin:0 2px 0 3px}
-.maps .orn-h .b{width:44px;margin-left:2px}
-.maps .orn-h .r{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}
+.eyh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.eyh .eyebrow{margin:0}
+.orn-h{display:inline-flex;align-items:center;flex:none}
+.orn-h i{display:block;flex:none;box-sizing:border-box}
+.orn-h .d{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.orn-h .l,.orn-h .b{height:1.5px;background:var(--gold);opacity:.7}
+.orn-h .l{width:12px;margin:0 2px 0 3px}
+.orn-h .b{width:44px;margin-left:2px}
+.orn-h .r{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}
 .maps h2{font-size:44px;line-height:1.12;margin:0;text-wrap:balance}
 .maps-text{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:16px 0 0}
 .maps-specs{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:15px;color:var(--text-light-dim)}
@@ -301,3 +301,62 @@ nav.top{position:relative}
   .sw button{min-height:40px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.map-stage img,.sw .th,.sw button{transition:none}}
+
+/* --- Look inside ----------------------------------------------------------
+   One real spread at a time, shown as an open book. Tabs switch spreads;
+   clicking opens the reader. */
+.look{padding:112px 0;background:var(--ink)}
+.look-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
+.look h2{font-size:44px;line-height:1.12;margin:0;text-wrap:balance}
+.look-text{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:16px 0 0;max-width:560px}
+.look-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);flex:none}
+.look-tabs button{all:unset;cursor:pointer;padding:0 0 14px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--text-light-mute);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .25s,border-color .25s}
+.look-tabs button small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.look-tabs button[aria-selected="true"]{color:var(--text-light);border-color:var(--gold)}
+.look-tabs button[aria-selected="true"] small{color:var(--gold)}
+.look-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.book{all:unset;display:block;position:relative;width:100%;cursor:zoom-in}
+.book img{display:block;width:100%;height:auto;aspect-ratio:2598/1674;border-radius:2px;position:relative;z-index:2;box-shadow:0 30px 70px rgba(0,0,0,.6);transition:opacity .35s ease}
+.book img.swap{opacity:0}
+.book::before,.book::after{content:"";position:absolute;left:6px;right:6px;bottom:-5px;height:12px;background:#d9d0c1;border-radius:0 0 3px 3px;z-index:1}
+.book::after{left:12px;right:12px;bottom:-10px;background:#bfb5a5;z-index:0}
+.book:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.book .read{position:absolute;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;background:rgba(21,17,13,.9);color:var(--text-light);font-family:var(--sans);font-size:14px;font-weight:500;padding:9px 14px;border-radius:4px;transition:background .2s}
+.book:hover .read{background:rgba(21,17,13,1)}
+.look-foot{margin:30px 0 0;font-size:14px;color:var(--text-light-mute)}
+.look-foot b{color:var(--text-light-dim);font-weight:500}
+
+/* Reader (full size) */
+.reader{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.96);display:flex;align-items:center;justify-content:center}
+.reader[hidden]{display:none}
+.reader-top{position:absolute;top:20px;left:32px;right:32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.reader-cap b{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.reader-cap span{font-size:15px;color:var(--text-light-dim)}
+.circ{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,239,233,.3);display:flex;align-items:center;justify-content:center;background:rgba(21,17,13,.6);color:var(--text-light);flex:none}
+.circ:hover{border-color:var(--gold)}
+.circ:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.circ[disabled]{opacity:.3;cursor:default}
+.reader-stage{width:calc(100vw - 180px);height:calc(100vh - 170px);display:flex;align-items:center;justify-content:center}
+.reader-stage img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.reader-prev,.reader-next{position:absolute;top:50%;transform:translateY(-50%)}
+.reader-prev{left:24px}.reader-next{right:24px}
+.reader-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;margin:0;font-size:13px;color:var(--text-light-mute);pointer-events:none}
+body.reader-open{overflow:hidden}
+
+@media (max-width:700px){
+  .look{padding:72px 0}
+  .look-head{display:block;margin-bottom:28px}
+  .look h2{font-size:32px}
+  .look-tabs{margin-top:28px;gap:24px}
+  .book .read{right:10px;bottom:10px;font-size:13px;padding:7px 10px}
+  .reader-top{top:14px;left:16px;right:16px}
+  .reader-stage{width:100vw;height:calc(100vh - 150px);overflow:hidden}
+  /* one page at a time: show the left or right half of the spread */
+  .reader-stage.page{justify-content:flex-start}
+  .reader-stage.page img{max-width:none;max-height:none;height:auto;width:200vw;margin-left:0;transition:margin-left .3s ease}
+  .reader-stage.page.right img{margin-left:-100vw}
+  .reader-prev,.reader-next{top:auto;bottom:14px;transform:none}
+  .reader-prev{left:16px}.reader-next{right:16px}
+  .reader-hint{bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){.book img,.reader-stage.page img{transition:none}}

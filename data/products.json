@@ -152,6 +152,26 @@
         "A playlist to set the mood at the table"
       ]
     },
+    "lookInside": {
+      "heading": "Read a few pages first.",
+      "text": "Two spreads from the 40-page module, exactly as they're printed. Click a spread to read it full size.",
+      "spreads": [
+        {
+          "label": "Location",
+          "title": "Wendell's farm",
+          "caption": "Act 2: The Farmside",
+          "pages": "18 and 19",
+          "image": "Images/site/spreads/rotten-harvest-18-19.jpg"
+        },
+        {
+          "label": "Monster",
+          "title": "The Corrupted Harvest",
+          "caption": "The Corrupted Harvest",
+          "pages": "32 and 33",
+          "image": "Images/site/spreads/rotten-harvest-32-33.jpg"
+        }
+      ]
+    },
     "battleMap": {
       "heading": "Run it at dawn, or after dark.",
       "text": "The module includes various battle maps, available in different versions:",
