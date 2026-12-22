@@ -260,3 +260,44 @@ nav.top{position:relative}
 @media (prefers-reduced-motion:reduce){
   .seg .thumb,.seg label span,.ship-tag,.has-editions .pb,.has-editions .st-pb{transition:none !important}
 }
+
+/* --- Battle maps --------------------------------------------------------
+   One map in eight versions. Two images are stacked; the new one fades in on
+   top. The panel in the corner has three two-way switches. */
+.maps{padding:112px 0;background:#0E0B08}
+.maps-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:64px;align-items:center}
+.maps .eyh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.maps .eyh .eyebrow{margin:0}
+.maps .orn-h{display:inline-flex;align-items:center;flex:none}
+.maps .orn-h i{display:block;flex:none;box-sizing:border-box}
+.maps .orn-h .d{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.maps .orn-h .l,.maps .orn-h .b{height:1.5px;background:var(--gold);opacity:.7}
+.maps .orn-h .l{width:12px;margin:0 2px 0 3px}
+.maps .orn-h .b{width:44px;margin-left:2px}
+.maps .orn-h .r{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}
+.maps h2{font-size:44px;line-height:1.12;margin:0;text-wrap:balance}
+.maps-text{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:16px 0 0}
+.maps-specs{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:15px;color:var(--text-light-dim)}
+.maps-specs li{display:flex;gap:10px;align-items:center}
+.map{position:relative}
+.map-stage{position:relative;aspect-ratio:1400/982;border-radius:4px;overflow:hidden;background:#0E0B08;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.map-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}
+.map-stage img.on{opacity:1}
+.map-stage img.top{z-index:1}
+.map-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 78% 82% at 50% 50%,transparent 58%,rgba(14,11,8,.6) 100%)}
+.layers{position:absolute;z-index:3;right:16px;bottom:16px;width:252px;background:rgba(21,17,13,.88);border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:6px}
+.layers-t{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-light-mute);padding:2px 2px 4px}
+.sw{position:relative;display:flex;background:var(--ink);border:1px solid var(--line);border-radius:5px;padding:2px}
+.sw .th{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:3px;background:var(--ink-raised-2);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sw.b .th{transform:translateX(100%)}
+.sw button{all:unset;position:relative;z-index:1;flex:1;min-height:32px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text-light-mute);cursor:pointer;border-radius:3px;transition:color .25s}
+.sw button[aria-pressed="true"]{color:var(--text-light)}
+.sw button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media (max-width:700px){
+  .maps{padding:72px 0}
+  .maps-grid{grid-template-columns:1fr;gap:28px}
+  .maps h2{font-size:32px}
+  .layers{position:static;width:auto;margin-top:12px;gap:8px}
+  .sw button{min-height:40px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.map-stage img,.sw .th,.sw button{transition:none}}

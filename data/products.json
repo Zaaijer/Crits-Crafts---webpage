@@ -152,6 +152,28 @@
         "A playlist to set the mood at the table"
       ]
     },
+    "battleMap": {
+      "heading": "Run it at dawn, or after dark.",
+      "text": "The module includes various battle maps, available in different versions:",
+      "specs": [
+        "Dawn and night versions",
+        "Gridded and gridless",
+        "Interior and exterior",
+        "For your VTT or for print"
+      ],
+      "name": "The Festival Grounds",
+      "area": "market square",
+      "images": {
+        "gridless-dawn-int": "Images/site/maps/festival-grounds-gridless-dawn-int.jpg",
+        "gridless-dawn-roof": "Images/site/maps/festival-grounds-gridless-dawn-roof.jpg",
+        "gridless-night-int": "Images/site/maps/festival-grounds-gridless-night-int.jpg",
+        "gridless-night-roof": "Images/site/maps/festival-grounds-gridless-night-roof.jpg",
+        "gridded-dawn-int": "Images/site/maps/festival-grounds-gridded-dawn-int.jpg",
+        "gridded-dawn-roof": "Images/site/maps/festival-grounds-gridded-dawn-roof.jpg",
+        "gridded-night-int": "Images/site/maps/festival-grounds-gridded-night-int.jpg",
+        "gridded-night-roof": "Images/site/maps/festival-grounds-gridded-night-roof.jpg"
+      }
+    },
     "cast": {
       "moreCount": 6,
       "items": [

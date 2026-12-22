@@ -306,6 +306,91 @@ function renderSpotlight(product) {
   show('spot');
 }
 
+// Battle maps: one map in eight versions (dawn or night, gridless or gridded,
+// interior or exterior). Each switch fades the map to the matching image.
+// The first time the map is well in view, it shows each switch once (night,
+// then the grid, then the roofs). Clicking any switch stops that tour.
+// When an adventure has a battleMap, this section replaces the spotlight.
+function renderBattleMap(product) {
+  const bm = product.battleMap;
+  if (!bm || !bm.images) return false;
+
+  setField('maps-heading', bm.heading);
+  setField('maps-text', bm.text);
+  setField('maps-name', bm.name);
+  const specs = document.getElementById('maps-specs');
+  (bm.specs || []).forEach(text => {
+    const li = makeEl('li');
+    li.innerHTML = CHECK_SVG;
+    li.appendChild(makeEl('span', '', text));
+    specs.appendChild(li);
+  });
+
+  const stage = document.getElementById('map-stage');
+  const vignette = stage.querySelector('.map-vig');
+  const images = {};
+  Object.entries(bm.images).forEach(([key, src]) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.decoding = 'async';
+    stage.insertBefore(img, vignette);
+    images[key] = img;
+  });
+
+  const state = { time: 'dawn', grid: 'gridless', roof: 'int' };
+  const words = { dawn: 'at dawn', night: 'at night', gridless: 'without a grid', gridded: 'with a grid', int: 'with the interiors visible', roof: 'with the rooftops on' };
+  let shown = images['gridless-dawn-int'];
+  if (!shown) return false;
+  shown.classList.add('on');
+
+  const update = () => {
+    const next = images[`${state.grid}-${state.time}-${state.roof}`];
+    if (next && next !== shown) {
+      Object.values(images).forEach(img => img.classList.remove('top'));
+      next.classList.add('top', 'on'); // the new version fades in on top
+      const previous = shown;
+      shown = next;
+      setTimeout(() => { if (previous !== shown) previous.classList.remove('on'); }, 950);
+    }
+    document.querySelectorAll('#map .sw').forEach(sw => {
+      const value = state[sw.dataset.k];
+      sw.querySelectorAll('button').forEach((button, i) => {
+        const on = button.dataset.v === value;
+        button.setAttribute('aria-pressed', String(on));
+        if (on) sw.classList.toggle('b', i === 1); // slides the highlight
+      });
+    });
+    stage.setAttribute('aria-label', `${bm.name}${bm.area ? ', ' + bm.area : ''}: battle map ${words[state.time]}, ${words[state.grid]}, ${words[state.roof]}`);
+  };
+
+  let tour = [];
+  document.querySelectorAll('#map .sw button').forEach(button => {
+    button.addEventListener('click', () => {
+      tour.forEach(clearTimeout);
+      tour = [];
+      state[button.closest('.sw').dataset.k] = button.dataset.v;
+      update();
+    });
+  });
+  update();
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      [['time', 'night', 700], ['grid', 'gridded', 2100], ['roof', 'roof', 3500]].forEach(([k, v, ms]) => {
+        tour.push(setTimeout(() => { state[k] = v; update(); }, ms));
+      });
+    }, { threshold: 0.6 });
+    observer.observe(stage);
+  }
+
+  show('maps');
+  return true;
+}
+
 // NPCs & Monsters: the first character is shown large (the boss), then the
 // rest, then a "+N more" tile.
 function renderCast(product) {
@@ -399,7 +484,7 @@ async function initProductPage() {
   renderNight(product);
   renderArtist(product);
   renderBox(product);
-  renderSpotlight(product);
+  if (!renderBattleMap(product)) renderSpotlight(product);
   renderCast(product);
   renderPeople(product);
 
