@@ -217,3 +217,28 @@ nav.top{position:relative}
   .faq h2{font-size:30px}
   .faq-item summary{font-size:18px}
 }
+
+/* --- Bundle on hover ------------------------------------------------------
+   At rest the card shows only the book. On hover (or keyboard focus) the
+   book turns, a battle map and a handout slide out from behind it (tilted a
+   few degrees) and up to three tokens pop up beside it at loose, slightly
+   different positions and angles. Phones have no hover: book only. */
+.card.bundle .stage{overflow:hidden}
+.card .sheet{position:absolute;inset:0;border-radius:2px;background-size:cover;background-position:center;border:4px solid #efe6d4;box-shadow:0 10px 18px rgba(21,17,13,.18);transform:translateZ(-12px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s ease;pointer-events:none}
+.card .sheet.stand-in{filter:sepia(.55) saturate(.8) brightness(.95)}
+.card .sheet.handout{background:#f4ecdc;border-color:#f4ecdc;padding:16px 14px}
+.card .sheet.handout i{display:block;height:4px;margin:6px 0;background:rgba(90,63,24,.18);border-radius:2px}
+.card .sheet.handout i.h{height:7px;width:60%;background:rgba(122,42,23,.45);margin-bottom:12px}
+.card .sheet.handout i.w85{width:85%}.card .sheet.handout i.w70{width:70%}.card .sheet.handout i.w80{width:80%}
+.card .tk{position:absolute;bottom:-16px;width:38px;height:38px;border-radius:50%;background-size:260%;background-position:center;border:2.5px solid #b8893a;box-shadow:0 0 0 1.2px #5a3f18,0 6px 10px rgba(21,17,13,.28);opacity:0;transform:translateZ(14px) translateY(12px) scale(.85);transition:transform .45s cubic-bezier(.2,.8,.2,1.2),opacity .3s ease;pointer-events:none}
+.card .tk.t1{right:-80px}.card .tk.t2{right:-44px}.card .tk.t3{right:-8px}
+.card.bundle:hover .book,.card.bundle:focus-visible .book{transform:translateX(-22px) rotateY(-14deg) rotateX(2deg) translateY(-6px)}
+.card.bundle:hover .sheet,.card.bundle:focus-visible .sheet{opacity:1}
+.card.bundle:hover .sheet.map,.card.bundle:focus-visible .sheet.map{transform:translate(-58px,-4px) rotate(-3deg) translateZ(-16px)}
+.card.bundle:hover .sheet.handout,.card.bundle:focus-visible .sheet.handout{transform:translate(50px,-22px) rotate(2.5deg) translateZ(-26px);transition-delay:.05s}
+.card.bundle:hover .tk,.card.bundle:focus-visible .tk{opacity:1}
+.card.bundle:hover .tk.t1,.card.bundle:focus-visible .tk.t1{transform:translateZ(14px) translate(-12px,22px) rotate(-20deg) scale(.92);transition-delay:.12s}
+.card.bundle:hover .tk.t2,.card.bundle:focus-visible .tk.t2{transform:translateZ(15px) translate(-10px,-10px) rotate(16deg) scale(1.08);transition-delay:.18s}
+.card.bundle:hover .tk.t3,.card.bundle:focus-visible .tk.t3{transform:translateZ(16px) translate(-8px,8px) rotate(-10deg);transition-delay:.24s}
+@media (max-width:700px){.card .sheet,.card .tk{display:none}}
+@media (prefers-reduced-motion:reduce){.card .sheet,.card .tk{transition:none}}

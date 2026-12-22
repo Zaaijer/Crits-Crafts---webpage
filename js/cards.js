@@ -13,6 +13,10 @@
 //   status                        "available" shows the price,
 //                                 "remaster" shows "Get notified" and a
 //                                 grayed-out cover
+//   bundle                        what slides out from behind the book on
+//                                 hover: a battle map, a handout sheet and
+//                                 tokens. Anything marked "placeholder" only
+//                                 shows while you work (see CARD_PREVIEW).
 
 // The small round arrow at the end of each card. Written once here and
 // reused, so every card gets the exact same icon.
@@ -27,6 +31,42 @@ function makeEl(tag, className, text) {
   if (className) el.className = className;
   if (text !== undefined) el.textContent = text;
   return el;
+}
+
+// Placeholder bundle pieces show on your own computer (Live Preview runs on
+// localhost / 127.0.0.1), on Netlify preview links (address contains "--")
+// and with ?preview=1. On the real live site they stay hidden.
+const CARD_PREVIEW = new URLSearchParams(location.search).has('preview')
+  || ['localhost', '127.0.0.1', ''].includes(location.hostname)
+  || location.hostname.includes('--');
+const cardLive = (item) => item && (CARD_PREVIEW || !item.placeholder);
+
+// The bundle behind the book: a map and a handout sheet that slide out on
+// hover, and tokens that pop up beside the book (styles: .bundle in home.css).
+function addBundle(card, book, bundle) {
+  if (!bundle) return;
+  let pieces = 0;
+  if (bundle.handout) {
+    const sheet = makeEl('div', 'sheet handout');
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.innerHTML = '<i class="h"></i><i></i><i class="w85"></i><i></i><i class="w70"></i><i></i><i class="w80"></i>';
+    book.insertBefore(sheet, book.firstChild);
+    pieces++;
+  }
+  if (cardLive(bundle.map)) {
+    const map = makeEl('div', 'sheet map' + (bundle.map.placeholder ? ' stand-in' : ''));
+    map.style.backgroundImage = `url("${encodeURI(bundle.map.image)}")`;
+    book.insertBefore(map, book.firstChild);
+    pieces++;
+  }
+  (bundle.tokens || []).filter(cardLive).slice(0, 3).forEach((token, i) => {
+    const tk = makeEl('div', `tk t${i + 1}`);
+    tk.style.backgroundImage = `url("${encodeURI(token.image)}")`;
+    if (token.position) tk.style.backgroundPosition = token.position;
+    book.appendChild(tk);
+    pieces++;
+  });
+  if (pieces) card.classList.add('bundle');
 }
 
 function buildAdventureCard(slug, product) {
@@ -57,6 +97,7 @@ function buildAdventureCard(slug, product) {
   coverText.appendChild(makeEl('span', 'ct', product.title));
   coverText.appendChild(makeEl('span', 'cs', 'D&D 5E one-shot'));
   book.appendChild(coverText);
+  addBundle(card, book, product.bundle);
   stage.appendChild(book);
   card.appendChild(stage);
 

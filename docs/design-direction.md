@@ -74,3 +74,7 @@ Same cards as the front page in a grid, a search field, one filter button per ge
 - A checkout link for A Rotten Harvest; whether Murder on the Aurora Dawn stays on sale while it's being remastered.
 - Where softcover shipping costs are shown to buyers.
 - Unverified numbers: levels, player counts, session lengths, the €15 web price, the "+6 more" count; the night profile bars are estimates.
+
+### Adventure cards: bundle on hover (built)
+At rest a card shows only the book. On hover or keyboard focus the book turns, a battle map and a handout slide out from behind it (map -3°, handout 2.5°: the "subtle" intensity) and three tokens pop up beside it at loose, varied positions (-20°, 16°, -10°, the middle token slightly larger: the "loose" intensity). They come out one after another with a short delay. Phones: book only.
+Data: `bundle` in `data/products.json` (`map`, `handout`, `tokens`). Items with `"placeholder": true` only show locally and on Netlify previews. Right now the tokens for all titles and the maps for Aurora Dawn and Carnival are stand-ins cut from key art; A Rotten Harvest uses its real Festival Grounds map.

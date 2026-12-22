@@ -43,3 +43,6 @@ The full design lives on the "Candlelit craft" design canvas in the Crits & Craf
 ## Workflow context
 - Tracked in Git and pushed to GitHub with a normal add/commit/push loop. The redesign lives on the `Redesign-Crits-&-Crafts` branch until it's merged into `main`.
 - VS Code + Live Server for local preview.
+
+## Card bundle (js/cards.js, css/home.css)
+`addBundle()` in js/cards.js adds the map, handout and tokens from each adventure's `bundle` field. The hover positions are in the "Bundle on hover" block at the end of css/home.css. Placeholder pieces follow the same preview rule as reviews (`CARD_PREVIEW`). To use real tokens, replace the token `image` paths and remove `"placeholder": true`.

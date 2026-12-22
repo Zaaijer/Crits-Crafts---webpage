@@ -84,6 +84,15 @@
     "shortHook": "A harvest festival, a missing farmer and a pumpkin that should never have grown that big.",
     "artistLine": "Art by Luka Kunakh",
     "coverImage": "Images/site/rotten-harvest-key-art.jpg",
+    "bundle": {
+      "map": { "image": "Images/site/maps/festival-grounds-gridded-dawn-int.jpg" },
+      "handout": true,
+      "tokens": [
+        { "image": "Images/site/rotten-harvest-key-art.jpg", "position": "30% 25%", "placeholder": true },
+        { "image": "Images/site/rotten-harvest-key-art.jpg", "position": "62% 40%", "placeholder": true },
+        { "image": "Images/site/rotten-harvest-key-art.jpg", "position": "45% 70%", "placeholder": true }
+      ]
+    },
     "keyArt": "Images/A Rotten Harvest/Cover_image-Harvest.webp",
     "keyArtMirrored": true,
     "tags": [
@@ -377,6 +386,15 @@
     "shortHook": "A locked-room killing aboard an airship, three days from port.",
     "artistLine": "New art coming",
     "coverImage": "Images/site/aurora-dawn-key-art.jpg",
+    "bundle": {
+      "map": { "image": "Images/site/aurora-dawn-key-art.jpg", "placeholder": true },
+      "handout": true,
+      "tokens": [
+        { "image": "Images/site/aurora-dawn-key-art.jpg", "position": "55% 30%", "placeholder": true },
+        { "image": "Images/site/aurora-dawn-key-art.jpg", "position": "70% 45%", "placeholder": true },
+        { "image": "Images/site/aurora-dawn-key-art.jpg", "position": "40% 60%", "placeholder": true }
+      ]
+    },
     "keyArt": "Images/site/aurora-dawn-key-art.jpg",
     "tags": [
       "D&D 5E",
@@ -468,6 +486,15 @@
     "shortHook": "Every reflection in the hall of mirrors smiles back a little too wide.",
     "artistLine": "New art by Rio",
     "coverImage": "Images/site/carnival-key-art.jpg",
+    "bundle": {
+      "map": { "image": "Images/site/carnival-key-art.jpg", "placeholder": true },
+      "handout": true,
+      "tokens": [
+        { "image": "Images/site/carnival-key-art.jpg", "position": "45% 25%", "placeholder": true },
+        { "image": "Images/site/carnival-key-art.jpg", "position": "58% 30%", "placeholder": true },
+        { "image": "Images/site/carnival-key-art.jpg", "position": "30% 40%", "placeholder": true }
+      ]
+    },
     "keyArt": "Images/Carnival of Forgotten Smiles/Key_art-Forgotten.jpg",
     "tags": [
       "D&D 5E",
