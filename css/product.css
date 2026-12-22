@@ -376,3 +376,47 @@ body.reader-open{overflow:hidden}
   .reader-hint{bottom:28px}
 }
 @media (prefers-reduced-motion:reduce){.book img,.reader-stage.page img{transition:none}}
+
+/* --- From other tables (DM quotes) --------------------------------------- */
+.reviews{padding:112px 0}
+.reviews .orn-h .d,.reviews .orn-h .l,.reviews .orn-h .b{background:var(--antique)}
+.reviews .orn-h .r{border-color:var(--antique)}
+.reviews h2{font-size:44px;line-height:1.12;margin:0;text-wrap:balance}
+.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.rv-card{margin:0;background:#FBF8F3;border:1px solid var(--line-dark);border-radius:6px;padding:32px 30px 28px;display:flex;flex-direction:column}
+.rv-card blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.5;color:var(--text-dark);flex:1}
+.rv-card figcaption{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-dark)}
+.rv-card figcaption b{display:block;font-size:15px;font-weight:600;color:var(--text-dark)}
+.rv-card figcaption span{font-size:13px;color:var(--text-dark-dim,#6B6258)}
+.rv-note{margin:28px 0 0;font-size:13px;color:var(--text-dark-dim,#6B6258)}
+
+/* --- Before you buy (FAQ) ------------------------------------------------ */
+.faqs{padding:112px 0;background:var(--ink)}
+.faq-grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:80px;align-items:start}
+.faqs h2{font-size:44px;line-height:1.12;margin:0;text-wrap:balance}
+.faq-ask{margin:28px 0 0;font-size:16px;line-height:1.6;color:var(--text-light-dim)}
+.faq-ask a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-q{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--text-light)}
+.acc-q:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.acc-tog{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(217,164,65,.5);display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
+.acc-tog svg .v{transition:opacity .25s}
+.acc-q[aria-expanded="true"] .acc-tog svg .v{opacity:0}
+.acc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc-item.open .acc-a{grid-template-rows:1fr}
+.acc-a > div{overflow:hidden}
+.acc-a p{margin:0;padding:0 60px 26px 0;font-size:16px;line-height:1.65;color:var(--text-light-dim)}
+
+@media (max-width:700px){
+  .reviews,.faqs{padding:72px 0}
+  .reviews h2,.faqs h2{font-size:32px}
+  .rv-grid{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .rv-card{padding:26px 24px 22px}
+  .rv-card blockquote{font-size:19px}
+  .faq-grid{grid-template-columns:1fr;gap:32px}
+  .faq-ask{margin-top:16px}
+  .acc-q{font-size:18px;padding:20px 0}
+  .acc-a p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){.acc-a,.acc-tog svg .v{transition:none}}

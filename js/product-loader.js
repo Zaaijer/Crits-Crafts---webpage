@@ -554,6 +554,73 @@ function renderLookInside(product) {
   show('look');
 }
 
+// Placeholder entries (marked "placeholder": true in products.json) only show
+// when the address ends in &preview=1, so unconfirmed text never goes live.
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+const live = (items) => (items || []).filter(item => PREVIEW || !item.placeholder);
+
+// From other tables: quotes from DMs who ran the adventure, as three cards.
+function renderReviews(product) {
+  const reviews = product.reviews;
+  const items = live(reviews && reviews.items);
+  if (!items.length) return;
+  setField('reviews-heading', reviews.heading);
+  setField('reviews-note', reviews.note);
+  const grid = document.getElementById('reviews-grid');
+  items.forEach(item => {
+    const card = makeEl('figure', 'rv-card');
+    card.appendChild(makeEl('blockquote', '', item.quote));
+    const who = makeEl('figcaption');
+    who.appendChild(makeEl('b', '', item.name));
+    if (item.detail) who.appendChild(makeEl('span', '', item.detail));
+    card.appendChild(who);
+    grid.appendChild(card);
+  });
+  show('reviews');
+}
+
+// Before you buy: questions with answers that open and close. The first one
+// starts open, so visitors see that the answers are real.
+function renderFaq(product) {
+  const faq = product.faq;
+  const items = live(faq && faq.items);
+  if (!items.length) return;
+  setField('faq-heading', faq.heading);
+  if (faq.askLink || PREVIEW) {
+    document.getElementById('faq-ask-link').href = faq.askLink || '#';
+    show('faq-ask');
+  }
+  const list = document.getElementById('faq-list');
+  const PLUS = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></svg>';
+  items.forEach((item, i) => {
+    const wrap = makeEl('div', 'acc-item' + (i === 0 ? ' open' : ''));
+    const button = makeEl('button', 'acc-q');
+    button.type = 'button';
+    button.id = `faq-q-${i}`;
+    button.setAttribute('aria-expanded', String(i === 0));
+    button.setAttribute('aria-controls', `faq-a-${i}`);
+    button.appendChild(makeEl('span', '', item.q));
+    const toggle = makeEl('span', 'acc-tog');
+    toggle.innerHTML = PLUS;
+    button.appendChild(toggle);
+    const answer = makeEl('div', 'acc-a');
+    answer.id = `faq-a-${i}`;
+    answer.setAttribute('role', 'region');
+    answer.setAttribute('aria-labelledby', button.id);
+    const inner = makeEl('div');
+    inner.appendChild(makeEl('p', '', item.a));
+    answer.appendChild(inner);
+    button.addEventListener('click', () => {
+      const open = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    });
+    wrap.append(button, answer);
+    list.appendChild(wrap);
+  });
+  show('faqs');
+}
+
 // Battle maps: one map in eight versions (dawn or night, gridless or gridded,
 // interior or exterior). Each switch fades the map to the matching image.
 // The first time the map is well in view, it shows each switch once (night,
@@ -733,9 +800,11 @@ async function initProductPage() {
   renderArtist(product);
   renderBox(product);
   renderLookInside(product);
+  renderReviews(product);
   if (!renderBattleMap(product)) renderSpotlight(product);
   renderCast(product);
   renderPeople(product);
+  renderFaq(product);
 
   document.getElementById('product-content').hidden = false;
   initStickyBar(product);

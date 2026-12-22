@@ -156,6 +156,17 @@
   <div class="inner wrap"><span class="eyebrow" data-field="spot-label"></span><h2 data-field="spot-name"></h2><p data-field="spot-desc"></p><p class="credit" id="spot-credit" style="margin-top:14px" hidden>Art by <b data-field="artist-name"></b></p></div>
 </section>
 
+<!-- From other tables: quotes from DMs who ran it. Entries marked
+     "placeholder" in products.json only show with ?preview=1 in the address. -->
+<section class="light reviews" id="reviews" hidden>
+  <div class="wrap">
+    <div class="eyh"><span class="eyebrow">From other tables</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+    <h2 data-field="reviews-heading"></h2>
+    <div class="rv-grid" id="reviews-grid"></div>
+    <p class="rv-note" data-field="reviews-note"></p>
+  </div>
+</section>
+
 <!-- Battle maps: one map in eight versions (time of day x grid x roofs).
      Shown instead of the location spotlight when the adventure has a battleMap. -->
 <section class="maps" id="maps" hidden>
@@ -205,6 +216,19 @@
 <div class="sticky"><div class="wrap"><span class="t"><span data-field="title"></span> <span class="st-sub" style="color:var(--text-light-mute);font-family:var(--sans);font-size:15px" data-field="sticky-line"></span></span><span class="st-buy" style="display:flex;gap:18px;align-items:center"><span class="seg sm" id="edition-switch-sticky" role="radiogroup" aria-label="Edition" hidden><span class="thumb" aria-hidden="true"></span><label><input type="radio" name="edition-sticky" value="digital" checked><span>Digital</span></label><label><input type="radio" name="edition-sticky" value="softcover"><span>+ Softcover</span></label></span><span class="st-pb"><span class="st-price" style="font-family:var(--serif);font-size:24px" data-field="price"></span><span class="ship-tag" aria-hidden="true">+ shipping</span></span><a href="#" class="btn btn-gold" id="buy-sticky">Get the adventure</a></span></div></div>
 
 </div>
+
+<!-- Before you buy: questions DMs ask. Answers marked "placeholder" only
+     show with ?preview=1 in the address. -->
+<section class="faqs" id="faqs" hidden>
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyh"><span class="eyebrow">Before you buy</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2 data-field="faq-heading"></h2>
+      <p class="faq-ask" id="faq-ask" hidden>Something else? We reply to every message. <a id="faq-ask-link" href="#">Ask us</a></p>
+    </div>
+    <div class="acc" id="faq-list"></div>
+  </div>
+</section>
 
 <footer><div class="wrap">
   <div class="grid">

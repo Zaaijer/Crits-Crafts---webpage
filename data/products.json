@@ -172,6 +172,54 @@
         }
       ]
     },
+    "reviews": {
+      "heading": "What DMs said after running it.",
+      "note": "Shared with permission, in their own words.",
+      "items": [
+        {
+          "quote": "[Quote about a moment at the table: what the players did when the pumpkin split open on the judging stage. Two sentences.]",
+          "name": "[Name]",
+          "detail": "Ran it for [4] players · Kickstarter backer",
+          "placeholder": true
+        },
+        {
+          "quote": "[Quote about prep: how long it took to get ready, or how easy it was to run straight from the page.]",
+          "name": "[Name]",
+          "detail": "Ran it on [Foundry VTT]",
+          "placeholder": true
+        },
+        {
+          "quote": "[Quote about the art, the battle maps or the playlist.]",
+          "name": "[Name]",
+          "detail": "Ran it for [5] players · [Reddit]",
+          "placeholder": true
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Questions DMs ask us.",
+      "askLink": "",
+      "items": [
+        {
+          "q": "Can I run it for 5 players, or at a higher level?",
+          "a": "It's written for levels 1 to 4, and the final fight already changes with your party's level. For a fifth player, use the module's own advice for a fight that runs too easy: let one more Bitterskin break away."
+        },
+        {
+          "q": "Does it work on Roll20 or Foundry?",
+          "a": "Yes. Every battle map and token is a high-resolution image, so you can import them into Roll20, Foundry or any other VTT, or print them for an in-person table."
+        },
+        {
+          "q": "Is it for the 2014 or the 2024 rules?",
+          "a": "[Which rules the stat blocks follow, and whether they work with both.]",
+          "placeholder": true
+        },
+        {
+          "q": "What does shipping cost for the softcover?",
+          "a": "[How shipping is calculated, with typical costs for the US and the EU.]",
+          "placeholder": true
+        }
+      ]
+    },
     "battleMap": {
       "heading": "Run it at dawn, or after dark.",
       "text": "The module includes various battle maps, available in different versions:",
