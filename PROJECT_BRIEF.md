@@ -12,7 +12,7 @@ The full design lives on the "Candlelit craft" design canvas in the Crits & Craf
 - **Palette:** warm near-black `--ink #15110D`, paper `--page #F2EFE9`, one gold accent `--gold #D9A441` (on dark only), antique gold `--antique #7A5A1E` for gold text on light backgrounds. Each adventure has its own accent, backdrop tint and text color, set in `data/products.json` under `colors`.
 - **Type:** Fraunces (serif) tells the story: headlines, read-aloud text. Barlow (sans) gives the structure: labels, buttons, prices. Both self-hosted in `fonts/` (no Google Fonts requests). Headlines in sentence case.
 - **Rhythm:** sections alternate dark and light.
-- **Ornaments:** a minimal abstract sword (dot = pommel, line, ring = guard, line = blade) used upright next to section titles and on its side next to labels; the rapier divider between sections; a fading line with a hollow diamond on top of the buy box. Keep them minimal; don't add decoration back.
+- **Ornaments:** a minimal abstract sword (dot = pommel, line, ring = guard, line = blade) used upright next to section titles and on its side next to labels; the rapier divider between sections; a fading line with a centered ring, grips and dots (the divider's pieces) on top of the buy box. Keep them minimal; don't add decoration back.
 - **Never:** colored top stripes on cards (reads as AI-made UI), em dashes in copy, "no AI" claims for a title before all of its art is human-made.
 
 ## How the site is put together

@@ -28,7 +28,7 @@ Per adventure, in `data/products.json` → `colors`:
 ## Components and rules
 - **Sword ornament** (abstract sword: dot = pommel, line, ring = guard, line = blade). Upright next to a section title, with the dot level with the label and the ring level with the heading (`.ttl` in `css/home.css`, used on "The adventures" and "All adventures"). On its side after a label: dot, short line, ring, longer line (`.orn-h`, used on "About us"). Straight lines, no fades.
 - **Rapier divider** between "One world, many stories" and the closing band.
-- **Buy box ornament:** a 2px line in the adventure's color along the top edge that fades out at both corners, with a hollow diamond flanked by two dots in the middle.
+- **Buy box ornament:** a 2px line in the adventure's color along the top edge that fades out at both corners, with the section divider's pieces centered on it: a hollow ring (the guard), short grip lines and a dot on each side. Everything uses `var(--world)`, so each adventure gets its own color.
 - **Tags:** outlined pills, small spaced capitals. Gold on dark (adventure page); the adventure's `onLight` color on light (cards).
 - **Round arrow button:** marks something clickable (cards, "Meet the artists"). Fills with the adventure's color on hover.
 - **Text over art:** always a dark gradient behind it.
