@@ -1,1 +1,46 @@
 /rotten-harvest   /rotten-harvest.html   200
+
+# Old image addresses (before 24 Dec 2026) point to the new WebP files,
+# so emails, ads or posts that link to an old image keep working.
+/Images/A%20Rotten%20Harvest/Amberfield%20Map.jpg   /images/rotten-harvest/amberfield-map-full.webp   301
+/Images/A%20Rotten%20Harvest/Cover_Concept_Lineup-01.webp   /images/rotten-harvest/cover-concept-01.webp   301
+/Images/A%20Rotten%20Harvest/Cover_Concept_Lineup-03.webp   /images/rotten-harvest/cover-concept-03.webp   301
+/Images/A%20Rotten%20Harvest/Cover_image-Harvest.webp   /images/rotten-harvest/cover-image.webp   301
+/Images/A%20Rotten%20Harvest/Festival_Girl.webp   /images/rotten-harvest/festival-girl.webp   301
+/Images/A%20Rotten%20Harvest/Kickstarter_Teaser.png   /images/rotten-harvest/kickstarter-teaser.webp   301
+/Images/A%20Rotten%20Harvest/Magical_Item_Cards-02-web.png   /images/rotten-harvest/magic-item-card-02.webp   301
+/Images/A%20Rotten%20Harvest/Magical_Item_Cards-03-web.png   /images/rotten-harvest/magic-item-card-03.webp   301
+/Images/A%20Rotten%20Harvest/Magical_Item_Cards-04-web.png   /images/rotten-harvest/magic-item-card-04.webp   301
+/Images/A%20Rotten%20Harvest/Mayor.png   /images/rotten-harvest/mayor.webp   301
+/Images/A%20Rotten%20Harvest/Mystery_guest.png   /images/rotten-harvest/mystery-guest.webp   301
+/Images/A%20Rotten%20Harvest/Paperback-Book-Mockup.png   /images/rotten-harvest/paperback-mockup.webp   301
+/Images/A%20Rotten%20Harvest/Pumpkin%20devourer.png   /images/rotten-harvest/pumpkin-devourer.webp   301
+/Images/A%20Rotten%20Harvest/Wendell.png   /images/rotten-harvest/wendell.webp   301
+/Images/Carnival%20of%20Forgotten%20Smiles/Cover_image-Forgotten.png   /images/carnival/cover-image.webp   301
+/Images/Carnival%20of%20Forgotten%20Smiles/Key_art-Forgotten.jpg   /images/carnival/key-art.webp   301
+/Images/Carnival%20of%20Forgotten%20Smiles/Key_art2-Forgotten.jpg   /images/carnival/key-art-2.webp   301
+/Images/Crits%26Crafts%20logo_White_Horizontal-04.png   /images/brand/crits-crafts-logo-white.png   301
+/Images/Crits%26Crafts%20logo.png   /images/brand/crits-crafts-logo.png   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/Battlemap-Aurora.png   /images/aurora-dawn/battlemap.webp   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/Bottom_Right-Aurora.png   /images/aurora-dawn/gallery-bottom-right.webp   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/Cover_image-Aurora.png   /images/aurora-dawn/cover-image.webp   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/Location-Aurora.png   /images/aurora-dawn/location.webp   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/NPC-Aurora.png   /images/aurora-dawn/npc.webp   301
+/Images/Murder%20on%20the%20Aurora%20Dawn/Top_Right-Aurora.png   /images/aurora-dawn/gallery-top-right.webp   301
+/Images/hero-art-zeppelin.png   /images/site/hero-art-zeppelin.webp   301
+/Images/site/amberfield-map.jpg   /images/site/amberfield-map.webp   301
+/Images/site/aurora-dawn-key-art.jpg   /images/site/aurora-dawn-key-art.webp   301
+/Images/site/carnival-key-art.jpg   /images/site/carnival-key-art.webp   301
+/Images/site/rotten-harvest-key-art.jpg   /images/site/rotten-harvest-key-art.webp   301
+/Images/site/rotten-harvest-package.png   /images/site/rotten-harvest-package.webp   301
+/Images/site/wendells-barn.webp   /images/site/wendells-barn.webp   301
+/Images/site/maps/festival-grounds-gridded-dawn-int.jpg   /images/site/maps/festival-grounds-gridded-dawn-int.webp   301
+/Images/site/maps/festival-grounds-gridded-dawn-roof.jpg   /images/site/maps/festival-grounds-gridded-dawn-roof.webp   301
+/Images/site/maps/festival-grounds-gridded-night-int.jpg   /images/site/maps/festival-grounds-gridded-night-int.webp   301
+/Images/site/maps/festival-grounds-gridded-night-roof.jpg   /images/site/maps/festival-grounds-gridded-night-roof.webp   301
+/Images/site/maps/festival-grounds-gridless-dawn-int.jpg   /images/site/maps/festival-grounds-gridless-dawn-int.webp   301
+/Images/site/maps/festival-grounds-gridless-dawn-roof.jpg   /images/site/maps/festival-grounds-gridless-dawn-roof.webp   301
+/Images/site/maps/festival-grounds-gridless-night-int.jpg   /images/site/maps/festival-grounds-gridless-night-int.webp   301
+/Images/site/maps/festival-grounds-gridless-night-roof.jpg   /images/site/maps/festival-grounds-gridless-night-roof.webp   301
+/Images/site/spreads/rotten-harvest-18-19.jpg   /images/site/spreads/rotten-harvest-18-19.webp   301
+/Images/site/spreads/rotten-harvest-34-35.jpg   /images/site/spreads/rotten-harvest-34-35.webp   301
