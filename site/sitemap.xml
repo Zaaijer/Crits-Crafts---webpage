@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- List of pages for search engines. Add a line when you add a page. Adventure pages come from data/products.json. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://critscrafts.com/</loc></url>
+  <url><loc>https://critscrafts.com/adventures.html</loc></url>
+  <url><loc>https://critscrafts.com/rotten-harvest</loc></url>
+  <url><loc>https://critscrafts.com/adventure.html?id=a-rotten-harvest</loc></url>
+  <url><loc>https://critscrafts.com/adventure.html?id=murder-on-the-aurora-dawn</loc></url>
+  <url><loc>https://critscrafts.com/adventure.html?id=the-carnival-of-forgotten-smiles</loc></url>
+</urlset>

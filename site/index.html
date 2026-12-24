@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  index.html — the front page.
+  Hand-written HTML, no framework and no build step. Styling comes from
+  css/base.css (shared by all pages) and css/home.css (this page).
+  The adventure cards are filled in by js/home.js from data/products.json.
+  Design source: the "Candlelit craft" canvas in the Claude Project.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crits &amp; Crafts · Table-ready D&amp;D adventures</title>
+<meta name="description" content="Original, table-ready D&amp;D 5E one-shots with everything you need to run them: the full module, battle maps, handouts and a playlist.">
+<!-- Browser tab icon and home-screen icon (draft: the sword mark in gold) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Search and share tags: the address Google should use, and the title,
+     text and image shown when someone shares a link to this page. -->
+<link rel="canonical" href="https://critscrafts.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crits &amp; Crafts">
+<meta property="og:title" content="Crits &amp; Crafts · Table-ready D&amp;D adventures">
+<meta property="og:description" content="Original, table-ready D&amp;D 5E one-shots with everything you need to run them: the full module, battle maps, handouts and a playlist.">
+<meta property="og:url" content="https://critscrafts.com/">
+<meta property="og:image" content="https://critscrafts.com/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<!-- Temporary "coming soon" password gate. Remove this line at launch. -->
+<script src="js/site-gate.js"></script>
+
+<header class="hero">
+  <div class="art"></div><div class="shade"></div>
+  <nav class="top">
+    <a href="index.html" class="logo"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
+    <ul><li><a href="adventures.html">Adventures</a></li><li><a href="#world">The world</a></li><li><a href="#craft">How we make them</a></li><li><a href="#about">About us</a></li></ul>
+    <a href="adventures.html" class="nav-browse">Browse adventures</a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EFE9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <div class="mobile-menu" id="mobile-menu"><a href="adventures.html">Adventures</a><a href="#world">The world</a><a href="#craft">How we make them</a><a href="#about">About us</a><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div>
+  </nav>
+  <div class="hero-inner">
+    <span class="eyebrow">D&amp;D 5E adventures, table-ready</span>
+    <h1>Table-ready stories that are worth telling.</h1>
+    <p class="read">The lanterns are lit. The cider is warm. Wendell Furrow never came to claim his prize.</p>
+    <p class="lede">Original adventures with everything you need to run them: the full module, battle maps, handouts and a playlist. Written by two players, illustrated by the artists we work with.</p>
+    <div class="ctas"><a href="adventures.html" class="btn btn-gold">Browse adventures</a><a href="#about" class="btn btn-ghost">Meet the makers</a></div>
+    <div class="proof">
+      <div><strong>500+</strong>backers so far</div>
+      <div><strong>3</strong>funded Kickstarters</div>
+      <div><strong>100%</strong>human art in every<br>new title</div>
+    </div>
+  </div>
+  <p class="credit">Key art from <b>A Rotten Harvest</b>. Art credit: <b>Luka Kunakh</b></p>
+</header>
+
+<section class="light shelf" id="adventures">
+  <div class="wrap">
+    <div class="head">
+      <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The adventures</span><span class="m m2" aria-hidden="true"><i></i></span><h2>Pick your next night.</h2></div>
+      <p>One-shots for 3 to 6 players. Each one is a complete story, and all of them happen in the same world.</p>
+    </div>
+    <!-- The cards are built by js/home.js from data/products.json.
+         To change a card's text, colors or cover, edit that file. -->
+    <div class="cards" id="home-cards"></div>
+    <div class="all"><a href="adventures.html" class="btn btn-ghost">See all adventures</a></div>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">How we make them</span>
+      <h2>Every illustration starts as a sketch.</h2>
+      <p class="lede">We write and play-test every adventure at our own table. Then, for every new title, the artists we work with draw its locations, monsters and NPCs by hand.</p>
+      <ul class="facts">
+        <li><b>01</b>Written and run with our own group first.</li>
+        <li><b>02</b>Illustrated by hand, by artists we name on every page.</li>
+        <li><b>03</b>Every purchase supports them too.</li>
+      </ul>
+      <a href="#about" class="lnk">Meet the artists <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+    <div>
+      <!-- Sketch / finished slider. Both images are placeholders for now:
+           replace the two "layer" divs with real art from the artist
+           (an <img> or a background-image), keeping their class names. -->
+      <div class="compare">
+        <div class="layer sketch">Sketch: Wendell Furrow, pencil</div>
+        <div class="clip"><div class="layer final">Finished art: Wendell Furrow</div></div>
+        <div class="bar"></div>
+        <div class="knob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></div>
+        <span class="t l">Sketch</span><span class="t r">Finished</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the sketch with the finished illustration">
+        <div class="focus"></div>
+      </div>
+      <p class="cap">Wendell Furrow, from A Rotten Harvest. Art by Luka Kunakh. Slide to compare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light makers" id="about">
+  <div class="wrap grid">
+    <div class="ph">Photo placeholder:<br>Jane &amp; Fabian at their own table, warm light</div>
+    <div>
+      <div class="eyh"><span class="eyebrow">About us</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2>Two players who want your table to remember the night.</h2>
+      <p>We're Jane and Fabian, two players who turned a long-running campaign into a small publishing house. Three funded Kickstarters later, we still write every story together and work with artists we're proud to name. Everything we make happens in one shared world, and there's plenty more of it to explore.</p>
+      <div class="sig">Jane &amp; Fabian</div>
+      <div class="artists"><span>Artists we work with:</span><span>Rio</span><span>Luka Kunakh</span><span>Gabriela Isache</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="world">
+  <div class="map"></div><div class="shade"></div>
+  <div class="inner wrap">
+    <span class="eyebrow">One world, many stories</span>
+    <h2>Every adventure is a door into Vertellen.</h2>
+    <p>Amberfield's harvest, the Aurora Dawn's last voyage, the carnival that rolls in overnight. Places, factions and faces return across our adventures, so your table can keep exploring.</p>
+    <a class="btn btn-ghost" aria-disabled="true" title="Coming soon">Explore the world map</a>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 420 24"><line x1="0" y1="12" x2="190" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="230" y1="12" x2="420" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="210" y1="2" x2="210" y2="8" stroke="#D9A441"/><circle cx="210" cy="12" r="4" stroke="#D9A441" fill="none"/><line x1="210" y1="16" x2="210" y2="20" stroke="#D9A441"/><circle cx="210" cy="22" r="1.6" fill="#D9A441"/></svg></div>
+
+<section class="band"><div class="wrap"><h2>Got a session to fill this week?</h2><p>Find the adventure that fits your party, your table and your evening.</p><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="120" height="28" loading="lazy" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
+    <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="index.html#world">The world</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="bottom">© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

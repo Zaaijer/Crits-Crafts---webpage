@@ -1,0 +1,6 @@
+# Netlify settings for critscrafts.com.
+# Only the "site" folder is published. Everything else in this repo
+# (briefs, docs, CLAUDE.md, source files) stays private to the repo and
+# can't be opened on critscrafts.com.
+[build]
+  publish = "site"

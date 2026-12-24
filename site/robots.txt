@@ -1,0 +1,6 @@
+# Search engines may visit every page, except the Kickstarter reward
+# download page (only for people who signed up).
+User-agent: *
+Disallow: /rotten-harvest-rewards.html
+
+Sitemap: https://critscrafts.com/sitemap.xml

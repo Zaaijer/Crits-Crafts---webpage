@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  adventure.html — the ONE page template for every adventure.
+  There is no separate HTML file per adventure: which one shows depends on
+  the URL, e.g. adventure.html?id=a-rotten-harvest.
+
+  How it works: elements below with an id or a data-field start out empty.
+  js/product-loader.js reads the "id" from the URL, looks it up in
+  data/products.json and fills everything in. Sections whose data an
+  adventure doesn't have yet are hidden automatically. So to add a new
+  adventure you add an entry to data/products.json; you never need to
+  touch this file.
+
+  Styling: css/base.css (shared) and css/product.css (this page).
+  Design source: the "Candlelit craft" canvas in the Claude Project.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure · Crits &amp; Crafts</title>
+<meta name="description" content="Table-ready D&amp;D 5E one-shots with the full module, battle maps, handouts and a playlist.">
+<!-- Browser tab icon and home-screen icon (draft: the sword mark in gold) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Search and share tags: the address Google should use, and the title,
+     text and image shown when someone shares a link to this page. -->
+<link rel="canonical" href="https://critscrafts.com/adventure.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crits &amp; Crafts">
+<meta property="og:title" content="Adventure · Crits &amp; Crafts">
+<meta property="og:description" content="Table-ready D&amp;D 5E one-shots with the full module, battle maps, handouts and a playlist.">
+<meta property="og:url" content="https://critscrafts.com/adventure.html">
+<meta property="og:image" content="https://critscrafts.com/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+<!-- Temporary "coming soon" password gate. Remove this line at launch. -->
+<script src="js/site-gate.js"></script>
+
+<nav class="top">
+  <a href="index.html" class="logo"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
+  <ul><li class="on"><a href="adventures.html">Adventures</a></li><li><a href="index.html#world">The world</a></li><li><a href="index.html#craft">How we make them</a></li><li><a href="index.html#about">About us</a></li></ul>
+  <a href="adventures.html" class="nav-browse">Browse adventures</a>
+  <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EFE9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <div class="mobile-menu" id="mobile-menu"><a href="adventures.html">Adventures</a><a href="index.html#world">The world</a><a href="index.html#craft">How we make them</a><a href="index.html#about">About us</a></div>
+</nav>
+
+<!-- Shown only when the URL's id doesn't match any adventure -->
+<section class="wrap not-found" id="product-not-found" hidden>
+  <h1>Adventure not found</h1>
+  <p>We couldn't find that adventure. It may have moved, or the link may be mistyped.</p>
+  <a href="adventures.html" class="btn btn-gold">See all adventures</a>
+</section>
+
+<div id="product-content" hidden>
+
+<!-- Key art across the full width. The image is set from "keyArt". -->
+<section class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="wrap hero-crumb"><a class="crumb" href="adventures.html">← All adventures</a></div>
+</section>
+
+<section class="wrap intro">
+  <div class="intro-grid">
+
+    <!-- The buy box: overlaps the key art and runs into the next section -->
+    <aside class="buy">
+      <!-- Top-edge ornament: the section divider's ring, grips and dots, centered on the box edge -->
+      <span class="orn-fade" aria-hidden="true"></span><svg class="orn-mark" width="84" height="20" viewBox="0 0 84 20" aria-hidden="true"><circle cx="5" cy="10" r="2.6" fill="var(--world)"></circle><path d="M10 10H26M58 10H74" stroke="var(--world)" stroke-width="1.8"></path><circle cx="42" cy="10" r="7" fill="var(--ink-raised)" stroke="var(--world)" stroke-width="1.8"></circle><circle cx="79" cy="10" r="2.6" fill="var(--world)"></circle></svg>
+      <div class="tags" id="tags"></div>
+      <h1 data-field="title"></h1>
+      <div class="facts">
+        <div><span class="ft"><svg viewBox="2.75 1.75 18.5 20.5" width="18" height="20" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 20.5 7.25 20.5 16.75 12 21.5 3.5 16.75 3.5 7.25"></polygon><polygon points="12 7 16.5 15 7.5 15"></polygon><path d="M12 2.5V7M3.5 7.25 12 7 20.5 7.25M3.5 7.25 7.5 15M20.5 7.25 16.5 15M3.5 16.75 7.5 15 12 21.5 16.5 15 20.5 16.75"></path></svg><strong data-field="levels"></strong></span>Character levels</div>
+        <div><span class="ft"><svg viewBox="2.25 4 19.5 16.25" width="20" height="17" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.25"></circle><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path><path d="M15.5 4.9a3.25 3.25 0 0 1 0 6.2"></path><path d="M17.5 14.3c2.1.6 3.5 2.6 3.5 5.2"></path></svg><strong data-field="players"></strong></span>Players</div>
+        <div><span class="ft"><svg viewBox="5.75 2.25 12.5 19.5" width="13" height="20" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"></path><path d="M7.5 3c0 4.5 4.5 6 4.5 9s-4.5 4.5-4.5 9"></path><path d="M16.5 3c0 4.5-4.5 6-4.5 9s4.5 4.5 4.5 9"></path><path d="M9.5 19h5"></path></svg><strong data-field="hours"></strong></span>One session</div>
+      </div>
+      <ul class="incl" id="checklist"></ul>
+      <!-- Edition switch: only shown once the adventure has a softcoverPrice -->
+      <div class="seg" id="edition-switch" role="radiogroup" aria-label="Edition" hidden>
+        <span class="thumb" aria-hidden="true"></span>
+        <label><input type="radio" name="edition" value="digital" checked><span>Digital</span></label>
+        <label><input type="radio" name="edition" value="softcover"><span>+ Softcover</span></label>
+      </div>
+      <div class="buyrow">
+        <div class="pb"><small data-field="price-prefix"></small><span class="p" data-field="price"></span><span class="ship-tag" aria-hidden="true">+ shipping</span></div>
+        <a href="#" class="btn btn-gold" id="buy-main">Get the adventure</a>
+      </div>
+      <p class="proof" id="proof" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"></path><path d="M8.8 12l2.2 2.2 4.2-4.4"></path></svg><span>Funded on Kickstarter by <b data-field="backers"></b> backers</span></p>
+    </aside>
+
+    <!-- The setup: read-aloud text and the three acts -->
+    <div class="intro-left">
+      <p class="credit" id="key-art-credit" hidden>Key art by <b data-field="artist-name"></b></p>
+      <span class="eyebrow">The setup</span>
+      <h2 data-field="setup-heading"></h2>
+      <div class="readaloud"><div class="lbl">Read aloud</div><p data-field="setup-readaloud"></p></div>
+      <p class="body" data-field="setup-body"></p>
+      <div class="pacing" id="acts"></div>
+    </div>
+
+    <!-- "What kind of night is this?" -->
+    <div class="profile" id="night-panel">
+      <h3>What kind of night is this?</h3>
+      <div id="night-bars"></div>
+      <div class="bar" id="prep-row" style="margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)"><div class="l"><span>Prep time</span><span style="color:var(--gold)" data-field="prep-time"></span></div></div>
+    </div>
+
+    <!-- The artist collaboration block -->
+    <div class="collab" id="collab" hidden>
+      <p class="big">Illustrated by hand.</p>
+      <p class="sub"><span id="collab-line"></span> <a class="clink" id="collab-portfolio" href="#" target="_blank" rel="noopener" hidden><span data-field="portfolio-label"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"></path></svg></a></p>
+      <div class="lockup"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="ph on-dark artmark">Artist logo<br>or signature</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- What's in the box -->
+<section class="light sec">
+  <div class="wrap box">
+    <div class="img" id="box-image-wrap"><img id="box-image" src="" alt="" loading="lazy" decoding="async"></div>
+    <div>
+      <span class="eyebrow">What's in the box</span>
+      <h2 data-field="box-heading"></h2>
+      <ul id="box-items"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Look inside: real spreads from the module, one at a time, with tabs.
+     Click a spread to read it full size (on phones: one page at a time). -->
+<section class="look" id="look" hidden>
+  <div class="wrap">
+    <div class="look-head">
+      <div>
+        <div class="eyh"><span class="eyebrow">Look inside</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+        <h2 data-field="look-heading"></h2>
+        <p class="look-text" data-field="look-text"></p>
+      </div>
+      <div class="look-tabs" role="tablist" aria-label="Spreads" id="look-tabs"></div>
+    </div>
+    <button type="button" class="book" id="look-book" aria-label="Read this spread full size">
+      <img id="look-img" alt="" loading="lazy" decoding="async">
+      <span class="read"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Read full size</span>
+    </button>
+    <p class="look-foot"><b id="look-caption"></b> · pages <span id="look-pages"></span></p>
+  </div>
+</section>
+
+<!-- Full-size reader for the spreads -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Look inside" hidden>
+  <div class="reader-top">
+    <div class="reader-cap"><b id="reader-label"></b><span id="reader-title"></span></div>
+    <button type="button" class="circ" id="reader-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="reader-stage" id="reader-stage"><img id="reader-img" alt=""></div>
+  <button type="button" class="circ reader-prev" id="reader-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="circ reader-next" id="reader-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="reader-hint" id="reader-hint" aria-live="polite"></p>
+</div>
+
+<!-- One location, shown large -->
+<section class="spot" id="spot" hidden>
+  <div class="bg"></div><div class="shade" id="spot-image"></div>
+  <div class="inner wrap"><span class="eyebrow" data-field="spot-label"></span><h2 data-field="spot-name"></h2><p data-field="spot-desc"></p><p class="credit" id="spot-credit" style="margin-top:14px" hidden>Art by <b data-field="artist-name"></b></p></div>
+</section>
+
+<!-- From other tables: quotes from DMs who ran it. Entries marked
+     "placeholder" in products.json only show with ?preview=1 in the address. -->
+<section class="light reviews" id="reviews" hidden>
+  <div class="wrap">
+    <div class="eyh"><span class="eyebrow">From other tables</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+    <h2 data-field="reviews-heading"></h2>
+    <div class="rv-grid" id="reviews-grid"></div>
+    <p class="rv-note" data-field="reviews-note"></p>
+  </div>
+</section>
+
+<!-- Battle maps: one map in eight versions (time of day x grid x roofs).
+     Shown instead of the location spotlight when the adventure has a battleMap. -->
+<section class="maps" id="maps" hidden>
+  <div class="wrap maps-grid">
+    <div>
+      <div class="eyh"><span class="eyebrow">Battle maps</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2 data-field="maps-heading"></h2>
+      <p class="maps-text" data-field="maps-text"></p>
+      <ul class="maps-specs" id="maps-specs"></ul>
+    </div>
+    <div class="map" id="map">
+      <div class="map-stage" id="map-stage" role="img"><div class="map-vig"></div></div>
+      <div class="layers" role="group" aria-label="Map version">
+        <span class="layers-t" data-field="maps-name"></span>
+      <div class="sw" data-k="time"><span class="th"></span>
+        <button type="button" data-v="dawn" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4.9 9.9l1.4 1.4M19.1 9.9l-1.4 1.4"/></svg>Dawn</button>
+        <button type="button" data-v="night" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Night</button></div>
+      <div class="sw" data-k="grid"><span class="th"></span>
+        <button type="button" data-v="gridless" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg>Gridless</button>
+        <button type="button" data-v="gridded" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>Gridded</button></div>
+      <div class="sw" data-k="roof"><span class="th"></span>
+        <button type="button" data-v="int" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z"/><path d="M4 13h16M12 13v7"/></svg>Interior</button>
+        <button type="button" data-v="roof" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>Exterior</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NPCs & Monsters -->
+<section class="sec wrap show" id="cast" hidden>
+  <div class="show-head"><div><span class="eyebrow">NPCs &amp; Monsters</span><h2>Who your players will meet.</h2></div><span class="credit" id="cast-credit" hidden>All art by <b data-field="artist-name"></b></span></div>
+  <div class="show-grid" id="cast-grid"></div>
+  <p class="show-foot">Every one with its own art and stat block.</p>
+</section>
+
+<!-- Made by people -->
+<section class="light sec" id="people-section" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Made by people</span>
+    <h2 style="color:var(--text-dark)" data-field="people-heading"></h2>
+    <div class="made" style="margin-top:30px" id="people"></div>
+    <p class="again" data-field="track-record"></p>
+  </div>
+</section>
+
+<!-- Buy bar that stays at the bottom of the screen -->
+<div class="sticky"><div class="wrap"><span class="t"><span data-field="title"></span> <span class="st-sub" style="color:var(--text-light-mute);font-family:var(--sans);font-size:15px" data-field="sticky-line"></span></span><span class="st-buy" style="display:flex;gap:18px;align-items:center"><span class="seg sm" id="edition-switch-sticky" role="radiogroup" aria-label="Edition" hidden><span class="thumb" aria-hidden="true"></span><label><input type="radio" name="edition-sticky" value="digital" checked><span>Digital</span></label><label><input type="radio" name="edition-sticky" value="softcover"><span>+ Softcover</span></label></span><span class="st-pb"><span class="st-price" style="font-family:var(--serif);font-size:24px" data-field="price"></span><span class="ship-tag" aria-hidden="true">+ shipping</span></span><a href="#" class="btn btn-gold" id="buy-sticky">Get the adventure</a></span></div></div>
+
+</div>
+
+<!-- Before you buy: questions DMs ask. Answers marked "placeholder" only
+     show with ?preview=1 in the address. -->
+<section class="faqs" id="faqs" hidden>
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyh"><span class="eyebrow">Before you buy</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2 data-field="faq-heading"></h2>
+      <p class="faq-ask" id="faq-ask" hidden>Something else? We reply to every message. <a id="faq-ask-link" href="#">Ask us</a></p>
+    </div>
+    <div class="acc" id="faq-list"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="120" height="28" loading="lazy" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
+    <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="index.html#world">The world</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="bottom">© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/product-loader.js"></script>
+</body>
+</html>

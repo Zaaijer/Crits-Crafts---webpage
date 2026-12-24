@@ -16,6 +16,8 @@ The full design lives on the "Candlelit craft" design canvas in the Crits & Craf
 - **Never:** colored top stripes on cards (reads as AI-made UI), em dashes in copy, "no AI" claims for a title before all of its art is human-made.
 
 ## How the site is put together
+Everything that is published lives in the `site/` folder; the page table below is relative to it. Netlify publishes only `site/` (see `netlify.toml`). Briefs and notes live in `docs/` (older task briefs in `docs/briefs/`). To preview, open `site/index.html` with Live Server or Live Preview.
+
 | Page | What it is | Styles | Scripts |
 |---|---|---|---|
 | `index.html` | Front page | `css/base.css`, `css/home.css` | `js/main.js`, `js/cards.js`, `js/home.js` |
@@ -26,12 +28,19 @@ The full design lives on the "Candlelit craft" design canvas in the Crits & Craf
 - **All adventure content lives in `data/products.json`.** Cards and adventure pages are built from it. To add an adventure, add an entry there; you don't touch the HTML. Sections whose data an adventure doesn't have yet are hidden automatically.
 - Useful fields: `status` ("available" shows the price, "remaster" shows "Get notified" and a grayed cover), `colors`, `coverImage`, `keyArt`, `setup`, `night`, `box`, `cast`, `people`, and `artist.noAiClaim` (only set to `true` once every illustration in that adventure is human-made). `softcoverPrice` (a number, or `null`) turns on the Digital / + Softcover switch on the adventure page; `softcoverBuyLink` is where the buttons go when the softcover is chosen. Leave `softcoverPrice` at `null` until the real price is known, so no made-up price shows. `battleMap` (heading, text, specs, name, area, and `images` with eight keys such as `gridless-dawn-int` or `gridded-night-roof`) adds the battle maps section; when it's there, the location spotlight is skipped. All eight images must be the same crop of the same map. `lookInside` (heading, text, and `spreads`, each with label, title, caption, pages and one spread image) adds the Look inside section and its full-size reader. `reviews` (heading, note, items with quote, name, detail) and `faq` (heading, askLink, items with q and a) add the DM quotes and the questions. Any item with `"placeholder": true` shows on your own computer (Live Preview on localhost / 127.0.0.1), on Netlify preview links (address contains "--") and with `&preview=1`, but stays hidden on the real live site, so unconfirmed text never reaches visitors.
 - `js/site-gate.js` is a temporary "coming soon" password gate (not real security). Remove its `<script>` line from each page at launch.
-- Web-sized images used by the new pages are in `Images/site/`.
+- **Images** live in `site/images/`: `site/` for the new pages (maps, spreads, key art), one folder per adventure (`rotten-harvest/`, `aurora-dawn/`, `carnival/`), `brand/` for the logos and `share/` for the 1200×630 JPG previews used when someone shares a link. All are WebP, at most 2000px wide (spreads 2400px). The full-size originals are not in the site; keep them in your own storage. Old originals removed on 24 Dec 2026 are still in the Git history.
+- **`site/_headers`** sends security instructions (HTTPS only, no framing by other sites, no camera/microphone/location) and lets browsers keep images for 7 days and fonts for a year. If you replace an image, give it a new file name so returning visitors don't see the old one.
+- **`site/404.html`** is shown by Netlify for any address that doesn't exist. Its links start with `/` because it can appear at any depth; they only work on Netlify, not in Live Preview.
+- **`site/robots.txt` and `site/sitemap.xml`** tell search engines what to read. Add new pages and adventures to the sitemap.
+- **Icons and share tags:** every page links `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` (a draft: the gold sword mark) and has a canonical address and Open Graph share tags. The adventure page updates its title, description and share tags from `products.json`, but Facebook and other sites that don't run JavaScript only see the general tags in `adventure.html`.
+- **`site/hnipop3bdt3g3z4ixahbgb2ye93qp8.html`** is a domain verification file (most likely Meta's). Don't delete or rename it.
+- If `products.json` fails to load, the pages show a short message with a reload link instead of an empty grid.
 
 ## Known technical gotchas already solved (don't reintroduce)
 1. **SVG gradients on horizontal lines**: a perfectly horizontal `<line>` has a zero-height bounding box, which can make `objectBoundingBox`-relative gradients fail to render. Use `gradientUnits="userSpaceOnUse"` with real coordinates.
 2. **Full-width SVG elements and mobile distortion**: full-width decorative SVGs use CSS `aspect-ratio` (not a fixed `height`) so circles and diamonds don't warp on narrow screens.
 3. **The `hidden` attribute vs. CSS display**: `css/base.css` has `[hidden]{display:none !important}`, because a class with `display:flex` would otherwise override `hidden` and the scripts rely on it.
+5. **Moving or renaming images**: search `site/` (HTML, CSS, JS and `products.json`) for the old path and update every reference. Paths in CSS start with `../images/`, everywhere else with `images/`.
 4. **Opening a page by double-clicking the file** breaks the data loading (`fetch` doesn't work on `file://`). Always preview through Live Server or the real site.
 
 ## Not yet built / open decisions
