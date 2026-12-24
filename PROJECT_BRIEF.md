@@ -34,6 +34,8 @@ Everything that is published lives in the `site/` folder; the page table below i
 - **`site/robots.txt` and `site/sitemap.xml`** tell search engines what to read. Add new pages and adventures to the sitemap.
 - **Icons and share tags:** every page links `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` (a draft: the gold sword mark) and has a canonical address and Open Graph share tags. The adventure page updates its title, description and share tags from `products.json`, but Facebook and other sites that don't run JavaScript only see the general tags in `adventure.html`.
 - **`site/hnipop3bdt3g3z4ixahbgb2ye93qp8.html`** is a domain verification file (most likely Meta's). Don't delete or rename it.
+- **Cookie banner and tracking (`site/js/consent.js`):** every page in the new design loads this one script. It shows the banner once per visitor, and only after Accept loads Google Analytics 4 (`G-JC21VLYSG4`) and the Meta Pixel (`1683971676620176`). The choice is saved under the same name as on the Kickstarter page (`rh-cookie-consent`), so visitors choose once for the whole site. Any element with `data-cookie-settings` (the footer's "Cookie settings" link) reopens the banner. Clicks on Lemon Squeezy links are counted as `begin_checkout` (GA4) and `InitiateCheckout` (Meta). New pages: add `<script src="js/consent.js"></script>` before `</body>`.
+- **Footer:** every page shows the business details (KvK, btw-id, address, email, phone) and links to the legal pages, as Dutch rules require.
 - If `products.json` fails to load, the pages show a short message with a reload link instead of an empty grid.
 
 ## Known technical gotchas already solved (don't reintroduce)
@@ -45,7 +47,9 @@ Everything that is published lives in the `site/` folder; the page table below i
 
 ## Not yet built / open decisions
 - Real images still to come: the artist sketch and finished piece for the front page slider, the photo of Jane & Fabian, character art for NPCs & Monsters, the artist's logo or signature, photos or renders of each printed book.
-- Pages that don't exist yet: the world map, contact, terms and privacy (their links point to `#`).
+- Pages that don't exist yet: the world map (its link points to `#`).
+- **Legal pages are drafts:** `privacy.html`, `cookies.html` and `terms.html` carry a visible "Draft for review" note and [bracketed] items. Have them checked, fill in the brackets, then remove the note.
+- **Footer placeholders:** the business address and phone number in every footer are still `[business address]` and `[phone number]`. Required before launch (KvK).
 - Checkout: adventures with a `buyLink` go to Lemon Squeezy. Leaning toward Shopify long-term (see the `Shopify` branch); revisit when physical books are sold.
 - Where softcover shipping costs are shown to buyers.
 
