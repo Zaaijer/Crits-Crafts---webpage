@@ -24,3 +24,4 @@
   .legal h2{font-size:24px}
   .legal table{min-width:560px}
 }
+.legal .lead-p{font-size:18px;line-height:1.6;color:var(--text-dark);margin:0 0 8px}

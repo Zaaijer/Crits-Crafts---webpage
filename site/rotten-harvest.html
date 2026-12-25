@@ -1345,7 +1345,7 @@
       </a>
     </div>
     <p class="rh-copyright">© 2026 Crits & Crafts. All rights reserved.</p>
-    <p class="rh-legal"><a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookie policy</a> · <a href="terms.html">Terms</a> · <a href="#" data-cookie-settings>Cookie settings</a><br>Crits & Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:critscrafts@gmail.com">critscrafts@gmail.com</a> · [phone number]</p>
+    <p class="rh-legal"><a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookie policy</a> · <a href="terms.html">Terms</a> · <a href="help.html">Buyer help</a> · <a href="#" data-cookie-settings>Cookie settings</a><br>Crits & Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:critscrafts@gmail.com">critscrafts@gmail.com</a> · [phone number]</p>
   </div>
 </footer>
 
@@ -1361,145 +1361,11 @@
   </div>
 </div>
 
-<script>
-  // Wires up one signup form so it submits invisibly (into its hidden
-  // iframe — see the "target" attribute on the <form>) instead of opening
-  // Mailchimp's hosted confirmation page in a new tab, and swaps the
-  // visible email field for a "thanks" message right in place.
-  //
-  // Note this is an "optimistic" success message: because the iframe's
-  // response comes back from a different domain (list-manage.com), the
-  // browser won't let this script read whether Mailchimp actually accepted
-  // it — cross-origin pages are sandboxed from each other for security.
-  // So "success" here really just means "the browser accepted the form and
-  // sent it" (which already only happens once the email field passes its
-  // own required/type="email" checks) rather than "Mailchimp confirmed the
-  // signup." That's the standard, expected tradeoff for this pattern.
-  function wireInlineSignupForm(formId, successId) {
-    var form = document.getElementById(formId);
-    if (!form) return;
+<script src="js/rh-signup.js"></script>
 
-    form.addEventListener('submit', function () {
-      var fieldRow = form.querySelector('.rh-email-field');
-      var success = document.getElementById(successId);
-      if (fieldRow) fieldRow.hidden = true;
-      if (success) {
-        success.hidden = false;
-        // wireInlineSignupForm() is called once per form below, so this
-        // fires independently the moment each form's own success state
-        // shows. Guarded because fbq/gtag only exist once cookie consent
-        // has been accepted (see initMetaPixel() below) — rejecting
-        // cookies must never block the actual Mailchimp signup above,
-        // just these two tracking calls.
-        if (window.fbq) fbq('track', 'Lead');
-        if (window.gtag) gtag('event', 'sign_up', { method: 'email' });
-      }
-      // No preventDefault() here — the submission still goes through
-      // normally, it just lands in the hidden iframe instead of a new tab.
-    });
-  }
-
-  wireInlineSignupForm('rh-hero-signup-form', 'rh-hero-signup-success');
-  wireInlineSignupForm('rh-final-signup-form', 'rh-final-signup-success');
-</script>
-
-<script>
-  // ---------- COOKIE CONSENT + META PIXEL + GA4 ----------
-  // The Pixel base snippet (fbq shim + init + PageView) and the GA4
-  // snippet (gtag.js load + config) only run from inside this function —
-  // nothing tracking-related happens at parse time in <head> anymore.
-  // Safe to call more than once (the Pixel shim's own `if(f.fbq)return`
-  // and GA4's `if(!window.gtag)` both no-op a second call), so both the
-  // "already consented on a past visit" path and the "just clicked
-  // Accept" path can call it without needing to track whether it already
-  // ran. Both trackers live in this one function (rather than, say,
-  // separate initMetaPixel()/initGA4() functions each called from both
-  // sites) specifically so they can never end up out of sync — accepting
-  // always fires both together, rejecting always skips both.
-  var CONSENT_KEY = 'rh-cookie-consent';
-
-  function initMetaPixel() {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1683971676620176');
-    fbq('track', 'PageView');
-
-    // Google Analytics 4 — same "only from here, only after consent"
-    // treatment as the Pixel above. gtag.js is injected dynamically
-    // (rather than a static <script src> tag) for the same reason the
-    // Pixel's fbevents.js is: a static tag in <head> would load
-    // unconditionally, defeating the consent gate.
-    if (!window.gtag) {
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-JC21VLYSG4';
-      document.head.appendChild(gaScript);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-    }
-    gtag('js', new Date());
-    gtag('config', 'G-JC21VLYSG4');
-  }
-
-  var consent = localStorage.getItem(CONSENT_KEY);
-  var banner = document.getElementById('rh-cookie-banner');
-
-  if (consent === 'accepted') {
-    initMetaPixel();
-  } else if (consent !== 'rejected') {
-    // No stored choice yet — ask, once. Both 'accepted' and 'rejected'
-    // skip this and never show the banner again on a later visit.
-    if (banner) banner.hidden = false;
-  }
-
-  var rejectBtn = document.getElementById('rh-cookie-reject');
-  var acceptBtn = document.getElementById('rh-cookie-accept');
-  if (rejectBtn) {
-    rejectBtn.addEventListener('click', function () {
-      localStorage.setItem(CONSENT_KEY, 'rejected');
-      if (banner) banner.hidden = true;
-      // Deliberately no Pixel call here — rejecting means the Pixel
-      // never loads at all, not even a partial/base load.
-    });
-  }
-  if (acceptBtn) {
-    acceptBtn.addEventListener('click', function () {
-      localStorage.setItem(CONSENT_KEY, 'accepted');
-      if (banner) banner.hidden = true;
-      initMetaPixel();
-    });
-  }
-</script>
+<script src="js/rh-consent.js"></script>
 
 
-<script>
-  // "Cookie settings" links (footer) open the cookie banner again, so
-  // visitors can change their choice. Rejecting after accepting removes
-  // the Google Analytics and Meta cookies; tracking stops on the next page.
-  (function () {
-    var banner = document.getElementById('rh-cookie-banner');
-    document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
-      el.addEventListener('click', function (e) { e.preventDefault(); if (banner) banner.hidden = false; });
-    });
-    var reject = document.getElementById('rh-cookie-reject');
-    if (reject) reject.addEventListener('click', function () {
-      var host = location.hostname.replace(/^www\./, '');
-      document.cookie.split(';').forEach(function (c) {
-        var name = c.split('=')[0].trim();
-        if (/^(_ga|_gid|_fbp|_fbc)/.test(name)) {
-          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
-            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
-          });
-        }
-      });
-    });
-  })();
-</script>
+<script src="js/rh-cookie-settings.js"></script>
 </body>
 </html>
