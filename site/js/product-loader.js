@@ -810,6 +810,44 @@ function setPageMeta(id, product) {
   set('meta[property="og:description"]', 'content', description);
   set('meta[property="og:url"]', 'content', url);
   set('meta[property="og:image"]', 'content', image);
+  addProductData(id, product, url, image, description);
+}
+
+// Product data for search engines (schema.org "Product", as JSON-LD).
+// It's invisible on the page; Google reads it and can show the price and
+// availability in search results. Built from products.json, so a new
+// adventure gets it automatically. Only adventures on sale ("available")
+// get offers with a price; remasters are listed without one.
+function addProductData(id, product, url, image, description) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: description,
+    sku: id,
+    url: url,
+    brand: { '@type': 'Brand', name: 'Crits & Crafts' },
+    category: 'Tabletop role-playing game adventure (D&D 5E)'
+  };
+  if (image) data.image = [image];
+  if (product.status === 'available' && typeof product.price === 'number') {
+    const offer = (name, price) => ({
+      '@type': 'Offer',
+      name: name,
+      price: price.toFixed(2),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      url: url
+    });
+    data.offers = [offer('Digital adventure', product.price)];
+    if (typeof product.softcoverPrice === 'number') {
+      data.offers.push(offer('Softcover bundle', product.softcoverPrice));
+    }
+  }
+  const tag = document.createElement('script');
+  tag.type = 'application/ld+json';
+  tag.textContent = JSON.stringify(data);
+  document.head.appendChild(tag);
 }
 
 // --- The main flow ---------------------------------------------------------

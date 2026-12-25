@@ -247,7 +247,7 @@
   </section>
 
   <footer class="rh-legal-footer">
-    <p class="rh-legal"><a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookie policy</a> · <a href="terms.html">Terms</a> · <a href="#" data-cookie-settings>Cookie settings</a><br>Crits & Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:critscrafts@gmail.com">critscrafts@gmail.com</a> · [phone number]</p>
+    <p class="rh-legal"><a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookie policy</a> · <a href="terms.html">Terms</a> · <a href="help.html">Buyer help</a> · <a href="#" data-cookie-settings>Cookie settings</a><br>Crits & Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:critscrafts@gmail.com">critscrafts@gmail.com</a> · [phone number]</p>
   </footer>
 
   <!-- ---------- COOKIE CONSENT BANNER ----------
@@ -261,90 +261,9 @@
     </div>
   </div>
 
-  <script>
-    // ---------- COOKIE CONSENT + META PIXEL + GA4 ----------
-    // Same logic as rotten-harvest.html — see that file for the fuller
-    // explanation. This page has no signup forms/Lead events, so there's
-    // nothing else here to gate besides the Pixel and GA4 themselves.
-    var CONSENT_KEY = 'rh-cookie-consent';
-
-    function initMetaPixel() {
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1683971676620176');
-      fbq('track', 'PageView');
-
-      // Google Analytics 4 — same "only from here, only after consent"
-      // treatment as the Pixel above, dynamically injected for the same
-      // reason fbevents.js is (a static <script src> tag in <head> would
-      // load unconditionally, defeating the consent gate).
-      if (!window.gtag) {
-        var gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-JC21VLYSG4';
-        document.head.appendChild(gaScript);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { dataLayer.push(arguments); };
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-JC21VLYSG4');
-    }
-
-    var consent = localStorage.getItem(CONSENT_KEY);
-    var banner = document.getElementById('rh-cookie-banner');
-
-    if (consent === 'accepted') {
-      initMetaPixel();
-    } else if (consent !== 'rejected') {
-      if (banner) banner.hidden = false;
-    }
-
-    var rejectBtn = document.getElementById('rh-cookie-reject');
-    var acceptBtn = document.getElementById('rh-cookie-accept');
-    if (rejectBtn) {
-      rejectBtn.addEventListener('click', function () {
-        localStorage.setItem(CONSENT_KEY, 'rejected');
-        if (banner) banner.hidden = true;
-      });
-    }
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', function () {
-        localStorage.setItem(CONSENT_KEY, 'accepted');
-        if (banner) banner.hidden = true;
-        initMetaPixel();
-      });
-    }
-  </script>
+  <script src="js/rewards-consent.js"></script>
 
 
-<script>
-  // "Cookie settings" links (footer) open the cookie banner again, so
-  // visitors can change their choice. Rejecting after accepting removes
-  // the Google Analytics and Meta cookies; tracking stops on the next page.
-  (function () {
-    var banner = document.getElementById('rh-cookie-banner');
-    document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
-      el.addEventListener('click', function (e) { e.preventDefault(); if (banner) banner.hidden = false; });
-    });
-    var reject = document.getElementById('rh-cookie-reject');
-    if (reject) reject.addEventListener('click', function () {
-      var host = location.hostname.replace(/^www\./, '');
-      document.cookie.split(';').forEach(function (c) {
-        var name = c.split('=')[0].trim();
-        if (/^(_ga|_gid|_fbp|_fbc)/.test(name)) {
-          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
-            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
-          });
-        }
-      });
-    });
-  })();
-</script>
+<script src="js/rh-cookie-settings.js"></script>
 </body>
 </html>
