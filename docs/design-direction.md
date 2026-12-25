@@ -20,7 +20,7 @@ Per adventure, in `data/products.json` → `colors`:
 | Adventure | `accent` (on dark) | `onLight` (text on light) | `tint` (book backdrop) |
 |---|---|---|---|
 | A Rotten Harvest | `#C8642B` | `#A94F1E` | `#EBD9C8` |
-| Murder on the Aurora Dawn | `#3E6A8A` | `#2F5873` | `#D6DEE3` |
+| Murder on the Aurora Dawn | `#4F87B0` (was `#3E6A8A`; lightened to 4.9:1 on dark for text) | `#2F5873` | `#D6DEE3` |
 | The Carnival of Forgotten Smiles | `#7A3E6E` | `#6A3260` | `#E2D5DE` |
 
 **Type:** Fraunces tells the story (headlines, read-aloud text, prices), Barlow gives the structure (labels, buttons, specs). Self-hosted in `fonts/`. Headlines in sentence case; small spaced capitals only for eyebrow labels and tags.

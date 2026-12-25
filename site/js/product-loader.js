@@ -120,7 +120,7 @@ function setBuyLink(url) {
       btn.target = '_blank';
       btn.rel = 'noopener';
     } else {
-      btn.href = '#';
+      btn.href = location.pathname + location.search + '#'; // this page, also under <base href="/">
       btn.removeAttribute('target');
       btn.removeAttribute('rel');
     }
@@ -592,7 +592,7 @@ function renderFaq(product) {
   if (!items.length) return;
   setField('faq-heading', faq.heading);
   if (faq.askLink || PREVIEW) {
-    document.getElementById('faq-ask-link').href = faq.askLink || '#';
+    document.getElementById('faq-ask-link').href = faq.askLink || (location.pathname + location.search + '#');
     show('faq-ask');
   }
   const list = document.getElementById('faq-list');
@@ -801,7 +801,7 @@ function setPageMeta(id, product) {
     const el = document.querySelector(selector);
     if (el && value) el.setAttribute(attr, value);
   };
-  const url = `https://critscrafts.com/adventure.html?id=${encodeURIComponent(id)}`;
+  const url = `https://critscrafts.com/adventures/${encodeURIComponent(id)}/`;
   const description = product.shortHook || product.tagline || '';
   const image = product.coverImage ? `https://critscrafts.com/${product.coverImage}` : '';
   set('meta[name="description"]', 'content', description);
@@ -852,7 +852,10 @@ function addProductData(id, product, url, image, description) {
 
 // --- The main flow ---------------------------------------------------------
 async function initProductPage() {
-  const id = new URLSearchParams(window.location.search).get('id');
+  // Which adventure? On the live site the page at /adventures/<id>/ names it
+  // in a <meta name="adventure-id"> tag; in Live Preview it's ?id= in the URL.
+  const idMeta = document.querySelector('meta[name="adventure-id"]');
+  const id = new URLSearchParams(window.location.search).get('id') || (idMeta && idMeta.content);
   if (!id) return showNotFound();
 
   let product;

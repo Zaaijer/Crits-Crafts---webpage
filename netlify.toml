@@ -4,3 +4,6 @@
 # can't be opened on critscrafts.com.
 [build]
   publish = "site"
+  # Before publishing, build one page per adventure at /adventures/<id>/
+  # from site/data/products.json (see scripts/build-adventure-pages.mjs).
+  command = "node scripts/build-adventure-pages.mjs"
