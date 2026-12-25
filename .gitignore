@@ -1,3 +1,7 @@
 # Photoshop source files — large working files, not needed for the live
 # site (only the exported PNG/JPG images are ever referenced in HTML/CSS)
 *.psd
+
+# Built by scripts/build-adventure-pages.mjs on every Netlify deploy;
+# never edit or commit these.
+site/adventures/

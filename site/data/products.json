@@ -84,6 +84,7 @@
     "shortHook": "A harvest festival, a missing farmer and a pumpkin that should never have grown that big.",
     "artistLine": "Art by Luka Kunakh",
     "coverImage": "images/site/rotten-harvest-key-art.webp",
+    "shareImage": "images/share/rotten-harvest.jpg",
     "bundle": {
       "map": { "image": "images/site/maps/festival-grounds-gridded-dawn-int.webp" },
       "handout": true,
@@ -386,6 +387,7 @@
     "shortHook": "A locked-room killing aboard an airship, three days from port.",
     "artistLine": "New art coming",
     "coverImage": "images/site/aurora-dawn-key-art.webp",
+    "shareImage": "images/share/aurora-dawn.jpg",
     "bundle": {
       "map": { "image": "images/site/aurora-dawn-key-art.webp", "placeholder": true },
       "handout": true,
@@ -486,6 +488,7 @@
     "shortHook": "Every reflection in the hall of mirrors smiles back a little too wide.",
     "artistLine": "New art by Rio",
     "coverImage": "images/site/carnival-key-art.webp",
+    "shareImage": "images/share/carnival.jpg",
     "bundle": {
       "map": { "image": "images/site/carnival-key-art.webp", "placeholder": true },
       "handout": true,

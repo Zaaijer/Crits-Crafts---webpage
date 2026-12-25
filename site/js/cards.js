@@ -69,13 +69,21 @@ function addBundle(card, book, bundle) {
   if (pieces) card.classList.add('bundle');
 }
 
+// The address of an adventure's page. On the live site that's the clean
+// /adventures/<id>/ page (built on every deploy); in Live Preview on your own
+// computer those pages don't exist, so it links to adventure.html?id=<id>.
+function adventureUrl(slug) {
+  const local = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  return local ? `adventure.html?id=${slug}` : `/adventures/${slug}/`;
+}
+
 function buildAdventureCard(slug, product) {
   const colors = product.colors || {};
   const isRemaster = product.status === 'remaster';
 
   // The whole card is one link to that adventure's page.
   const card = makeEl('a', 'card');
-  card.href = `adventure.html?id=${slug}`;
+  card.href = adventureUrl(slug);
   // These two CSS variables color the genre tag, the arrow on hover and
   // the backdrop behind the book (see .card rules in css/home.css).
   card.style.setProperty('--acc', colors.onLight || '#7A5A1E');

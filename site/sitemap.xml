@@ -4,9 +4,11 @@
   <url><loc>https://critscrafts.com/</loc></url>
   <url><loc>https://critscrafts.com/adventures.html</loc></url>
   <url><loc>https://critscrafts.com/rotten-harvest</loc></url>
-  <url><loc>https://critscrafts.com/adventure.html?id=a-rotten-harvest</loc></url>
-  <url><loc>https://critscrafts.com/adventure.html?id=murder-on-the-aurora-dawn</loc></url>
-  <url><loc>https://critscrafts.com/adventure.html?id=the-carnival-of-forgotten-smiles</loc></url>
+  <!-- adventures:start -->
+  <url><loc>https://critscrafts.com/adventures/a-rotten-harvest/</loc></url>
+  <url><loc>https://critscrafts.com/adventures/murder-on-the-aurora-dawn/</loc></url>
+  <url><loc>https://critscrafts.com/adventures/the-carnival-of-forgotten-smiles/</loc></url>
+  <!-- adventures:end -->
   <url><loc>https://critscrafts.com/privacy.html</loc></url>
   <url><loc>https://critscrafts.com/cookies.html</loc></url>
   <url><loc>https://critscrafts.com/terms.html</loc></url>

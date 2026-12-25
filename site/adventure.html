@@ -3,6 +3,10 @@
   adventure.html — the ONE page template for every adventure.
   There is no separate HTML file per adventure: which one shows depends on
   the URL, e.g. adventure.html?id=a-rotten-harvest.
+  On the live site each adventure also has a clean address,
+  /adventures/a-rotten-harvest/, built from this file on every deploy by
+  scripts/build-adventure-pages.mjs (with that adventure's own title, text
+  and share image). Edit this file, never the generated copies.
 
   How it works: elements below with an id or a data-field start out empty.
   js/product-loader.js reads the "id" from the URL, looks it up in

@@ -40,6 +40,7 @@ Design and copy decisions are made in the Crits & Crafts Claude Project (with a 
 - Images: WebP, no wider than 2000px (spreads 2400px), lowercase names with hyphens (no spaces or `&`), in `site/images/<adventure>/` or `site/images/site/`. Share images (1200×630 JPG) go in `site/images/share/`.
 - All adventure content lives in `site/data/products.json`; pages are built from it. Add or change adventures there, not in the HTML.
 - Keep existing fields when adding new ones; other code may still read them.
+- Adventure pages: on the live site they live at `/adventures/<id>/`, generated from `site/adventure.html` by `scripts/build-adventure-pages.mjs`, which Netlify runs on every deploy. Never edit or commit `site/adventures/` (it's in `.gitignore`). Link to an adventure with `adventureUrl(id)` from `js/cards.js`; locally that gives `adventure.html?id=<id>`. Each adventure's share image is `shareImage` in `products.json` (1200×630 JPG).
 
 **Security policy**
 - No inline `<script>` blocks or `onclick=` attributes: put scripts in `site/js/`. The security policy in `site/_headers` blocks inline scripts (JSON-LD data blocks are fine).
