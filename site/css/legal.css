@@ -1,0 +1,26 @@
+/* legal.css: the privacy statement, cookie policy and terms pages.
+   One light reading column, loaded after base.css. */
+.legal{padding:72px 0 96px}
+.legal .col{max-width:760px;margin:0 auto;padding:0 24px}
+.legal h1{font-size:46px;line-height:1.08;margin:0 0 14px;color:var(--text-dark)}
+.legal .updated{font-size:14px;color:var(--text-dark-dim);margin:0 0 28px}
+.legal .draft{background:#EDE4D3;border:1px solid var(--line-dark);border-radius:6px;padding:14px 18px;font-size:15px;line-height:1.5;margin:0 0 36px}
+.legal .draft strong{color:var(--text-dark)}
+.legal h2{font-size:28px;line-height:1.2;margin:44px 0 12px;color:var(--text-dark)}
+.legal h3{font-family:var(--sans);font-size:16px;font-weight:600;margin:26px 0 6px;color:var(--text-dark)}
+.legal p,.legal li{font-size:16.5px;line-height:1.65}
+.legal li{color:var(--text-dark-dim);margin:0 0 6px}
+.legal ul{padding-left:22px;margin:0 0 16px}
+.legal a{color:var(--antique);text-decoration:underline;text-underline-offset:3px}
+.legal strong{color:var(--text-dark);font-weight:600}
+.legal .tbl{overflow-x:auto;margin:14px 0 20px}
+.legal table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;color:var(--text-dark-dim)}
+.legal th{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-align:left;color:var(--text-dark);padding:10px 12px 10px 0;border-bottom:1px solid var(--line-dark)}
+.legal td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line-dark);vertical-align:top}
+.legal td:first-child{color:var(--text-dark);font-weight:500;min-width:120px}
+@media (max-width:700px){
+  .legal{padding:48px 0 64px}
+  .legal h1{font-size:36px}
+  .legal h2{font-size:24px}
+  .legal table{min-width:560px}
+}

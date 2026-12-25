@@ -1,0 +1,25 @@
+# _headers: extra instructions Netlify sends to the browser with each file.
+# Lines under "/*" apply to every page and file on the site.
+
+/*
+  # Always use the secure https:// version of the site (for one year).
+  Strict-Transport-Security: max-age=31536000
+  # Don't let the browser guess file types (blocks a trick to run disguised scripts).
+  X-Content-Type-Options: nosniff
+  # When someone clicks a link to another site, only tell it "critscrafts.com", not the full page address.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # The site never needs the camera, microphone or location, so switch them off.
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # Other websites may not show our pages inside a frame (stops click-jacking).
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+
+# Images and fonts rarely change, so browsers may keep them for 7 days.
+# (CSS, JS and HTML keep Netlify's default: the browser checks for a newer
+# version each visit, which is quick and means updates show up right away.)
+# If you replace an image but keep its file name, some visitors may see the
+# old one for up to a week. Give a changed image a new name to avoid that.
+/images/*
+  Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

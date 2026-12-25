@@ -1,0 +1,505 @@
+{
+  "a-rotten-harvest": {
+    "title": "A Rotten Harvest",
+    "genre": "Cozy Horror",
+    "tagline": "A cozy-horror harvest festival one-shot for 5th Edition",
+    "price": 15,
+    "levelRange": "1–4",
+    "partySize": "3–4 players",
+    "sessionLength": "3–4hr session",
+    "hook": [
+      "The lanterns are lit, the cider is warm, and Amberfield's Harvest Festival is about to crown its winner: a pumpkin twice the size of anything else on the stage. But farmer Wendell Furrow never came to claim it. The mayor asks your party to walk out to his farm and check on him. What you find there makes one thing clear. Whatever took root in Wendell's fields is already sitting in the middle of town, and tonight it wakes up."
+    ],
+    "whatsIncluded": [
+      "Full adventure PDF",
+      "VTT-ready battle maps (Roll20 & Foundry)",
+      "Character token sheet",
+      "Print-ready version",
+      "Atmospheric music playlist",
+      "Theater-of-the-Mind location backdrops",
+      "Printable magic item cards"
+    ],
+    "pacing": [
+      "Festival Night",
+      "The Road to the Farm",
+      "Something in the Barn",
+      "The Pumpkin Wakes"
+    ],
+    "profile": {
+      "investigation": 50,
+      "social": 55,
+      "combat": 60,
+      "tension": 70,
+      "prepRequired": 30
+    },
+    "images": {
+      "gallery": [
+        {
+          "label": "Cover image",
+          "tone": "amber",
+          "src": "images/rotten-harvest/cover-image.webp"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "blue",
+          "src": "images/rotten-harvest/festival-girl.webp"
+        },
+        {
+          "label": "Key art",
+          "tone": "moss",
+          "src": "images/rotten-harvest/pumpkin-devourer.webp"
+        }
+      ]
+    },
+    "locationsSpotlight": {
+      "name": "Wendell's barn",
+      "description": "A red glow leaks between the boards. Something inside is still breathing.",
+      "image": "images/site/wendells-barn.webp",
+      "tone": "amber",
+      "moreCount": 6
+    },
+    "mapsSpotlight": {
+      "name": "Festival Square Battle Map",
+      "description": "Dawn and night, gridded and gridless, built for the final showdown.",
+      "image": "images/rotten-harvest/amberfield-map-full.webp",
+      "tone": "blue",
+      "moreCount": 1
+    },
+    "npcSpotlight": {
+      "name": "Wendell Furrow",
+      "description": "All he wanted was the biggest pumpkin in Amberfield. Nobody has seen him since he got it.",
+      "image": "images/rotten-harvest/wendell.webp",
+      "tone": "moss",
+      "moreCount": 3
+    },
+    "previewEmbedUrl": "",
+    "previewNote": "",
+    "status": "available",
+    "colors": {
+      "accent": "#C8642B",
+      "onLight": "#A94F1E",
+      "tint": "#EBD9C8"
+    },
+    "cardGenre": "Cozy horror",
+    "shortHook": "A harvest festival, a missing farmer and a pumpkin that should never have grown that big.",
+    "artistLine": "Art by Luka Kunakh",
+    "coverImage": "images/site/rotten-harvest-key-art.webp",
+    "bundle": {
+      "map": { "image": "images/site/maps/festival-grounds-gridded-dawn-int.webp" },
+      "handout": true,
+      "tokens": [
+        { "image": "images/site/rotten-harvest-key-art.webp", "position": "30% 25%", "placeholder": true },
+        { "image": "images/site/rotten-harvest-key-art.webp", "position": "62% 40%", "placeholder": true },
+        { "image": "images/site/rotten-harvest-key-art.webp", "position": "45% 70%", "placeholder": true }
+      ]
+    },
+    "keyArt": "images/rotten-harvest/cover-image.webp",
+    "keyArtMirrored": true,
+    "tags": [
+      "D&D 5E",
+      "Horror"
+    ],
+    "checklist": [
+      "Full module, PDF",
+      "Battle maps",
+      "Player handouts",
+      "Playlist",
+      "Instant download"
+    ],
+    "optionalExtra": "Softcover",
+    "pricePrefix": "Starting from",
+    "softcoverPrice": 30,
+    "softcoverBuyLink": "",
+    "kickstarterBackers": "150+",
+    "artist": {
+      "name": "Luka Kunakh",
+      "shortName": "Luka",
+      "portfolio": "",
+      "noAiClaim": false
+    },
+    "setup": {
+      "heading": "A harvest festival, a missing farmer.",
+      "readAloud": "The lanterns are lit. The cider is warm. On the judging stage sits a pumpkin twice the size of anything else in Amberfield, and the farmer who grew it is nowhere to be seen.",
+      "body": "The mayor sends your party to Wendell's farm. Whatever took root in his fields is already in town, and tonight it wakes up.",
+      "acts": [
+        "The Harvest Festival",
+        "The Farmside",
+        "The Confrontation"
+      ]
+    },
+    "night": [
+      {
+        "label": "Investigation",
+        "value": "Medium",
+        "level": 50
+      },
+      {
+        "label": "Roleplay",
+        "value": "Low-medium",
+        "level": 30
+      },
+      {
+        "label": "Combat",
+        "value": "High",
+        "level": 85
+      },
+      {
+        "label": "Tension",
+        "value": "High",
+        "level": 85
+      }
+    ],
+    "prepTime": "Low, one read-through",
+    "box": {
+      "image": "images/site/rotten-harvest-package.webp",
+      "heading": "Everything for the evening.",
+      "items": [
+        "The full adventure module, print and screen versions",
+        "Battle maps: dawn and night, gridded and gridless, VTT and print",
+        "Hand-crafted NPCs & Monsters, with art and stat blocks",
+        "Player handouts and printable magic item cards",
+        "A playlist to set the mood at the table"
+      ]
+    },
+    "lookInside": {
+      "heading": "Read a few pages first.",
+      "text": "Two spreads from the 40-page module, exactly as they're printed. Click a spread to read it full size.",
+      "spreads": [
+        {
+          "label": "Location",
+          "title": "Wendell's farm",
+          "caption": "Act 2: The Farmside",
+          "pages": "18 and 19",
+          "image": "images/site/spreads/rotten-harvest-18-19.webp"
+        },
+        {
+          "label": "Monster",
+          "title": "The Huskwalker",
+          "caption": "The Huskwalker",
+          "pages": "34 and 35",
+          "image": "images/site/spreads/rotten-harvest-34-35.webp"
+        }
+      ]
+    },
+    "reviews": {
+      "heading": "What DMs said after running it.",
+      "note": "Shared with permission, in their own words.",
+      "items": [
+        {
+          "quote": "[Quote about a moment at the table: what the players did when the pumpkin split open on the judging stage. Two sentences.]",
+          "name": "[Name]",
+          "detail": "Ran it for [4] players · Kickstarter backer",
+          "placeholder": true
+        },
+        {
+          "quote": "[Quote about prep: how long it took to get ready, or how easy it was to run straight from the page.]",
+          "name": "[Name]",
+          "detail": "Ran it on [Foundry VTT]",
+          "placeholder": true
+        },
+        {
+          "quote": "[Quote about the art, the battle maps or the playlist.]",
+          "name": "[Name]",
+          "detail": "Ran it for [5] players · [Reddit]",
+          "placeholder": true
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Questions DMs ask us.",
+      "askLink": "",
+      "items": [
+        {
+          "q": "Can I run it for 5 players, or at a higher level?",
+          "a": "It's written for levels 1 to 4, and the final fight already changes with your party's level. For a fifth player, use the module's own advice for a fight that runs too easy: let one more Bitterskin break away."
+        },
+        {
+          "q": "Does it work on Roll20 or Foundry?",
+          "a": "Yes. Every battle map and token is a high-resolution image, so you can import them into Roll20, Foundry or any other VTT, or print them for an in-person table."
+        },
+        {
+          "q": "Is it for the 2014 or the 2024 rules?",
+          "a": "[Which rules the stat blocks follow, and whether they work with both.]",
+          "placeholder": true
+        },
+        {
+          "q": "What does shipping cost for the softcover?",
+          "a": "[How shipping is calculated, with typical costs for the US and the EU.]",
+          "placeholder": true
+        }
+      ]
+    },
+    "battleMap": {
+      "heading": "Run it at dawn, or after dark.",
+      "text": "The module includes various battle maps, available in different versions:",
+      "specs": [
+        "Dawn and night versions",
+        "Gridded and gridless",
+        "Interior and exterior",
+        "For your VTT or for print"
+      ],
+      "name": "The Festival Grounds",
+      "area": "market square",
+      "images": {
+        "gridless-dawn-int": "images/site/maps/festival-grounds-gridless-dawn-int.webp",
+        "gridless-dawn-roof": "images/site/maps/festival-grounds-gridless-dawn-roof.webp",
+        "gridless-night-int": "images/site/maps/festival-grounds-gridless-night-int.webp",
+        "gridless-night-roof": "images/site/maps/festival-grounds-gridless-night-roof.webp",
+        "gridded-dawn-int": "images/site/maps/festival-grounds-gridded-dawn-int.webp",
+        "gridded-dawn-roof": "images/site/maps/festival-grounds-gridded-dawn-roof.webp",
+        "gridded-night-int": "images/site/maps/festival-grounds-gridded-night-int.webp",
+        "gridded-night-roof": "images/site/maps/festival-grounds-gridded-night-roof.webp"
+      }
+    },
+    "cast": {
+      "moreCount": 6,
+      "items": [
+        {
+          "name": "The Corrupted Harvest",
+          "type": "Monster · Boss",
+          "monster": true,
+          "image": ""
+        },
+        {
+          "name": "Karga Hollis",
+          "type": "NPC",
+          "monster": false,
+          "image": ""
+        },
+        {
+          "name": "Withered Stalker",
+          "type": "Monster",
+          "monster": true,
+          "image": ""
+        },
+        {
+          "name": "Wendell Furrow",
+          "type": "NPC",
+          "monster": false,
+          "image": ""
+        }
+      ]
+    },
+    "people": [
+      {
+        "role": "Story and play-testing",
+        "name": "Jane & Fabian",
+        "note": "Written for, and run at, our own table first."
+      },
+      {
+        "role": "Illustration",
+        "name": "Luka Kunakh",
+        "note": "Cover, locations and cast."
+      },
+      {
+        "role": "Maps",
+        "name": "Luka Kunakh",
+        "note": "Every battle map in the module."
+      }
+    ],
+    "peopleHeading": "The people behind Amberfield.",
+    "trackRecord": "We've done this before. A Rotten Harvest is our third one-shot, built the same way as the last two: play-tested and written to be run, not just read.",
+    "stickyLine": "A spooky D&D 5E one-shot"
+  },
+  "murder-on-the-aurora-dawn": {
+    "title": "Murder on the Aurora Dawn",
+    "genre": "Mystery",
+    "tagline": "A steampunk murder mystery adventure for 5th Edition",
+    "price": 5,
+    "buyLink": "https://critscrafts.lemonsqueezy.com/checkout/buy/67961a40-0b45-473b-a3a2-07c074ecfe92",
+    "levelRange": "3–5",
+    "partySize": "4–6 players",
+    "sessionLength": "3–4hr session",
+    "hook": [
+      "When the airship Aurora Dawn is three days from port, one of its wealthiest passengers turns up dead in a locked stateroom — and the killer is still aboard. Your party has until the ship docks to sort suspects from scapegoats, unravel motives tangled in old debts and older grudges, and catch a murderer before they slip away into the crowd at landing."
+    ],
+    "whatsIncluded": [
+      "Full adventure PDF",
+      "VTT-ready battle maps (Roll20 & Foundry)",
+      "Character token sheet",
+      "Print-ready version",
+      "Atmospheric music playlist",
+      "Theater-of-the-Mind location backdrops"
+    ],
+    "pacing": [
+      "Boarding",
+      "The Body",
+      "The Alibis Stop Adding Up",
+      "Landfall"
+    ],
+    "profile": {
+      "investigation": 85,
+      "social": 70,
+      "combat": 35,
+      "tension": 60,
+      "prepRequired": 20
+    },
+    "images": {
+      "gallery": [
+        {
+          "label": "Cover image",
+          "tone": "amber",
+          "src": "images/aurora-dawn/cover-image.webp"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "blue",
+          "src": "images/aurora-dawn/gallery-top-right.webp"
+        },
+        {
+          "label": "Key art",
+          "tone": "moss",
+          "src": "images/aurora-dawn/gallery-bottom-right.webp"
+        }
+      ]
+    },
+    "locationsSpotlight": {
+      "name": "The Grand Dining Hall",
+      "description": "Where the body is found — and where alibis start to crack.",
+      "image": "images/aurora-dawn/location.webp",
+      "tone": "amber",
+      "moreCount": 5
+    },
+    "mapsSpotlight": {
+      "name": "Full Deck Battle Map",
+      "description": "VTT-ready and print-ready, gridded for combat and roleplay alike.",
+      "image": "images/aurora-dawn/battlemap.webp",
+      "tone": "blue",
+      "moreCount": 2
+    },
+    "npcSpotlight": {
+      "name": "Mr. Aldous Renner",
+      "description": "He swears he never left the smoking room — but the porter remembers seeing him near the stateroom, coat still damp from the deck.",
+      "image": "images/aurora-dawn/npc.webp",
+      "tone": "moss",
+      "moreCount": 3
+    },
+    "previewEmbedUrl": "",
+    "previewNote": "",
+    "status": "remaster",
+    "colors": {
+      "accent": "#3E6A8A",
+      "onLight": "#2F5873",
+      "tint": "#D6DEE3"
+    },
+    "cardGenre": "Steampunk mystery",
+    "shortHook": "A locked-room killing aboard an airship, three days from port.",
+    "artistLine": "New art coming",
+    "coverImage": "images/site/aurora-dawn-key-art.webp",
+    "bundle": {
+      "map": { "image": "images/site/aurora-dawn-key-art.webp", "placeholder": true },
+      "handout": true,
+      "tokens": [
+        { "image": "images/site/aurora-dawn-key-art.webp", "position": "55% 30%", "placeholder": true },
+        { "image": "images/site/aurora-dawn-key-art.webp", "position": "70% 45%", "placeholder": true },
+        { "image": "images/site/aurora-dawn-key-art.webp", "position": "40% 60%", "placeholder": true }
+      ]
+    },
+    "keyArt": "images/site/aurora-dawn-key-art.webp",
+    "tags": [
+      "D&D 5E",
+      "Mystery",
+      "Steampunk"
+    ]
+  },
+  "the-carnival-of-forgotten-smiles": {
+    "title": "The Carnival of Forgotten Smiles",
+    "genre": "Horror",
+    "tagline": "Uncover the dark secrets behind a mysterious carnival in this thrilling one-shot for 5E.",
+    "price": 5,
+    "levelRange": "1–4",
+    "partySize": "4–6 players",
+    "sessionLength": "3–4hr session",
+    "hook": [
+      "A traveling carnival rolls into town overnight, its tents lit and its performers smiling — but the smiles never seem to move, and nobody in town remembers inviting it. When a local child goes missing after the opening show, your party has one night to find out what the carnival really is before it packs up and vanishes for good."
+    ],
+    "whatsIncluded": [
+      "Full adventure PDF",
+      "VTT-ready battle maps (Roll20 & Foundry)",
+      "Character token sheet",
+      "Print-ready version",
+      "Atmospheric music playlist",
+      "Theater-of-the-Mind location backdrops"
+    ],
+    "pacing": [
+      "Arrival",
+      "The Games Begin",
+      "A Child Vanishes",
+      "Behind the Tents"
+    ],
+    "profile": {
+      "investigation": 60,
+      "social": 55,
+      "combat": 30,
+      "tension": 85,
+      "prepRequired": 25
+    },
+    "images": {
+      "gallery": [
+        {
+          "label": "Cover image",
+          "tone": "plum",
+          "src": "images/carnival/cover-image.webp"
+        },
+        {
+          "label": "Interior scene",
+          "tone": "amber",
+          "src": "images/carnival/key-art.webp"
+        },
+        {
+          "label": "Key art",
+          "tone": "blue",
+          "src": "images/carnival/key-art-2.webp"
+        }
+      ]
+    },
+    "locationsSpotlight": {
+      "name": "The Hall of Mirrors",
+      "description": "Step inside, and every reflection smiles back a little too wide.",
+      "image": "",
+      "tone": "plum",
+      "moreCount": 4
+    },
+    "mapsSpotlight": {
+      "name": "Carnival Grounds Map",
+      "description": "VTT-ready and print-ready, laid out tent by tent for easy exploration.",
+      "image": "",
+      "tone": "amber",
+      "moreCount": 1
+    },
+    "npcSpotlight": {
+      "name": "The Ringmaster",
+      "description": "He remembers every visitor's name — even the ones who never told him.",
+      "image": "",
+      "tone": "blue",
+      "moreCount": 3
+    },
+    "previewEmbedUrl": "",
+    "previewNote": "",
+    "status": "remaster",
+    "colors": {
+      "accent": "#7A3E6E",
+      "onLight": "#6A3260",
+      "tint": "#E2D5DE"
+    },
+    "cardGenre": "Horror",
+    "shortHook": "Every reflection in the hall of mirrors smiles back a little too wide.",
+    "artistLine": "New art by Rio",
+    "coverImage": "images/site/carnival-key-art.webp",
+    "bundle": {
+      "map": { "image": "images/site/carnival-key-art.webp", "placeholder": true },
+      "handout": true,
+      "tokens": [
+        { "image": "images/site/carnival-key-art.webp", "position": "45% 25%", "placeholder": true },
+        { "image": "images/site/carnival-key-art.webp", "position": "58% 30%", "placeholder": true },
+        { "image": "images/site/carnival-key-art.webp", "position": "30% 40%", "placeholder": true }
+      ]
+    },
+    "keyArt": "images/carnival/key-art.webp",
+    "tags": [
+      "D&D 5E",
+      "Horror",
+      "Mystery"
+    ]
+  }
+}
