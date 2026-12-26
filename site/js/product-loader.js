@@ -110,13 +110,17 @@ function renderBuyBox(product) {
   setBuyLink(product.buyLink);
 }
 
-// Points both "Get the adventure" buttons (box and sticky bar) at a checkout.
-// With no link they go nowhere ("#"), so nothing breaks while it's missing.
+// Points both "Get the adventure" buttons (box and sticky bar) at a checkout,
+// opened in a new tab. With no link they go nowhere ("#"), so nothing breaks
+// while it's missing. A Payhip product link (payhip.com/b/<key>) is turned
+// into Payhip's direct checkout link (payhip.com/buy?link=<key>), so buyers
+// skip Payhip's product page and land straight on the checkout.
 function setBuyLink(url) {
+  const key = payhipKey(url);
   ['buy-main', 'buy-sticky'].forEach(id => {
     const btn = document.getElementById(id);
     if (url) {
-      btn.href = url;
+      btn.href = key ? `https://payhip.com/buy?link=${key}` : url;
       btn.target = '_blank';
       btn.rel = 'noopener';
     } else {
@@ -125,6 +129,12 @@ function setBuyLink(url) {
       btn.removeAttribute('rel');
     }
   });
+}
+
+// Gets the product key out of a Payhip link: "https://payhip.com/b/bQ2Fi" gives "bQ2Fi".
+function payhipKey(url) {
+  const match = /^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)/.exec(url || '');
+  return match ? match[1] : null;
 }
 
 // The Digital / + Softcover switch in the buy box and the sticky bar.

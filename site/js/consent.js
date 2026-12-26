@@ -114,7 +114,7 @@
 
     // Count clicks on buy buttons (only sent if the trackers are loaded)
     document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href*="lemonsqueezy.com"]');
+      var a = e.target.closest('a[href*="payhip.com"], a[href*="lemonsqueezy.com"]');
       if (!a) return;
       if (window.gtag) gtag('event', 'begin_checkout', { link_url: a.href });
       if (window.fbq) fbq('track', 'InitiateCheckout');
