@@ -14,6 +14,14 @@
 @keyframes cartBump{40%{transform:scale(1.3)}}
 nav.top .nav-right{display:flex;align-items:center}
 
+/* While the cart is open the page behind it doesn't scroll. Hiding the
+   scrollbar would make the page wider and jump sideways, so js/cart.js
+   measures the scrollbar (--sbw) and the page keeps that space as padding.
+   Fixed bars (sticky buy bar, cookie banner) get the same space. */
+html.cart-open{overflow:hidden;padding-right:var(--sbw,0px)}
+html.cart-open .sticky{right:var(--sbw,0px)}
+html.cart-open .consent{right:calc(16px + var(--sbw,0px))}
+
 /* --- The fold-out cart --- */
 .cart-scrim{position:fixed;inset:0;z-index:300;background:rgba(8,6,4,.55);opacity:0;pointer-events:none;transition:opacity .25s}
 .cart-scrim.open{opacity:1;pointer-events:auto}

@@ -279,14 +279,19 @@
     scrim.classList.add('open');
     panel.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    document.documentElement.style.overflow = 'hidden';
+    // Stop the page scrolling behind the cart, keeping the scrollbar's width
+    // so the page doesn't jump sideways (see css/cart.css)
+    var root = document.documentElement;
+    root.style.setProperty('--sbw', (window.innerWidth - root.clientWidth) + 'px');
+    root.classList.add('cart-open');
     setTimeout(function () { panel.querySelector('.cart-x').focus(); }, 50);
   }
   function close() {
     scrim.classList.remove('open');
     panel.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    document.documentElement.style.overflow = '';
+    document.documentElement.classList.remove('cart-open');
+    document.documentElement.style.removeProperty('--sbw');
     say('');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
