@@ -21,14 +21,17 @@
    If Shopify can't be reached, the buy buttons keep their normal
    link (buyLink in products.json), so the site can still sell.
 
-   Shopify's Storefront API is used without an access key
-   ("tokenless"): it allows reading products and managing a cart.
-   The store address must also be in the security policy
-   (connect-src in site/_headers).
+   Shopify's Storefront API is reached through the Headless channel
+   with its PUBLIC access token (below). That token is meant to sit
+   in website code: it can only read products and manage carts.
+   Never put the PRIVATE token here. Products must be published to
+   the Headless channel to show up. The store address must also be
+   in the security policy (connect-src in site/_headers).
    ========================================================== */
 (function () {
   var SHOP = 'critscrafts.myshopify.com';
   var API = 'https://' + SHOP + '/api/2026-10/graphql.json';
+  var PUBLIC_TOKEN = '7d9c343a7b232fa2dfc413607f4580fa'; // Headless channel, storefront "critscrafts.com" 
   var CART_KEY = 'cc-cart-id';
   var MAX_SOFTCOVERS = 9;
 
@@ -61,7 +64,7 @@
   function gql(query, variables) {
     return fetch(API, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': PUBLIC_TOKEN },
       body: JSON.stringify({ query: query, variables: variables || {} })
     }).then(function (r) {
       // On an error, include Shopify's own explanation in the console message
