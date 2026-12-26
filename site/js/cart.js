@@ -64,7 +64,8 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: query, variables: variables || {} })
     }).then(function (r) {
-      if (!r.ok) throw new Error('Shopify answered ' + r.status);
+      // On an error, include Shopify's own explanation in the console message
+      if (!r.ok) return r.text().then(function (t) { throw new Error('Shopify answered ' + r.status + ': ' + t.slice(0, 300)); });
       return r.json();
     }).then(function (j) {
       if (j.errors && j.errors.length) throw new Error(j.errors.map(function (e) { return e.message; }).join('; '));
