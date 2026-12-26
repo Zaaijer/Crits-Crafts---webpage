@@ -21,6 +21,7 @@ nav.top .nav-right{display:flex;align-items:center}
 html.cart-open{overflow:hidden;padding-right:var(--sbw,0px)}
 html.cart-open .sticky{right:var(--sbw,0px)}
 html.cart-open .consent{right:calc(16px + var(--sbw,0px))}
+html.cart-open .cart-panel{right:calc(12px + var(--sbw,0px))}
 
 /* --- The fold-out cart --- */
 .cart-scrim{position:fixed;inset:0;z-index:300;background:rgba(8,6,4,.55);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -72,6 +73,7 @@ html.cart-open .consent{right:calc(16px + var(--sbw,0px))}
 @media (max-width:700px){
   .cart-btn{margin-left:0;margin-right:2px}
   .cart-panel{top:0;right:0;bottom:0;width:100%;max-width:100%;border-radius:0;border:0;transform:translateX(100%);opacity:1}
+  html.cart-open .cart-panel{right:var(--sbw,0px);left:0;width:auto}
   .cart-panel.open{transform:none}
   .cart-foot{border-radius:0}
 }
