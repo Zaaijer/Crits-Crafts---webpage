@@ -16,15 +16,15 @@
   # payment platform, a video embed, a font), add its address here too, or
   # the browser will block it. Line by line:
   #   default-src   everything not listed below: only our own site
-  #   script-src    scripts: our files, Payhip checkout, Google Analytics, Meta Pixel
-  #   style-src     styles: our files, inline styles, Google Fonts (Kickstarter page), Payhip
+  #   script-src    scripts: our files, Google Analytics, Meta Pixel
+  #   style-src     styles: our files, inline styles, Google Fonts (Kickstarter page)
   #   font-src      fonts: our files, Google Fonts
-  #   img-src       images: our files, Payhip, plus the tracking pixels of Google and Meta
-  #   connect-src   where scripts may send data: Payhip, Google Analytics and Meta
-  #   frame-src     frames: the Payhip checkout popup, Mailchimp's signup response (Kickstarter page)
+  #   img-src       images: our files, plus the tracking pixels of Google and Meta
+  #   connect-src   where scripts may send data: Google Analytics and Meta
+  #   frame-src     hidden frames: Mailchimp's signup response (Kickstarter page)
   #   form-action   where forms may send to: our site and Mailchimp
   #   frame-ancestors  other websites may not show our pages in a frame (stops click-jacking)
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://payhip.com https://*.payhip.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://payhip.com https://*.payhip.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://payhip.com https://*.payhip.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net; connect-src 'self' https://payhip.com https://*.payhip.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://payhip.com https://*.payhip.com https://*.list-manage.com; form-action 'self' https://*.list-manage.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://*.list-manage.com; form-action 'self' https://*.list-manage.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   X-Frame-Options: SAMEORIGIN
 
 # Images and fonts rarely change, so browsers may keep them for 7 days.

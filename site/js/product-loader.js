@@ -110,18 +110,16 @@ function renderBuyBox(product) {
   setBuyLink(product.buyLink);
 }
 
-// Points both "Get the adventure" buttons (box and sticky bar) at a checkout.
-// With no link they go nowhere ("#"), so nothing breaks while it's missing.
-// A Payhip link (payhip.com/b/<key>) gets the labels Payhip's script
-// (loaded in adventure.html) looks for, so the click opens Payhip's checkout
-// as a popup on this page. If the script isn't there, the button opens
-// Payhip's checkout page in a new tab. Any other link opens in a new tab.
+// Points both "Get the adventure" buttons (box and sticky bar) at a checkout,
+// opened in a new tab. With no link they go nowhere ("#"), so nothing breaks
+// while it's missing. A Payhip product link (payhip.com/b/<key>) is turned
+// into Payhip's direct checkout link (payhip.com/buy?link=<key>), so buyers
+// skip Payhip's product page and land straight on the checkout.
 function setBuyLink(url) {
   const key = payhipKey(url);
   ['buy-main', 'buy-sticky'].forEach(id => {
     const btn = document.getElementById(id);
     if (url) {
-      // Payhip: if the popup can't open, go straight to Payhip's checkout page
       btn.href = key ? `https://payhip.com/buy?link=${key}` : url;
       btn.target = '_blank';
       btn.rel = 'noopener';
@@ -129,17 +127,6 @@ function setBuyLink(url) {
       btn.href = location.pathname + location.search + '#'; // this page, also under <base href="/">
       btn.removeAttribute('target');
       btn.removeAttribute('rel');
-    }
-    // Payhip's labels: which product, no Payhip button styling, open as a popup
-    btn.classList.toggle('payhip-buy-button', Boolean(key));
-    if (key) {
-      btn.dataset.product = key;
-      btn.dataset.theme = 'none';
-      btn.dataset.method = 'overlay';
-    } else {
-      delete btn.dataset.product;
-      delete btn.dataset.theme;
-      delete btn.dataset.method;
     }
   });
 }
