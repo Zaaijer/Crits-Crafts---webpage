@@ -190,26 +190,71 @@
     if (phone) {
       checkoutWindow = window.open(url, '_blank');
     } else {
-      var w = 520, h = Math.min(820, screen.availHeight - 60);
-      var left = Math.max(0, (window.screenX || 0) + (window.outerWidth - w) / 2);
-      var top = Math.max(0, (window.screenY || 0) + 40);
+      // A fixed-size window in the middle of the browser window. Its frame and
+      // corners belong to the visitor's browser and can't be styled.
+      var w = 500, h = Math.min(760, screen.availHeight - 80);
+      var left = Math.max(0, Math.round((window.screenX || 0) + (window.outerWidth - w) / 2));
+      var top = Math.max(0, Math.round((window.screenY || 0) + (window.outerHeight - h) / 2));
       checkoutWindow = window.open(url, 'cc-checkout', 'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
     }
     // A popup blocker stopped the window: go to the checkout in this tab instead
     if (!checkoutWindow) { location.href = url; return; }
     checkoutPending = true;
-    say('Checkout is open in a new window. Your cart stays here until the order is placed.');
+    if (!phone) showWaiting();
     var timer = setInterval(function () {
-      if (checkoutWindow && checkoutWindow.closed) { clearInterval(timer); checkBack(); }
-    }, 1000);
+      if (checkoutWindow && checkoutWindow.closed) {
+        clearInterval(timer);
+        hideWaiting();
+        checkBack(true);
+      }
+    }, 700);
   }
+
+  // While the checkout window is open: the cart folds away, the page stays
+  // dimmed, and a small card in the middle can bring the window back.
+  var waiting;
+  function showWaiting() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    if (!waiting) {
+      waiting = el('div', 'co-wait');
+      waiting.setAttribute('role', 'dialog');
+      waiting.setAttribute('aria-modal', 'true');
+      waiting.setAttribute('aria-label', 'Checkout in progress');
+      waiting.innerHTML = '<h2>Your checkout is open</h2><p>Finish your order in the checkout window. Your cart stays here until the order is placed.</p>';
+      var show = el('button', 'btn btn-gold', 'Show checkout window');
+      show.type = 'button';
+      show.addEventListener('click', function () { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.focus(); });
+      var cancel = el('button', 'co-wait-cancel', 'Close checkout');
+      cancel.type = 'button';
+      cancel.addEventListener('click', function () { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.close(); });
+      waiting.appendChild(show);
+      waiting.appendChild(cancel);
+      document.body.appendChild(waiting);
+    }
+    scrim.classList.add('open', 'deep');
+    waiting.classList.add('open');
+    setTimeout(function () { waiting.querySelector('.btn').focus(); }, 50);
+  }
+  function hideWaiting() {
+    if (waiting) waiting.classList.remove('open');
+    scrim.classList.remove('open', 'deep');
+    document.documentElement.classList.remove('cart-open');
+    document.documentElement.style.removeProperty('--sbw');
+  }
+
   // After the checkout window closes (or the buyer comes back to this tab):
   // a cart that Shopify no longer knows has become an order.
-  function checkBack() {
+  function checkBack(windowClosed) {
     if (!checkoutPending || !cart) return;
     var id = cart.id;
     fetchCart(id).then(function (c) {
-      if (c) { cart = c; render(); return; } // still a cart: closed without paying
+      if (c) {                     // still a cart: not paid (yet)
+        cart = c;
+        render();
+        if (windowClosed) { checkoutPending = false; open(); }
+        return;
+      }
       checkoutPending = false;
       cart = null;
       storeId(null);
@@ -244,7 +289,10 @@
 
   function buildPanel() {
     scrim = el('div', 'cart-scrim');
-    scrim.addEventListener('click', close);
+    scrim.addEventListener('click', function () {
+      if (waiting && waiting.classList.contains('open')) { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.focus(); return; }
+      close();
+    });
     panel = el('aside', 'cart-panel');
     panel.id = 'cart-panel';
     panel.setAttribute('role', 'dialog');
@@ -441,8 +489,8 @@
         btn.hidden = true;
       });
     // Coming back to this tab after the checkout
-    window.addEventListener('focus', checkBack);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkBack(); });
+    window.addEventListener('focus', function () { checkBack(false); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkBack(false); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
