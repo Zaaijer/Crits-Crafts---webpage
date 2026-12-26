@@ -112,8 +112,9 @@ function renderBuyBox(product) {
 
 // Points both "Get the adventure" buttons (box and sticky bar) at a checkout.
 // With no link they go nowhere ("#"), so nothing breaks while it's missing.
-// A Payhip link (payhip.com/b/<key>) opens Payhip's checkout as a popup on
-// this page; see initPayhip below. Any other link opens in a new tab.
+// A Payhip link (payhip.com/b/<key>) gets the labels Payhip's script looks
+// for, so the click opens Payhip's checkout as a popup on this page (see
+// loadPayhip below). Any other link opens in a new tab.
 function setBuyLink(url) {
   const key = payhipKey(url);
   ['buy-main', 'buy-sticky'].forEach(id => {
@@ -127,11 +128,19 @@ function setBuyLink(url) {
       btn.removeAttribute('target');
       btn.removeAttribute('rel');
     }
-    // The product key tells the popup which product to sell
-    if (key) btn.dataset.payhipProduct = key;
-    else delete btn.dataset.payhipProduct;
+    // Payhip's labels: which product, no Payhip button styling, open as a popup
+    btn.classList.toggle('payhip-buy-button', Boolean(key));
+    if (key) {
+      btn.dataset.product = key;
+      btn.dataset.theme = 'none';
+      btn.dataset.method = 'overlay';
+    } else {
+      delete btn.dataset.product;
+      delete btn.dataset.theme;
+      delete btn.dataset.method;
+    }
   });
-  if (key) initPayhip();
+  if (key) loadPayhip();
 }
 
 // Gets the product key out of a Payhip link: "https://payhip.com/b/bQ2Fi" gives "bQ2Fi".
@@ -140,28 +149,17 @@ function payhipKey(url) {
   return match ? match[1] : null;
 }
 
-// Loads Payhip's checkout script once, and makes buy buttons that carry a
-// product key open the checkout as a popup over this page.
-// If the script hasn't loaded (slow connection, blocked), the click simply
-// follows the link and opens the product on payhip.com in a new tab.
-let payhipReady = false;
-function initPayhip() {
-  if (payhipReady) return;
-  payhipReady = true;
-
+// Loads Payhip's checkout script once. It's added after the buttons have
+// their labels, so it finds them when it starts. If it doesn't load (slow
+// connection, blocked), the button opens the product on payhip.com in a new tab.
+let payhipLoaded = false;
+function loadPayhip() {
+  if (payhipLoaded) return;
+  payhipLoaded = true;
   const script = document.createElement('script');
   script.src = 'https://payhip.com/payhip.js';
   script.async = true;
   document.head.appendChild(script);
-
-  document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-payhip-product]');
-    if (!btn) return;
-    const checkout = window.Payhip && window.Payhip.Checkout;
-    if (!checkout || typeof checkout.open !== 'function') return; // fall back to the link
-    e.preventDefault();
-    checkout.open({ product: btn.dataset.payhipProduct, method: 'overlay' });
-  });
 }
 
 // The Digital / + Softcover switch in the buy box and the sticky bar.
