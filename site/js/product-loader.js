@@ -112,15 +112,17 @@ function renderBuyBox(product) {
 
 // Points both "Get the adventure" buttons (box and sticky bar) at a checkout.
 // With no link they go nowhere ("#"), so nothing breaks while it's missing.
-// A Payhip link (payhip.com/b/<key>) gets the labels Payhip's script looks
-// for, so the click opens Payhip's checkout as a popup on this page (see
-// loadPayhip below). Any other link opens in a new tab.
+// A Payhip link (payhip.com/b/<key>) gets the labels Payhip's script
+// (loaded in adventure.html) looks for, so the click opens Payhip's checkout
+// as a popup on this page. If the script isn't there, the button opens
+// Payhip's checkout page in a new tab. Any other link opens in a new tab.
 function setBuyLink(url) {
   const key = payhipKey(url);
   ['buy-main', 'buy-sticky'].forEach(id => {
     const btn = document.getElementById(id);
     if (url) {
-      btn.href = url;
+      // Payhip: if the popup can't open, go straight to Payhip's checkout page
+      btn.href = key ? `https://payhip.com/buy?link=${key}` : url;
       btn.target = '_blank';
       btn.rel = 'noopener';
     } else {
@@ -140,26 +142,12 @@ function setBuyLink(url) {
       delete btn.dataset.method;
     }
   });
-  if (key) loadPayhip();
 }
 
 // Gets the product key out of a Payhip link: "https://payhip.com/b/bQ2Fi" gives "bQ2Fi".
 function payhipKey(url) {
   const match = /^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)/.exec(url || '');
   return match ? match[1] : null;
-}
-
-// Loads Payhip's checkout script once. It's added after the buttons have
-// their labels, so it finds them when it starts. If it doesn't load (slow
-// connection, blocked), the button opens the product on payhip.com in a new tab.
-let payhipLoaded = false;
-function loadPayhip() {
-  if (payhipLoaded) return;
-  payhipLoaded = true;
-  const script = document.createElement('script');
-  script.src = 'https://payhip.com/payhip.js';
-  script.async = true;
-  document.head.appendChild(script);
 }
 
 // The Digital / + Softcover switch in the buy box and the sticky bar.
