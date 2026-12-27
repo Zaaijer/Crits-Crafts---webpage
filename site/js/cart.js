@@ -10,8 +10,10 @@
      same tab. When the buyer comes back (Back button, or the link on
      Shopify's thank-you page), the cart asks Shopify whether the
      order went through.
-   - Shipping costs show in the cart and under the buy button, so
-     nobody meets them for the first time at checkout (SHIPPING below).
+   - Shipping costs show in the cart and under the buy button, for the
+     visitor's region (guessed from the browser's time zone, changeable
+     under "Other countries"), so nobody meets them for the first time
+     at checkout (SHIPPING below).
 
    Where the data lives:
    - The cart itself lives at Shopify. This browser only remembers
@@ -63,12 +65,84 @@
     var sign = currency === 'EUR' || !currency ? '€' : currency + ' ';
     return sign + (n % 1 === 0 ? String(n) : n.toFixed(2));
   }
-  // "Shipping €4.95 Netherlands, €6.95 EU, €9.95 rest of world"
-  function shippingLine(softcovers) {
-    var parcels = Math.min(SHIPPING.length, Math.max(1, Math.ceil(softcovers / PER_PARCEL)));
-    var r = SHIPPING[parcels - 1];
-    return money(r.nl) + ' Netherlands, ' + money(r.eu) + ' EU, ' + money(r.world) + ' rest of world';
+  // ---------- Shipping by region ----------
+  // We guess the visitor's region from their browser's time zone
+  // (e.g. "Europe/Amsterdam"): free, no outside service, no cookie. It only
+  // picks which of three prices to show; "Other countries" lets the buyer
+  // change it, and Shopify charges the real rate for their address.
+  var REGION_KEY = 'cc-ship-region';
+  var REGIONS = [
+    { id: 'nl', name: 'Netherlands', line: 'to the Netherlands' },
+    { id: 'eu', name: 'Other EU countries', line: 'within the EU' },
+    { id: 'world', name: 'Rest of the world', line: 'outside the EU' }
+  ];
+  var EU_ZONES = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Madeira|Azores|Canary)|Africa\/Ceuta)$/;
+  var region = null;
+  function guessRegion() {
+    try { var saved = localStorage.getItem(REGION_KEY); if (saved && SHIPPING_FOR(saved)) return saved; } catch (e) { /* ignore */ }
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* ignore */ }
+    if (!tz) return 'nl';                       // can't tell: show the home rate
+    if (tz === 'Europe/Amsterdam') return 'nl';
+    return EU_ZONES.test(tz) ? 'eu' : 'world';
   }
+  function SHIPPING_FOR(id) { return REGIONS.filter(function (r) { return r.id === id; })[0]; }
+  function parcelsFor(softcovers) { return Math.min(SHIPPING.length, Math.max(1, Math.ceil(softcovers / PER_PARCEL))); }
+  function shipPrice(softcovers, id) { return money(SHIPPING[parcelsFor(softcovers) - 1][id || region]); }
+  function setRegion(id) {
+    region = id;
+    try { localStorage.setItem(REGION_KEY, id); } catch (e) { /* lasts for this page */ }
+    document.querySelectorAll('[data-ship-line]').forEach(function (n) { n.dispatchEvent(new Event('ship:update')); });
+  }
+
+  // A shipping line plus "Other countries", which unfolds a small table
+  // right below it. build(region) returns the line's text.
+  var tableCount = 0;
+  function shipLine(container, softcovers, build) {
+    var line = el('span', 'ship-text');
+    var more = el('button', 'ship-more', 'Other countries');
+    more.type = 'button';
+    var table = el('div', 'ship-table');
+    table.id = 'ship-table-' + (++tableCount);
+    table.hidden = true;
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', table.id);
+    function fill() {
+      line.textContent = build(SHIPPING_FOR(region));
+      table.innerHTML = '';
+      var cap = el('p', 'st-cap', softcovers > PER_PARCEL
+        ? 'Shipping for ' + softcovers + ' softcovers (' + parcelsFor(softcovers) + ' parcels)'
+        : 'Shipping per parcel (up to 3 softcovers)');
+      table.appendChild(cap);
+      REGIONS.forEach(function (r) {
+        var b = el('button', 'st-row');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(r.id === region));
+        b.appendChild(el('span', '', r.name));
+        b.appendChild(el('span', 'st-p', shipPrice(softcovers, r.id)));
+        b.addEventListener('click', function () { setRegion(r.id); more.focus(); });
+        table.appendChild(b);
+      });
+      table.appendChild(el('p', 'st-fine', 'Prices include VAT. Shopify calculates the exact rate for your address at checkout.'));
+    }
+    more.addEventListener('click', function () {
+      var show = table.hidden;
+      table.hidden = !show;
+      more.setAttribute('aria-expanded', String(show));
+    });
+    container.setAttribute('data-ship-line', '');
+    container.addEventListener('ship:update', function () {
+      fill();
+      table.hidden = true;
+      more.setAttribute('aria-expanded', 'false');
+    });
+    fill();
+    container.appendChild(line);
+    container.appendChild(document.createTextNode(' '));
+    container.appendChild(more);
+    container.appendChild(table);
+  }
+
   function storedId() { try { return localStorage.getItem(CART_KEY); } catch (e) { return null; } }
   function storeId(id) { try { if (id) localStorage.setItem(CART_KEY, id); else localStorage.removeItem(CART_KEY); } catch (e) { /* storage unavailable: the cart lasts for this page */ } }
   function track(event, value) {
@@ -340,17 +414,25 @@
     row.appendChild(el('span', 'v', money(cart.cost.subtotalAmount.amount, cart.cost.subtotalAmount.currencyCode)));
     foot.appendChild(row);
     if (softCount) {
-      // Shipping, shown before checkout (the number one reason people drop out
-      // of a checkout is costs they didn't see coming)
-      var parcels = Math.min(SHIPPING.length, Math.ceil(softCount / PER_PARCEL));
+      // Shipping, shown before checkout: costs people didn't see coming are
+      // the number one reason they drop out of a checkout
       var ship = el('div', 'cf-ship');
-      ship.appendChild(el('span', 'l', 'Shipping' + (parcels > 1 ? ' (' + parcels + ' parcels)' : '')));
-      ship.appendChild(el('span', 'v', shippingLine(softCount)));
+      var head = el('div', 'cf-ship-row');
+      var label = el('span', 'l');
+      head.appendChild(label);
+      var val = el('span', 'v');
+      head.appendChild(val);
+      ship.appendChild(head);
+      shipLine(ship, softCount, function (r) {
+        label.textContent = 'Shipping ' + r.line;
+        val.textContent = shipPrice(softCount);
+        return '';
+      });
       foot.appendChild(ship);
     }
     foot.appendChild(el('p', 'cf-note', softCount
-      ? 'Prices include VAT. Shipping is added at checkout for your address. Your digital files arrive by email right after payment; the softcover follows by post.'
-      : 'Prices include VAT. No shipping: your files arrive by email right after payment.'));
+      ? 'Digital files by email right after payment. Softcover by post.'
+      : 'Digital files by email right after payment. No shipping.'));
     var go = el('button', 'btn btn-gold cart-checkout', 'Continue to secure checkout');
     go.type = 'button';
     go.addEventListener('click', checkout);
@@ -435,17 +517,24 @@
     });
   }
 
-  // The line under the buy button on an adventure page: shipping for the
-  // softcover, or "no shipping" for digital. Follows the edition switch.
+  // The line under the buy button on an adventure page: the shipping price
+  // for the visitor's region when the softcover is chosen, or "instant
+  // download" for digital. Follows the edition switch.
   function showShipping() {
     var note = document.getElementById('buy-note');
     if (!note) return;
+    document.body.classList.add('ship-known');
+    var digital = el('span', 'bn-digital', 'Instant download by email.');
+    var soft = el('span', 'bn-soft');
+    shipLine(soft, 1, function (r) { return '+ ' + shipPrice(1) + ' shipping ' + r.line + ' ·'; });
+    note.innerHTML = '';
+    note.appendChild(digital);
+    note.appendChild(soft);
     function update() {
       var r = document.querySelector('input[name="edition"]:checked');
-      var soft = r && r.value === 'softcover';
-      note.textContent = soft
-        ? 'Shipping ' + shippingLine(1) + '. Up to 3 softcovers ship as one parcel. Digital files arrive by email right after payment.'
-        : 'Instant download. Your files arrive by email right after payment.';
+      var isSoft = Boolean(r && r.value === 'softcover');
+      digital.hidden = isSoft;
+      soft.hidden = !isSoft;
     }
     document.querySelectorAll('input[name="edition"], input[name="edition-sticky"]').forEach(function (i) {
       i.addEventListener('change', function () { setTimeout(update, 0); });
@@ -467,6 +556,7 @@
         if (!ok) return;
         ready = true;
         hookBuyButtons();
+        region = guessRegion();
         showShipping();
         var returning = false;
         try { returning = Boolean(sessionStorage.getItem(LEFT_KEY)); } catch (e) { /* ignore */ }

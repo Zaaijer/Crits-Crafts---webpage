@@ -60,9 +60,21 @@ html.cart-open .cart-panel{right:calc(12px + var(--sbw,0px))}
 .cf-row{display:flex;justify-content:space-between;align-items:baseline}
 .cf-row .l{font-size:15px;color:var(--text-light-dim)}
 .cf-row .v{font-family:var(--serif);font-size:26px;color:var(--text-light)}
-.cf-ship{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px;font-size:13px;line-height:1.45}
-.cf-ship .l{color:var(--text-light-dim);flex:none}
-.cf-ship .v{color:var(--text-light);text-align:right}
+.cf-ship{margin-top:8px;font-size:14px;line-height:1.45}
+.cf-ship-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cf-ship-row .l{color:var(--text-light-dim)}
+.cf-ship-row .v{color:var(--text-light)}
+.cf-ship .ship-text:empty{display:none}
+/* Shipping line + "Other countries" table (cart and adventure page) */
+.ship-more{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--text-light-mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ship-more:hover,.ship-more[aria-expanded="true"]{color:var(--text-light)}
+.ship-table{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.ship-table .st-cap{margin:0 0 6px;font-size:12px;color:var(--text-light-mute)}
+.ship-table .st-row{display:flex;justify-content:space-between;gap:12px;background:none;border:0;border-radius:4px;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);font:14px var(--sans);color:var(--text-light-dim);cursor:pointer;text-align:left}
+.ship-table .st-row:hover{background:var(--line);color:var(--text-light)}
+.ship-table .st-row[aria-pressed="true"]{color:var(--text-light);font-weight:600}
+.ship-table .st-p{color:var(--text-light)}
+.ship-table .st-fine{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--text-light-mute)}
 .cf-note{font-size:13px;line-height:1.5;color:var(--text-light-mute);margin:8px 0 16px}
 .cart-checkout{display:block;width:100%;border:0;cursor:pointer;text-align:center;font-size:16px;padding:15px 22px}
 .cf-secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--text-light-mute);margin-top:10px}
