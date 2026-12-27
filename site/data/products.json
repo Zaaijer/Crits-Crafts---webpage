@@ -3,6 +3,7 @@
     "title": "A Rotten Harvest",
     "world": {
       "place": "Amberfield",
+      "shield": "images/site/shields/amberfield.svg",
       "kind": "Village",
       "map": {
         "x": 50.5,
@@ -323,6 +324,7 @@
     "title": "Murder on the Aurora Dawn",
     "world": {
       "place": "Luminspire",
+      "shield": "images/site/shields/luminspire.svg",
       "kind": "City",
       "map": {
         "x": 30,
@@ -437,10 +439,11 @@
     "title": "The Carnival of Forgotten Smiles",
     "world": {
       "place": "Grimstone Crossing",
+      "shield": "images/site/shields/grimstone-crossing.svg",
       "kind": "Village",
       "map": {
-        "x": 80,
-        "y": 55
+        "x": 66,
+        "y": 60.5
       },
       "about": "A village at a crossroads. At dusk, lights appear on the road outside town, over tents that nobody saw arrive.",
       "loreShort": "The lights aren’t ordinary lanterns. They are glowing fey creatures.",

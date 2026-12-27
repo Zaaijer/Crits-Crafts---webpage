@@ -4,56 +4,51 @@
    closing band (.band) from home.css. Everything here is page layout.
    ========================================================================== */
 
-/* --- Top section: intro + place list on the left, map + panel on the right --- */
-.atlas{padding:44px 0 100px}
-.atlas-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+/* --- Top section: a compact title row, then the map as the main event --- */
+.atlas{padding:36px 0 96px}
+.atlas-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:28px}
 .atlas h1{font-size:64px;line-height:1.02}
-.atlas .lede{font-size:18px;line-height:1.6;color:var(--text-light-dim);margin:20px 0 30px}
+.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:440px}
 
 /* The upright sword next to the title is gold here (the front page uses it on a light section) */
 .atlas .ttl .m1 i{background:var(--gold)}
 .atlas .ttl .m2 i{border-color:var(--gold)}
 .atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
 
-/* One row per place: number, name, one canon line, adventure + status, round arrow */
-.place{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:16px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:6px;padding:20px 12px;color:var(--text-light);cursor:pointer;font:inherit;transition:background .2s}
-.place:hover,.place[aria-pressed="true"]{background:var(--ink-raised)}
-.place:focus-visible,.pin:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.place .name{display:block;font-family:var(--serif);font-size:24px;line-height:1.15}
-.place .quote{display:block;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;color:var(--text-light-dim);margin-top:6px}
-.place .sub{display:block;font-size:14px;color:var(--text-light-mute);margin-top:8px}
-.num{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--text-light);background:var(--acc,var(--ink-raised-2));margin-top:2px;flex:none}
-.place .arr{width:32px;height:32px;border-radius:50%;border:1px solid rgba(242,239,233,.3);display:inline-flex;align-items:center;justify-content:center;margin-top:2px;transition:background .3s,border-color .3s,transform .3s}
-.place:hover .arr{transform:translateX(3px)}
-.place[aria-pressed="true"] .arr{background:var(--acc);border-color:var(--acc)}
-.place-next{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding:18px 12px;color:var(--text-light-mute);font-size:15px}
-.place-next .num{background:none;border:1.5px dashed rgba(217,164,65,.7);color:var(--text-light-mute);margin-top:0}
+/* The map: full width of the page, pins placed in percent so they stay put at any width */
+.map{position:relative}
+.map-art{position:relative;aspect-ratio:1000/640;border:1px solid rgba(242,239,233,.12);border-radius:10px;overflow:hidden;background:var(--ink-raised)}
+.map-art > img{width:100%;height:100%;object-fit:cover}
+.atlas .credit{font-size:12px;color:var(--text-light-mute);margin:10px 0 0}
 
-/* The map, with pins placed in percent so they stay put at any width */
-.map{position:relative;aspect-ratio:1000/640;border:1px solid rgba(242,239,233,.12);border-radius:8px;overflow:hidden;background:var(--ink-raised)}
-.map img{width:100%;height:100%;object-fit:cover}
-.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
-.pin .num{margin:0;transition:transform .25s,box-shadow .25s}
-.pin[aria-pressed="true"] .num{transform:scale(1.15);box-shadow:0 0 0 7px rgba(217,164,65,.22),0 0 30px 8px rgba(217,164,65,.28)}
-.pin .label{font-family:var(--serif);font-size:15px;color:var(--text-light);text-shadow:0 1px 6px #000,0 0 2px #000;white-space:nowrap}
-.atlas-map .credit{font-size:12px;color:var(--text-light-mute);margin:10px 0 0}
+/* A pin is the place's shield with its name under it */
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.pin img{width:40px;height:47px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
+.pin:hover img{transform:translateY(-2px)}
+.pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 14px rgba(217,164,65,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.pin .label{font-family:var(--serif);font-size:16px;color:var(--text-light);text-shadow:0 1px 6px #000,0 0 2px #000;white-space:nowrap}
+.pin:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 
-/* The panel under the map: the chosen place */
-.place-panel{display:flex;gap:22px;margin-top:26px;background:var(--ink-raised);border:1px solid var(--line);border-radius:8px;padding:22px}
-.pp-img{width:200px;height:200px;object-fit:cover;border-radius:6px;flex:none}
-.pp-body{min-width:0;display:flex;flex-direction:column;gap:10px}
-.pp-tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(217,164,65,.55);color:var(--gold);border-radius:999px;padding:5px 11px}
-.tag-quiet{border-color:rgba(242,239,233,.22);color:var(--text-light-dim)}
-.pp-name{font-size:32px;line-height:1.1}
-.pp-about{font-size:15px;line-height:1.6;color:var(--text-light-dim);margin:0}
-.pp-lore{margin:4px 0;padding:2px 0 2px 16px;border-left:2px solid var(--acc,var(--gold))}
-.pp-quote{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.55;margin:0}
-.pp-source{font-size:13px;color:var(--text-light-mute);margin:6px 0 0}
-.pp-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
-.pp-meta{font-size:14px;color:var(--text-light-mute)}
-.pp-credit{font-size:12px;color:var(--text-light-mute);margin:0}
-.pp-credit:empty{display:none}
+/* The chosen place, in a card on the map (top right, over the uncharted part) */
+.place-card{position:absolute;top:20px;right:20px;width:28%;min-width:260px;max-width:320px;max-height:calc(100% - 40px);overflow:auto;box-sizing:border-box;background:var(--ink);border:1px solid rgba(242,239,233,.14);border-radius:8px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.pc-head{display:flex;gap:12px;align-items:center}
+.pc-shield{width:34px;height:40px;flex:none}
+.pc-name{font-size:26px;line-height:1.1}
+.pc-status{font-size:13px;color:var(--text-light-mute);margin:3px 0 0}
+.pc-img{width:100%;height:130px;object-fit:cover;border-radius:6px;margin-top:14px}
+.pc-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;margin:14px 0 0;padding-left:12px;border-left:2px solid var(--acc,var(--gold))}
+.pc-source{font-size:12px;color:var(--text-light-mute);margin:6px 0 0 14px}
+.pc-cta{display:block;text-align:center;margin-top:16px}
+
+/* The list under the map: shield, name and availability */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chip{display:flex;align-items:center;gap:12px;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 16px 10px 12px;color:var(--text-light);cursor:pointer;font:inherit;text-align:left;transition:background .2s,border-color .2s}
+.chip img{width:28px;height:33px;flex:none}
+.chip .name{display:block;font-family:var(--serif);font-size:18px;line-height:1.2}
+.chip .sub{display:block;font-size:13px;color:var(--text-light-mute)}
+.chip:hover{background:var(--ink-raised)}
+.chip[aria-pressed="true"]{background:var(--ink-raised);border-color:rgba(217,164,65,.55)}
+.chip-next{display:flex;align-items:center;gap:12px;border:1px dashed rgba(217,164,65,.45);border-radius:8px;padding:10px 16px;color:var(--text-light-mute);font-size:14px}
 
 /* --- "The map grows" (light) with the email signup --- */
 .grows{padding:80px 0 88px}
@@ -69,20 +64,24 @@
 .signup-success{font-family:var(--serif);font-size:18px;color:var(--text-dark)}
 .hp{position:absolute;left:-5000px}
 
-/* --- Phones (under 700px): one column; title, list, then map and panel --- */
+/* --- Narrower screens: the card moves under the map so it never covers a shield --- */
+@media (max-width:1000px){
+  .place-card{position:static;width:auto;max-width:none;max-height:none;margin-top:16px;box-shadow:none;background:var(--ink-raised)}
+}
+
+/* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
 @media (max-width:700px){
-  .atlas{padding:24px 0 64px}
-  .atlas-grid{grid-template-columns:1fr;gap:36px}
+  .atlas{padding:20px 0 64px}
   .atlas h1{font-size:44px}
   .atlas .lede{font-size:16px}
-  .pin .num{width:24px;height:24px;font-size:12px}
+  .map-art{border-radius:8px}
+  .pin img{width:26px;height:31px}
   .pin .label{font-size:12px}
-  .place-panel{flex-direction:column}
-  .pp-img{width:100%;height:180px}
+  .legend{flex-direction:column}
   .grows{padding:56px 0 64px}
   .grows-grid{grid-template-columns:1fr}
   .grows h2{font-size:32px}
 }
 @media (prefers-reduced-motion: reduce){
-  .place,.place .arr,.pin .num{transition:none}
+  .chip,.pin img{transition:none}
 }

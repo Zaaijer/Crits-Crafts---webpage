@@ -4,7 +4,7 @@
   Hand-written HTML, no framework and no build step. Styling comes from
   css/base.css (shared), css/home.css (the sword ornaments and closing band)
   and css/world.css (this page).
-  The list of places, the map pins and the panel under the map are filled in
+  The map pins (a shield per place), the place card on the map and the list under it are filled in
   by js/world.js from data/products.json: every adventure with a "world"
   block shows up here. To add a place, add that block to the adventure.
   Design source: the "Recommended page" on the World page design canvas.
@@ -47,35 +47,30 @@
 
 <main>
 <section class="atlas">
-  <div class="wrap atlas-grid">
-    <div class="atlas-intro">
+  <div class="wrap">
+    <header class="atlas-head">
       <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The world</span><span class="m m2" aria-hidden="true"><i></i></span><h1>Vertellen</h1></div>
-      <p class="lede">Every adventure we make happens somewhere in this world. Three places have been told so far. More of the map fills in with each new adventure.</p>
-      <!-- Filled in by js/world.js: one button per place -->
-      <div class="places" id="places" role="group" aria-label="Places in Vertellen"></div>
-      <div class="place-next"><span class="num" aria-hidden="true">+</span><span>The next place is being written.</span></div>
-    </div>
+      <p class="lede">Every adventure we make happens somewhere in this world. Pick a shield to see what happened there.</p>
+    </header>
 
-    <div class="atlas-map">
-      <div class="map" id="map">
+    <!-- The map is the page. Pins (one shield per place) and the place card
+         on top of it are added by js/world.js from data/products.json. -->
+    <div class="map">
+      <div class="map-art" id="map">
         <img src="images/site/world-map-placeholder.svg" alt="Map of Vertellen with the places our adventures happen" width="1000" height="640">
-        <!-- Pins are added here by js/world.js, placed with world.map.x / y (percent) -->
       </div>
-      <p class="credit">Map: placeholder drawing. Final map by [cartographer].</p>
-
-      <!-- The chosen place: filled in by js/world.js -->
-      <article class="place-panel" id="place-panel" aria-live="polite" hidden>
-        <img class="pp-img" alt="">
-        <div class="pp-body">
-          <div class="pp-tags"><span class="tag pp-kind"></span><span class="tag tag-quiet pp-status"></span></div>
-          <h2 class="pp-name"></h2>
-          <p class="pp-about"></p>
-          <blockquote class="pp-lore"><p class="pp-quote"></p><p class="pp-source"></p></blockquote>
-          <div class="pp-act"><a class="btn pp-cta" href="adventures.html"></a><span class="pp-meta"></span></div>
-          <p class="pp-credit"></p>
-        </div>
+      <article class="place-card" id="place-card" aria-live="polite" hidden>
+        <div class="pc-head"><img class="pc-shield" alt="" width="40" height="47"><div><h2 class="pc-name"></h2><p class="pc-status"></p></div></div>
+        <img class="pc-img" alt="">
+        <p class="pc-quote"></p>
+        <p class="pc-source"></p>
+        <a class="btn pc-cta" href="adventures.html"></a>
       </article>
     </div>
+    <p class="credit">Map: placeholder drawing. Final map by [cartographer].</p>
+
+    <!-- The places as a list: name and availability. Same buttons as the map pins. -->
+    <div class="legend" id="places" role="group" aria-label="Places in Vertellen"></div>
   </div>
 </section>
 
