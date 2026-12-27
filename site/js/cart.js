@@ -6,9 +6,12 @@
      a cart that folds out from the top right, where buyers can
      switch edition, change the number of softcovers and remove items.
    - On an adventure page, "Add to cart" adds the chosen edition.
-   - "Checkout" opens Shopify's checkout in a popup window
-     (a new tab on phones). When that window closes, the cart
-     asks Shopify whether the order went through.
+   - "Continue to secure checkout" opens Shopify's checkout in this
+     same tab. When the buyer comes back (Back button, or the link on
+     Shopify's thank-you page), the cart asks Shopify whether the
+     order went through.
+   - Shipping costs show in the cart and under the buy button, so
+     nobody meets them for the first time at checkout (SHIPPING below).
 
    Where the data lives:
    - The cart itself lives at Shopify. This browser only remembers
@@ -35,6 +38,16 @@
   var CART_KEY = 'cc-cart-id';
   var MAX_SOFTCOVERS = 9;
 
+  // Shipping (PostNL letterbox parcel, up to 3 softcovers per parcel).
+  // These must match the shipping rates set in Shopify (Settings > Shipping).
+  // Change them here when PostNL or Shopify prices change.
+  var PER_PARCEL = 3;
+  var SHIPPING = [            // one row per number of parcels: 1, 2, 3
+    { nl: 4.95, eu: 6.95, world: 9.95 },
+    { nl: 8.95, eu: 12.95, world: 18.95 },
+    { nl: 12.95, eu: 18.95, world: 27.95 }
+  ];
+
   var products = {};   // data/products.json
   var variants = {};   // adventure id -> { digital: {...}, softcover: {...} }
   var byVariant = {};  // Shopify variant id -> { id, edition }
@@ -42,8 +55,6 @@
   var ready = false;   // true once the Shopify products are known
   var queue = Promise.resolve();
   var lastFocus = null;
-  var checkoutWindow = null;
-  var checkoutPending = false;
 
   // ---------- Small helpers ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -51,6 +62,12 @@
     var n = Number(amount);
     var sign = currency === 'EUR' || !currency ? '€' : currency + ' ';
     return sign + (n % 1 === 0 ? String(n) : n.toFixed(2));
+  }
+  // "Shipping €4.95 Netherlands, €6.95 EU, €9.95 rest of world"
+  function shippingLine(softcovers) {
+    var parcels = Math.min(SHIPPING.length, Math.max(1, Math.ceil(softcovers / PER_PARCEL)));
+    var r = SHIPPING[parcels - 1];
+    return money(r.nl) + ' Netherlands, ' + money(r.eu) + ' EU, ' + money(r.world) + ' rest of world';
   }
   function storedId() { try { return localStorage.getItem(CART_KEY); } catch (e) { return null; } }
   function storeId(id) { try { if (id) localStorage.setItem(CART_KEY, id); else localStorage.removeItem(CART_KEY); } catch (e) { /* storage unavailable: the cart lasts for this page */ } }
@@ -182,85 +199,36 @@
   }
 
   // ---------- Checkout ----------
+  // The checkout opens in this same tab, like most web shops: no popup
+  // blockers, no window hiding behind the page, and the browser's Back
+  // button brings the buyer straight back to their cart.
+  // Before leaving we note the cart's number for this tab (sessionStorage),
+  // so that on the way back we can tell "came back to shop" from "ordered".
+  var LEFT_KEY = 'cc-checkout-cart';
   function checkout() {
     if (!cart || !cart.checkoutUrl) return;
     track('begin_checkout', Number(cart.cost.subtotalAmount.amount));
-    var url = cart.checkoutUrl;
-    var phone = window.matchMedia('(max-width: 700px)').matches;
-    if (phone) {
-      checkoutWindow = window.open(url, '_blank');
-    } else {
-      // A fixed-size window in the middle of the browser window. Its frame and
-      // corners belong to the visitor's browser and can't be styled.
-      var w = 500, h = Math.min(760, screen.availHeight - 80);
-      var left = Math.max(0, Math.round((window.screenX || 0) + (window.outerWidth - w) / 2));
-      var top = Math.max(0, Math.round((window.screenY || 0) + (window.outerHeight - h) / 2));
-      checkoutWindow = window.open(url, 'cc-checkout', 'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
-    }
-    // A popup blocker stopped the window: go to the checkout in this tab instead
-    if (!checkoutWindow) { location.href = url; return; }
-    checkoutPending = true;
-    if (!phone) showWaiting();
-    var timer = setInterval(function () {
-      if (checkoutWindow && checkoutWindow.closed) {
-        clearInterval(timer);
-        hideWaiting();
-        checkBack(true);
-      }
-    }, 700);
+    try { sessionStorage.setItem(LEFT_KEY, cart.id); } catch (e) { /* no storage: no welcome-back note */ }
+    var go = foot.querySelector('.cart-checkout');
+    if (go) { go.disabled = true; go.textContent = 'Opening secure checkout…'; }
+    location.href = cart.checkoutUrl;
   }
 
-  // While the checkout window is open: the cart folds away, the page stays
-  // dimmed, and a small card in the middle can bring the window back.
-  var waiting;
-  function showWaiting() {
-    panel.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    if (!waiting) {
-      waiting = el('div', 'co-wait');
-      waiting.setAttribute('role', 'dialog');
-      waiting.setAttribute('aria-modal', 'true');
-      waiting.setAttribute('aria-label', 'Checkout in progress');
-      waiting.innerHTML = '<h2>Your checkout is open</h2><p>Finish your order in the checkout window. Your cart stays here until the order is placed.</p>';
-      var show = el('button', 'btn btn-gold', 'Show checkout window');
-      show.type = 'button';
-      show.addEventListener('click', function () { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.focus(); });
-      var cancel = el('button', 'co-wait-cancel', 'Close checkout');
-      cancel.type = 'button';
-      cancel.addEventListener('click', function () { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.close(); });
-      waiting.appendChild(show);
-      waiting.appendChild(cancel);
-      document.body.appendChild(waiting);
-    }
-    scrim.classList.add('open', 'deep');
-    waiting.classList.add('open');
-    setTimeout(function () { waiting.querySelector('.btn').focus(); }, 50);
-  }
-  function hideWaiting() {
-    if (waiting) waiting.classList.remove('open');
-    scrim.classList.remove('open', 'deep');
-    document.documentElement.classList.remove('cart-open');
-    document.documentElement.style.removeProperty('--sbw');
-  }
-
-  // After the checkout window closes (or the buyer comes back to this tab):
-  // a cart that Shopify no longer knows has become an order.
-  function checkBack(windowClosed) {
-    if (!checkoutPending || !cart) return;
-    var id = cart.id;
-    fetchCart(id).then(function (c) {
-      if (c) {                     // still a cart: not paid (yet)
+  // Back from the checkout: a cart Shopify no longer knows has become an order.
+  function checkReturn() {
+    var left;
+    try { left = sessionStorage.getItem(LEFT_KEY); sessionStorage.removeItem(LEFT_KEY); } catch (e) { return; }
+    if (!left) return;
+    fetchCart(left).then(function (c) {
+      if (c) {                     // still a cart: they came back to keep shopping
         cart = c;
-        render();
-        if (windowClosed) { checkoutPending = false; open(); }
+        open();
         return;
       }
-      checkoutPending = false;
       cart = null;
       storeId(null);
-      render();
       open('Thank you for your order. Your download links are on their way by email.');
-    }).catch(function () { /* try again on the next return */ });
+    }).catch(function () { render(); });
   }
 
   // ---------- The icon and the panel ----------
@@ -289,10 +257,7 @@
 
   function buildPanel() {
     scrim = el('div', 'cart-scrim');
-    scrim.addEventListener('click', function () {
-      if (waiting && waiting.classList.contains('open')) { if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.focus(); return; }
-      close();
-    });
+    scrim.addEventListener('click', close);
     panel = el('aside', 'cart-panel');
     panel.id = 'cart-panel';
     panel.setAttribute('role', 'dialog');
@@ -364,26 +329,35 @@
       return;
     }
     foot.style.display = '';
-    var soft = false;
+    var softCount = 0;
     lines.forEach(function (line) {
       var info = byVariant[line.merchandise.id];
-      if (info && info.edition === 'softcover') soft = true;
+      if (info && info.edition === 'softcover') softCount += line.quantity;
       list.appendChild(itemRow(line, info));
     });
     var row = el('div', 'cf-row');
     row.appendChild(el('span', 'l', 'Subtotal'));
     row.appendChild(el('span', 'v', money(cart.cost.subtotalAmount.amount, cart.cost.subtotalAmount.currencyCode)));
     foot.appendChild(row);
-    foot.appendChild(el('p', 'cf-note', soft
-      ? 'Prices include VAT. Shipping for your softcovers is added at checkout, as one parcel. Digital files arrive by email right after payment.'
-      : 'Prices include VAT. Your files arrive by email right after payment.'));
-    var go = el('button', 'btn btn-gold cart-checkout', 'Checkout');
+    if (softCount) {
+      // Shipping, shown before checkout (the number one reason people drop out
+      // of a checkout is costs they didn't see coming)
+      var parcels = Math.min(SHIPPING.length, Math.ceil(softCount / PER_PARCEL));
+      var ship = el('div', 'cf-ship');
+      ship.appendChild(el('span', 'l', 'Shipping' + (parcels > 1 ? ' (' + parcels + ' parcels)' : '')));
+      ship.appendChild(el('span', 'v', shippingLine(softCount)));
+      foot.appendChild(ship);
+    }
+    foot.appendChild(el('p', 'cf-note', softCount
+      ? 'Prices include VAT. Shipping is added at checkout for your address. Your digital files arrive by email right after payment; the softcover follows by post.'
+      : 'Prices include VAT. No shipping: your files arrive by email right after payment.'));
+    var go = el('button', 'btn btn-gold cart-checkout', 'Continue to secure checkout');
     go.type = 'button';
     go.addEventListener('click', checkout);
     foot.appendChild(go);
     var sec = el('div', 'cf-secure');
     sec.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-    sec.appendChild(document.createTextNode('Secure checkout by Shopify. iDEAL, cards, PayPal, Shop Pay'));
+    sec.appendChild(document.createTextNode('Secure checkout by Shopify. No account needed. iDEAL, cards, PayPal, Shop Pay'));
     foot.appendChild(sec);
   }
 
@@ -461,6 +435,24 @@
     });
   }
 
+  // The line under the buy button on an adventure page: shipping for the
+  // softcover, or "no shipping" for digital. Follows the edition switch.
+  function showShipping() {
+    var note = document.getElementById('buy-note');
+    if (!note) return;
+    function update() {
+      var r = document.querySelector('input[name="edition"]:checked');
+      var soft = r && r.value === 'softcover';
+      note.textContent = soft
+        ? 'Shipping ' + shippingLine(1) + '. Up to 3 softcovers ship as one parcel. Digital files arrive by email right after payment.'
+        : 'Instant download. Your files arrive by email right after payment.';
+    }
+    document.querySelectorAll('input[name="edition"], input[name="edition-sticky"]').forEach(function (i) {
+      i.addEventListener('change', function () { setTimeout(update, 0); });
+    });
+    update();
+  }
+
   // ---------- Start ----------
   function start() {
     var nav = document.querySelector('nav.top');
@@ -475,6 +467,10 @@
         if (!ok) return;
         ready = true;
         hookBuyButtons();
+        showShipping();
+        var returning = false;
+        try { returning = Boolean(sessionStorage.getItem(LEFT_KEY)); } catch (e) { /* ignore */ }
+        if (returning) { checkReturn(); return; }
         var id = storedId();
         if (!id) { render(); return; }
         return fetchCart(id).then(function (c) {
@@ -488,9 +484,14 @@
         console.error('Cart unavailable:', err);
         btn.hidden = true;
       });
-    // Coming back to this tab after the checkout
-    window.addEventListener('focus', function () { checkBack(false); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkBack(false); });
+    // Back button from the checkout: the browser may show this page from
+    // its memory without running the start again ("persisted").
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !ready) return;
+      var go = foot && foot.querySelector('.cart-checkout');
+      if (go) { go.disabled = false; go.textContent = 'Continue to secure checkout'; }
+      checkReturn();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
