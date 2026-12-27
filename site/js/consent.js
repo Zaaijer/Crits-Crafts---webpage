@@ -76,8 +76,9 @@
   banner.setAttribute('aria-label', 'Cookie choice');
   banner.hidden = true;
   banner.innerHTML =
-    '<p>We\'d like to use cookies to see which pages and ads bring DMs here. ' +
-    'Nothing is tracked until you choose. <a href="cookies.html">Cookie policy</a></p>' +
+    // Each sentence on its own line (see .consent-line in css/base.css)
+    '<p><span class="consent-line">We\'d like to use cookies to see which pages and ads bring DMs here.</span> ' +
+    '<span class="consent-line">Nothing is tracked until you choose. <a href="cookies.html">Cookie policy</a></span></p>' +
     '<div class="consent-actions">' +
     '<button type="button" class="btn btn-ghost" data-choice="rejected">Reject</button>' +
     '<button type="button" class="btn btn-gold" data-choice="accepted">Accept</button>' +
