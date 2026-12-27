@@ -3,7 +3,7 @@
     "title": "A Rotten Harvest",
     "world": {
       "place": "Amberfield",
-      "shield": "images/site/shields/amberfield.svg",
+      "shield": "images/site/shields/amberfield-heraldic.svg",
       "kind": "Village",
       "map": {
         "x": 50.5,
@@ -324,7 +324,7 @@
     "title": "Murder on the Aurora Dawn",
     "world": {
       "place": "Luminspire",
-      "shield": "images/site/shields/luminspire.svg",
+      "shield": "images/site/shields/luminspire-heraldic.svg",
       "kind": "City",
       "map": {
         "x": 30,
@@ -439,7 +439,7 @@
     "title": "The Carnival of Forgotten Smiles",
     "world": {
       "place": "Grimstone Crossing",
-      "shield": "images/site/shields/grimstone-crossing.svg",
+      "shield": "images/site/shields/grimstone-crossing-heraldic.svg",
       "kind": "Village",
       "map": {
         "x": 66,

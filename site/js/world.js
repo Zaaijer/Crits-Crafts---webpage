@@ -5,7 +5,7 @@
 //
 //   "world": {
 //     "place": "Amberfield",          the place's name
-//     "shield": "images/site/shields/amberfield.svg",   its shield (SVG, 40 x 47)
+//     "shield": "images/site/shields/amberfield-heraldic.svg",   its shield (SVG, 40 x 47)
 //     "kind": "Village",              shown as a tag
 //     "map": { "x": 50.5, "y": 67 },  where the pin sits, in percent of the map
 //     "about": "...",                 two or three plain sentences
