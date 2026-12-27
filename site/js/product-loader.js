@@ -780,8 +780,14 @@ function initStickyBar(product) {
   setField('sticky-line', product.stickyLine ? `· ${product.stickyLine}` : '');
   const mainButton = document.getElementById('buy-main');
   const bar = document.querySelector('.sticky');
+  const root = document.documentElement;
   const update = () => {
-    bar.classList.toggle('visible', mainButton.getBoundingClientRect().bottom < 0);
+    const visible = mainButton.getBoundingClientRect().bottom < 0;
+    bar.classList.toggle('visible', visible);
+    // Tell the page the bar is up and how tall it is, so the cookie banner
+    // (css/base.css) can sit just above it instead of covering the button.
+    root.classList.toggle('sticky-on', visible);
+    if (visible) root.style.setProperty('--sticky-h', `${bar.offsetHeight}px`);
   };
   window.addEventListener('scroll', update, { passive: true });
   update();
