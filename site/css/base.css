@@ -123,11 +123,20 @@ footer .biz a{color:inherit}
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 20px;background:var(--ink-raised-2);border:1px solid var(--line);border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .consent p{margin:0;font-size:14px;line-height:1.5;color:var(--text-light-dim);max-width:600px}
 .consent p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.consent-line{display:block;text-wrap:pretty}
+.consent p a{white-space:nowrap}
 .consent-actions{display:flex;gap:10px;flex:none}
 .consent .btn{margin:0;min-width:104px;padding:11px 18px;cursor:pointer;font-size:14px;line-height:1.2}
 .consent .btn-ghost{background:transparent;color:var(--text-light);border:1px solid rgba(242,239,233,.45)}
 .consent .btn-gold{border:1px solid var(--gold)}
+/* On adventure pages the buy bar slides up from the bottom. While it's up,
+   the banner sits just above it (js/product-loader.js sets "sticky-on" and
+   the bar's height), so the buy button is never covered. */
+.consent{transition:bottom .3s ease}
+html.sticky-on .consent{bottom:calc(var(--sticky-h,80px) + 12px)}
 @media (max-width:700px){
   .consent{flex-direction:column;align-items:stretch;left:10px;right:10px;bottom:10px}
   .consent-actions .btn{flex:1}
+  html.sticky-on .consent{bottom:calc(var(--sticky-h,68px) + 8px)}
 }
+@media (prefers-reduced-motion:reduce){.consent{transition:none}}

@@ -84,6 +84,10 @@ body.soft-chosen .buy .incl li.soft-in{opacity:1;visibility:visible;transform:no
 .buyrow .pb small{display:block;font-size:12px;color:var(--text-light-mute);margin-bottom:6px}
 .buyrow .p{display:block;font-family:var(--serif);font-size:38px;line-height:1}
 .buy .buyrow .btn{flex:1;width:auto}
+.buy .buy-note{font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--text-light-dim);margin:14px 0 0}
+/* With the shipping line under the button, the "+ shipping" tag under the main price isn't needed */
+.ship-known .buyrow .ship-tag{display:none !important}
+.has-editions.soft-chosen.ship-known .buyrow .pb{transform:none}
 .buy .proof{font-size:14px;color:var(--text-light-dim);margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .buy .proof b{color:var(--text-light);font-weight:600}
 .again{font-family:var(--serif);font-size:22px;line-height:1.55;color:var(--text-dark);max-width:760px;margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line-dark)}

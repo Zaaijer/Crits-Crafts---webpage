@@ -60,6 +60,9 @@ Sections alternate dark and light:
 - **What's in the box** (light), a **location spotlight** over its art, **NPCs & Monsters** (boss large, three tiles, "+N more"), **Made by people** (light) and a buy bar that slides in at the bottom once the main button scrolls away.
 - Sections without data for an adventure are hidden.
 
+## The world (`world.html`, 27 Dec 2026)
+Chosen from three concepts (atlas, told by the fire, plan the road) and four atlas variations: the lean atlas with canon lore, then reworked after feedback so the map is the main event. Dark top section: a compact title row (upright sword ornament in gold, "Vertellen", one line of intro on the right), then the map at full page width. Every place has its own heraldic shield as its pin (chosen 27 Dec from five emblems per place and four styles): the field split in two shades of the adventure color, a dark chief with three gold studs, the emblem as a gold charge with dark outlines, a gold rim. Emblems: a wheat sheaf for Amberfield, a lit spire for Luminspire, a signpost with a lantern for Grimstone Crossing. Pins are 52px on desktop; on phones 32px without labels (the list names them). Choosing a place opens a card on the map, top right over the uncharted part: shield, name, adventure and availability, art, one canon line with its source, button. Under the map, one chip per place (shield, name, availability) and a dashed "The next place is being written." chip. Below 1000px the card sits under the map. Light section "Every new adventure lights a new place." with the horizontal sword and an email signup, then the rapier divider, closing band and footer.
+
 ## All adventures (`adventures.html`)
 Same cards as the front page in a grid, a search field, one filter button per genre, and the FAQ on dark.
 
@@ -70,7 +73,7 @@ Same cards as the front page in a grid, a search field, one filter button per ge
 
 ## Still open
 - Real images: the sketch and finished piece for the slider, the photo of Jane & Fabian, character art, the artist's logo or signature, photos or renders of each printed book.
-- Pages that don't exist yet: the world map, contact, terms, privacy.
+- Pages that don't exist yet: contact. The world page exists (`world.html`, 27 Dec 2026) with a placeholder map; the commissioned map is still open.
 - A checkout link for A Rotten Harvest; whether Murder on the Aurora Dawn stays on sale while it's being remastered.
 - Where softcover shipping costs are shown to buyers.
 - Unverified numbers: levels, player counts, session lengths, the €15 web price, the "+6 more" count; the night profile bars are estimates.

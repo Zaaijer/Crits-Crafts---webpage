@@ -76,8 +76,9 @@
   banner.setAttribute('aria-label', 'Cookie choice');
   banner.hidden = true;
   banner.innerHTML =
-    '<p>We\'d like to use cookies to see which pages and ads bring DMs here. ' +
-    'Nothing is tracked until you choose. <a href="cookies.html">Cookie policy</a></p>' +
+    // Each sentence on its own line (see .consent-line in css/base.css)
+    '<p><span class="consent-line">We\'d like to use cookies to see which pages and ads bring DMs here.</span> ' +
+    '<span class="consent-line">Nothing is tracked until you choose. <a href="cookies.html">Cookie policy</a></span></p>' +
     '<div class="consent-actions">' +
     '<button type="button" class="btn btn-ghost" data-choice="rejected">Reject</button>' +
     '<button type="button" class="btn btn-gold" data-choice="accepted">Accept</button>' +
@@ -114,7 +115,7 @@
 
     // Count clicks on buy buttons (only sent if the trackers are loaded)
     document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href*="lemonsqueezy.com"]');
+      var a = e.target.closest('a[href*="payhip.com"], a[href*="lemonsqueezy.com"]');
       if (!a) return;
       if (window.gtag) gtag('event', 'begin_checkout', { link_url: a.href });
       if (window.fbq) fbq('track', 'InitiateCheckout');

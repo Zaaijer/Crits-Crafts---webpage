@@ -1,0 +1,87 @@
+/* ==========================================================================
+   world.css — the "The world" page (world.html).
+   Uses the tokens from base.css and the sword ornaments (.ttl, .orn-h) and
+   closing band (.band) from home.css. Everything here is page layout.
+   ========================================================================== */
+
+/* --- Top section: a compact title row, then the map as the main event --- */
+.atlas{padding:36px 0 96px}
+.atlas-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:28px}
+.atlas h1{font-size:64px;line-height:1.02}
+.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:440px}
+
+/* The upright sword next to the title is gold here (the front page uses it on a light section) */
+.atlas .ttl .m1 i{background:var(--gold)}
+.atlas .ttl .m2 i{border-color:var(--gold)}
+.atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
+
+/* The map: full width of the page, pins placed in percent so they stay put at any width */
+.map{position:relative}
+.map-art{position:relative;aspect-ratio:1000/640;border:1px solid rgba(242,239,233,.12);border-radius:10px;overflow:hidden;background:var(--ink-raised)}
+.map-art > img{width:100%;height:100%;object-fit:cover}
+.atlas .credit{font-size:12px;color:var(--text-light-mute);margin:10px 0 0}
+
+/* A pin is the place's shield with its name under it */
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.pin img{width:52px;height:61px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
+.pin:hover img{transform:translateY(-2px)}
+.pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 14px rgba(217,164,65,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.pin .label{font-family:var(--serif);font-size:16px;color:var(--text-light);text-shadow:0 1px 6px #000,0 0 2px #000;white-space:nowrap}
+.pin:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+
+/* The chosen place, in a card on the map (top right, over the uncharted part) */
+.place-card{position:absolute;top:20px;right:20px;width:28%;min-width:260px;max-width:320px;max-height:calc(100% - 40px);overflow:auto;box-sizing:border-box;background:var(--ink);border:1px solid rgba(242,239,233,.14);border-radius:8px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.pc-head{display:flex;gap:12px;align-items:center}
+.pc-shield{width:44px;height:52px;flex:none}
+.pc-name{font-size:26px;line-height:1.1}
+.pc-status{font-size:13px;color:var(--text-light-mute);margin:3px 0 0}
+.pc-img{width:100%;height:130px;object-fit:cover;border-radius:6px;margin-top:14px}
+.pc-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;margin:14px 0 0;padding-left:12px;border-left:2px solid var(--acc,var(--gold))}
+.pc-source{font-size:12px;color:var(--text-light-mute);margin:6px 0 0 14px}
+.pc-cta{display:block;text-align:center;margin-top:16px}
+
+/* The list under the map: shield, name and availability */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chip{display:flex;align-items:center;gap:12px;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 16px 10px 12px;color:var(--text-light);cursor:pointer;font:inherit;text-align:left;transition:background .2s,border-color .2s}
+.chip img{width:32px;height:38px;flex:none}
+.chip .name{display:block;font-family:var(--serif);font-size:18px;line-height:1.2}
+.chip .sub{display:block;font-size:13px;color:var(--text-light-mute)}
+.chip:hover{background:var(--ink-raised)}
+.chip[aria-pressed="true"]{background:var(--ink-raised);border-color:rgba(217,164,65,.55)}
+.chip-next{display:flex;align-items:center;gap:12px;border:1px dashed rgba(217,164,65,.45);border-radius:8px;padding:10px 16px;color:var(--text-light-mute);font-size:14px}
+
+/* --- "The map grows" (light) with the email signup --- */
+.grows{padding:80px 0 88px}
+.grows-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 80px;align-items:end}
+.eyh{display:flex;align-items:center;gap:14px}
+.eyh .eyebrow{margin:0}
+.grows h2{font-size:42px;line-height:1.1;margin:14px 0}
+.grows p{font-size:17px;line-height:1.65;margin:0}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:end}
+.field-row label{grid-column:1 / -1;font-size:13px;font-weight:600;color:var(--text-dark-dim)}
+.field-row input{min-height:48px;border:1px solid rgba(21,17,13,.22);border-radius:4px;padding:0 14px;font:16px var(--sans);background:#FBF8F3;color:var(--text-dark)}
+.btn-dark{background:var(--ink);color:var(--text-light);border:0;cursor:pointer;min-height:48px}
+.signup-success{font-family:var(--serif);font-size:18px;color:var(--text-dark)}
+.hp{position:absolute;left:-5000px}
+
+/* --- Narrower screens: the card moves under the map so it never covers a shield --- */
+@media (max-width:1000px){
+  .place-card{position:static;width:auto;max-width:none;max-height:none;margin-top:16px;box-shadow:none;background:var(--ink-raised)}
+}
+
+/* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
+@media (max-width:700px){
+  .atlas{padding:20px 0 64px}
+  .atlas h1{font-size:44px}
+  .atlas .lede{font-size:16px}
+  .map-art{border-radius:8px}
+  .pin img{width:32px;height:38px}
+  .pin .label{display:none} /* the list under the map names the places on phones */
+  .legend{flex-direction:column}
+  .grows{padding:56px 0 64px}
+  .grows-grid{grid-template-columns:1fr}
+  .grows h2{font-size:32px}
+}
+@media (prefers-reduced-motion: reduce){
+  .chip,.pin img{transition:none}
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  world.html — "The world": the map of Vertellen and the places our adventures happen.
+  Hand-written HTML, no framework and no build step. Styling comes from
+  css/base.css (shared), css/home.css (the sword ornaments and closing band)
+  and css/world.css (this page).
+  The map pins (a shield per place), the place card on the map and the list under it are filled in
+  by js/world.js from data/products.json: every adventure with a "world"
+  block shows up here. To add a place, add that block to the adventure.
+  Design source: the "Recommended page" on the World page design canvas.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The world of Vertellen · Crits &amp; Crafts</title>
+<meta name="description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and what people there say.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://critscrafts.com/world.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crits &amp; Crafts">
+<meta property="og:title" content="The world of Vertellen · Crits &amp; Crafts">
+<meta property="og:description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and what people there say.">
+<meta property="og:url" content="https://critscrafts.com/world.html">
+<meta property="og:image" content="https://critscrafts.com/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="index.html" class="logo"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
+  <ul><li><a href="adventures.html">Adventures</a></li><li class="on"><a href="world.html" aria-current="page">The world</a></li><li><a href="index.html#craft">How we make them</a></li><li><a href="index.html#about">About us</a></li></ul>
+  <a href="adventures.html" class="nav-browse">Browse adventures</a>
+  <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EFE9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <div class="mobile-menu" id="mobile-menu"><a href="adventures.html">Adventures</a><a href="world.html">The world</a><a href="index.html#craft">How we make them</a><a href="index.html#about">About us</a><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div>
+</nav>
+
+<main>
+<section class="atlas">
+  <div class="wrap">
+    <header class="atlas-head">
+      <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The world</span><span class="m m2" aria-hidden="true"><i></i></span><h1>Vertellen</h1></div>
+      <p class="lede">Every adventure we make happens somewhere in this world. Pick a shield to see what happened there.</p>
+    </header>
+
+    <!-- The map is the page. Pins (one shield per place) and the place card
+         on top of it are added by js/world.js from data/products.json. -->
+    <div class="map">
+      <div class="map-art" id="map">
+        <img src="images/site/world-map-placeholder.svg" alt="Map of Vertellen with the places our adventures happen" width="1000" height="640">
+      </div>
+      <article class="place-card" id="place-card" aria-live="polite" hidden>
+        <div class="pc-head"><img class="pc-shield" alt="" width="40" height="47"><div><h2 class="pc-name"></h2><p class="pc-status"></p></div></div>
+        <img class="pc-img" alt="">
+        <p class="pc-quote"></p>
+        <p class="pc-source"></p>
+        <a class="btn pc-cta" href="adventures.html"></a>
+      </article>
+    </div>
+    <p class="credit">Map: placeholder drawing. Final map by [cartographer].</p>
+
+    <!-- The places as a list: name and availability. Same buttons as the map pins. -->
+    <div class="legend" id="places" role="group" aria-label="Places in Vertellen"></div>
+  </div>
+</section>
+
+<section class="light grows">
+  <div class="wrap grows-grid">
+    <div>
+      <div class="eyh"><span class="eyebrow">The map grows</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
+      <h2>Every new adventure lights a new place.</h2>
+      <p>Murder on the Aurora Dawn and The Carnival of Forgotten Smiles are coming back with new art by the artists we work with. We'll email when the next place is ready to explore.</p>
+    </div>
+    <div class="grows-form">
+      <iframe name="mc-embed-response-world" title="Signup response" hidden></iframe>
+      <form id="world-signup-form" action="https://gmail.us12.list-manage.com/subscribe/post?u=5893dac59a1d9ae4c0412f45a&amp;id=5e595beac1&amp;f_id=000946e0f0" method="post" target="mc-embed-response-world">
+        <div class="field-row">
+          <label for="world-email">Email</label>
+          <input type="email" name="EMAIL" id="world-email" placeholder="you@example.com" autocomplete="email" required>
+          <button type="submit" class="btn btn-dark">Notify me</button>
+        </div>
+        <p class="signup-success" id="world-signup-success" hidden>Thanks, you're on the list. We'll email when the next place is ready.</p>
+        <div aria-hidden="true" class="hp"><input type="text" name="b_5893dac59a1d9ae4c0412f45a_5e595beac1" tabindex="-1" value=""></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 420 24"><line x1="0" y1="12" x2="190" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="230" y1="12" x2="420" y2="12" stroke="#D9A441" stroke-opacity=".7"/><line x1="210" y1="2" x2="210" y2="8" stroke="#D9A441"/><circle cx="210" cy="12" r="4" stroke="#D9A441" fill="none"/><line x1="210" y1="16" x2="210" y2="20" stroke="#D9A441"/><circle cx="210" cy="22" r="1.6" fill="#D9A441"/></svg></div>
+
+<section class="band"><div class="wrap"><h2>Got a session to fill this week?</h2><p>Find the adventure that fits your party, your table and your evening.</p><a href="adventures.html" class="btn btn-gold">Browse adventures</a></div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="120" height="28" loading="lazy" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
+    <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="world.html">The world</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="help.html">Buyer help</a></li><li><a href="mailto:info@critscrafts.com">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</span><span class="biz">Crits &amp; Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:info@critscrafts.com">info@critscrafts.com</a> · [phone number]</span></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/world.js"></script>
+<script src="js/consent.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
