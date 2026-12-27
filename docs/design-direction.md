@@ -60,6 +60,9 @@ Sections alternate dark and light:
 - **What's in the box** (light), a **location spotlight** over its art, **NPCs & Monsters** (boss large, three tiles, "+N more"), **Made by people** (light) and a buy bar that slides in at the bottom once the main button scrolls away.
 - Sections without data for an adventure are hidden.
 
+## The world (`world.html`, 27 Dec 2026)
+Chosen from three concepts (atlas, told by the fire, plan the road) and four atlas variations: the lean atlas with canon lore. Dark top section: upright sword ornament (gold) next to "Vertellen", a short intro, then a numbered list of places (adventure color, one canon line in italics, adventure and status, round arrow that fills with the adventure color when chosen) and a dashed "The next place is being written." row. Right: the map with numbered pins, and a panel under it (art, tags, about, full canon quote with its source, button, art credit). Light section "Every new adventure lights a new place." with the horizontal sword and an email signup. Then the rapier divider, closing band and footer. Phones: title, list, map, panel.
+
 ## All adventures (`adventures.html`)
 Same cards as the front page in a grid, a search field, one filter button per genre, and the FAQ on dark.
 
@@ -70,7 +73,7 @@ Same cards as the front page in a grid, a search field, one filter button per ge
 
 ## Still open
 - Real images: the sketch and finished piece for the slider, the photo of Jane & Fabian, character art, the artist's logo or signature, photos or renders of each printed book.
-- Pages that don't exist yet: the world map, contact, terms, privacy.
+- Pages that don't exist yet: contact. The world page exists (`world.html`, 27 Dec 2026) with a placeholder map; the commissioned map is still open.
 - A checkout link for A Rotten Harvest; whether Murder on the Aurora Dawn stays on sale while it's being remastered.
 - Where softcover shipping costs are shown to buyers.
 - Unverified numbers: levels, player counts, session lengths, the €15 web price, the "+6 more" count; the night profile bars are estimates.
