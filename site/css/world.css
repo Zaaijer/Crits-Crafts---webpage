@@ -16,21 +16,31 @@
 .atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
-.map{position:relative}
-.map-art{position:relative;aspect-ratio:1000/640;border:1px solid rgba(242,239,233,.12);border-radius:10px;overflow:hidden;background:var(--ink-raised)}
-.map-art > img{width:100%;height:100%;object-fit:cover}
-.atlas .credit{font-size:12px;color:var(--text-light-mute);margin:10px 0 0}
+.map{position:relative;--map-paper:#EFD9A8}
+.map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
+.map-art > img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* The gold frame. One drawing, cut into nine parts: the four corners keep their
+   shape and only the lines between them stretch, so it fits any screen size.
+   --frame is the size of a corner. Clicks go through it to the map. */
+.map-art{--frame:84px}
+.map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
+.map-art::before{inset:-4px;border:var(--frame) solid transparent;border-image:url("../images/site/map-frame.svg") 84 / var(--frame) stretch}
+/* The diamond with two dots, in the middle of the top and bottom line */
+.map-art::after{inset:-12px 0;background:url("../images/site/map-frame-gem.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-gem.svg") bottom center / 72px 24px no-repeat}
+.atlas .credit{font-size:12px;color:var(--text-light-mute);margin:18px 0 0}
 
 /* A pin is the place's shield with its name under it */
-.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
-.pin img{width:52px;height:61px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
+.pin{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.pin img{width:52px;height:61px;transform-origin:50% 100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
 .pin:hover img{transform:translateY(-2px)}
-.pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 14px rgba(217,164,65,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
-.pin .label{font-family:var(--serif);font-size:16px;color:var(--text-light);text-shadow:0 1px 6px #000,0 0 2px #000;white-space:nowrap}
+.pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 8px var(--map-paper)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.pin .label{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text-dark);text-shadow:0 0 3px var(--map-paper),0 0 5px var(--map-paper),0 0 8px var(--map-paper);white-space:nowrap} /* dark ink with a paper-colored glow, readable on the light map */
 .pin:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.pin:focus-visible{outline-color:var(--ink)} /* gold is too faint on the light map */
 
-/* The chosen place, in a card on the map (top right, over the uncharted part) */
-.place-card{position:absolute;top:20px;right:20px;width:28%;min-width:260px;max-width:320px;max-height:calc(100% - 40px);overflow:auto;box-sizing:border-box;background:var(--ink);border:1px solid rgba(242,239,233,.14);border-radius:8px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+/* The chosen place, in a card on the map (bottom right, over the open sea) */
+.place-card{position:absolute;z-index:2;bottom:44px;right:44px;width:28%;min-width:260px;max-width:320px;max-height:calc(100% - 88px);overflow:auto;box-sizing:border-box;background:var(--ink);border:1px solid rgba(242,239,233,.14);border-radius:8px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .pc-head{display:flex;gap:12px;align-items:center}
 .pc-shield{width:44px;height:52px;flex:none}
 .pc-name{font-size:26px;line-height:1.1}
@@ -74,7 +84,8 @@
   .atlas{padding:20px 0 64px}
   .atlas h1{font-size:44px}
   .atlas .lede{font-size:16px}
-  .map-art{border-radius:8px}
+  .map-art{--frame:52px}
+  .map-art::after{inset:-8px 0;background-size:48px 16px}
   .pin img{width:32px;height:38px}
   .pin .label{display:none} /* the list under the map names the places on phones */
   .legend{flex-direction:column}
