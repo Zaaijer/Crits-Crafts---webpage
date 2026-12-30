@@ -1,0 +1,42 @@
+/* withdraw.css — the "Cancel my purchase" page (withdraw.html).
+   Sits on top of legal.css (same light reading column). */
+.wd-rules{margin:18px 0 8px;padding-left:20px}
+.wd-rules li{margin-bottom:8px}
+
+.wd-other{margin:24px 0 0;padding:16px 20px;border:1px solid var(--line-dark);border-radius:6px;background:#EDE4D3}
+.wd-other p{margin:0;font-size:16px;line-height:1.55}
+
+.wd-form{margin-top:32px}
+.wd-step{background:#FBF8F3;border:1px solid var(--line-dark);border-radius:8px;padding:26px 26px 28px}
+.wd-count{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--antique);margin-bottom:16px}
+.wd-step h2{margin:0 0 10px}
+
+.wd-field{display:flex;flex-direction:column;gap:6px;margin:0 0 20px;padding:0;border:0;font-size:15px;font-weight:600;color:var(--text-dark)}
+.wd-field legend{padding:0;margin-bottom:8px}
+.wd-field input[type="text"],.wd-field input[type="email"],.wd-field textarea{min-height:48px;box-sizing:border-box;border:1px solid rgba(21,17,13,.25);border-radius:4px;padding:10px 14px;font:16px var(--sans);font-weight:400;color:var(--text-dark);background:#fff}
+.wd-field textarea{resize:vertical}
+.wd-field input:focus-visible,.wd-field textarea:focus-visible,.wd-choice input:focus-visible{outline:2px solid var(--antique);outline-offset:2px}
+.wd-field .opt{font-weight:400;color:var(--text-dark-dim)}
+.hint{display:block;font-size:14px;font-weight:400;line-height:1.5;color:var(--text-dark-dim)}
+.wd-choice{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:400;font-size:16px;cursor:pointer}
+.wd-choice input{width:18px;height:18px;margin:0;accent-color:var(--antique)}
+
+.wd-err{margin:0 0 16px;padding:10px 14px;border-radius:6px;background:rgba(140,59,42,.1);border:1px solid rgba(140,59,42,.45);font-size:15px;color:var(--text-dark)}
+.wd-statement{margin:12px 0 16px;padding:16px 20px;border-left:2px solid var(--antique);background:#F2EFE9;font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--text-dark)}
+.wd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+.btn-dark{background:var(--ink);color:var(--text-light);border:1px solid var(--ink);cursor:pointer;min-height:48px}
+.btn-ghost-dark{background:transparent;color:var(--text-dark);border:1px solid rgba(21,17,13,.35);cursor:pointer;min-height:48px}
+.btn-dark:disabled{opacity:.6;cursor:default}
+
+.wd-done{margin-top:32px;background:#FBF8F3;border:1px solid var(--line-dark);border-radius:8px;padding:26px}
+.wd-done h2{margin-top:0}
+.wd-done:focus{outline:none}
+
+/* The honeypot: hidden from people, filled in by spam bots */
+.hp{position:absolute;left:-5000px}
+
+@media (max-width:700px){
+  .wd-step,.wd-done{padding:20px 18px 22px}
+  .wd-actions .btn{flex:1 1 100%}
+}
