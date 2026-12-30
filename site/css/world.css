@@ -26,8 +26,8 @@
 .map-art{--frame:84px}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
 .map-art::before{z-index:1;inset:-4px;border:var(--frame) solid transparent;border-image:url("../images/site/map-frame.svg") 84 / var(--frame) stretch}
-/* The diamond with two dots, in the middle of the top and bottom line */
-.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-gem.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-gem.svg") bottom center / 72px 24px no-repeat}
+/* The divider's ring with two dots, in the middle of the top and bottom line */
+.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat}
 
 /* --- Clouds that drift over the map, from left to right, forever ---
    Nine clouds made from three drawings. Each line below sets one cloud: its
@@ -107,7 +107,7 @@
   .atlas h1{font-size:44px}
   .atlas .lede{font-size:16px}
   .map-art{--frame:52px}
-  .map-art::after{inset:-8px 0;background-size:48px 16px}
+  .map-art::after{inset:-9.5px 0;background-size:48px 16px}
   .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
   .pin img{width:32px;height:38px}
   .pin .label{display:none} /* the list under the map names the places on phones */
