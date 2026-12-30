@@ -4,7 +4,7 @@
   Hand-written HTML, no framework and no build step. Styling comes from
   css/base.css (shared), css/home.css (the sword ornaments and closing band)
   and css/world.css (this page).
-  The map pins (a shield per place), the place card on the map and the list under it are filled in
+  The map pins (a shield per place), the letters on the map and the row of places under it are filled in
   by js/world.js from data/products.json: every adventure with a "world"
   block shows up here. To add a place, add that block to the adventure.
   Design source: the "Recommended page" on the World page design canvas.
@@ -14,7 +14,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The world of Vertellen · Crits &amp; Crafts</title>
-<meta name="description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and what people there say.">
+<meta name="description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and who needs your help there.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crits &amp; Crafts">
 <meta property="og:title" content="The world of Vertellen · Crits &amp; Crafts">
-<meta property="og:description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and what people there say.">
+<meta property="og:description" content="Every Crits &amp; Crafts adventure happens in one world: Vertellen. See where each one takes place, and who needs your help there.">
 <meta property="og:url" content="https://critscrafts.com/world.html">
 <meta property="og:image" content="https://critscrafts.com/images/share/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,6 +36,8 @@
 <link rel="stylesheet" href="css/world.css">
 </head>
 <body>
+<!-- Temporary "coming soon" password gate. Remove this line at launch. -->
+<script src="js/site-gate.js"></script>
 
 <nav class="top">
   <a href="index.html" class="logo"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
@@ -85,7 +87,7 @@
     <div>
       <div class="eyh"><span class="eyebrow">The map grows</span><span class="orn-h" aria-hidden="true"><i class="d"></i><i class="l"></i><i class="r"></i><i class="b"></i></span></div>
       <h2>Every new adventure lights a new place.</h2>
-      <p>Murder on the Aurora Dawn and The Carnival of Forgotten Smiles are coming back with new art by the artists we work with. We'll email when the next place is ready to explore.</p>
+      <p>All our adventures happen in Vertellen, and the map grows with each one. We'll email when the next one is ready to play.</p>
     </div>
     <div class="grows-form">
       <iframe name="mc-embed-response-world" title="Signup response" hidden></iframe>

@@ -833,7 +833,7 @@ function setPageMeta(id, product) {
 // It's invisible on the page; Google reads it and can show the price and
 // availability in search results. Built from products.json, so a new
 // adventure gets it automatically. Only adventures on sale ("available")
-// get offers with a price; remasters are listed without one.
+// get offers with a price; one without a shop link yet is listed without a price.
 function addProductData(id, product, url, image, description) {
   const data = {
     '@context': 'https://schema.org',
@@ -846,7 +846,7 @@ function addProductData(id, product, url, image, description) {
     category: 'Tabletop role-playing game adventure (D&D 5E)'
   };
   if (image) data.image = [image];
-  if (product.status === 'available' && typeof product.price === 'number') {
+  if (product.status === 'available' && (product.shopify || product.buyLink) && typeof product.price === 'number') {
     const offer = (name, price) => ({
       '@type': 'Offer',
       name: name,

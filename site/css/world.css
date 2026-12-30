@@ -116,15 +116,12 @@
 .pc-art{position:relative;height:106px;margin-bottom:12px}
 .pc-art::after{content:"";position:absolute;inset:0;background:url("../images/site/letter-corners.svg") center / 100% 100% no-repeat} /* the thin marks at its corners */
 .pc-img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;filter:saturate(.8) contrast(.92) brightness(1.06);opacity:.9;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.pc-tag{position:absolute;left:13px;bottom:13px;font-size:11px;font-weight:500;padding:3px 7px;border-radius:3px;background:rgba(21,17,13,.78);color:var(--text-light)}
 .pc-text{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0;text-wrap:pretty}
 /* Bottom: who wrote it, and the button */
 .fold-low{min-height:124px}
 .fold-low .fold-front{display:flex;flex-direction:column;padding:4px 18px 18px}
 .pc-sign{font-family:var(--serif);font-style:italic;font-size:16px;margin:4px 0 12px}
 .pc-cta{display:block;text-align:center;margin-top:auto}
-.letter .btn-ghost{color:var(--text-dark);border-color:rgba(21,17,13,.45)}
-.letter .btn-ghost:hover{border-color:var(--text-dark)}
 
 /* Paper tabs on top of the letter, only for a place with more than one adventure.
    They belong to the top part, so they fold away with it. */

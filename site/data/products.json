@@ -351,7 +351,7 @@
     "partySize": "4–6 players",
     "sessionLength": "3–4hr session",
     "hook": [
-      "When the airship Aurora Dawn is three days from port, one of its wealthiest passengers turns up dead in a locked stateroom — and the killer is still aboard. Your party has until the ship docks to sort suspects from scapegoats, unravel motives tangled in old debts and older grudges, and catch a murderer before they slip away into the crowd at landing."
+      "The Aurora Dawn leaves Luminspire on her maiden voyage, with journalists crowding the docks. Mid-flight, Captain Stormeagle takes your party aside. Head engineer Jacob Tarnell lies dead in the engine room, a sabotage device is tearing at the ship's systems, and the passengers don't know. Your party has eight suspects to question and an airship to save. The DM picks the saboteur or rolls a d8, so the answer can change every time you run it."
     ],
     "whatsIncluded": [
       "Full adventure PDF",
@@ -361,11 +361,20 @@
       "Atmospheric music playlist",
       "Theater-of-the-Mind location backdrops"
     ],
+    "setup": {
+      "heading": "A dead engineer, and the passengers can't know.",
+      "readAloud": "Captain Stormeagle approaches you with an air of quiet urgency. “Adventurers, I need your discretion. There's been an incident. Follow me downstairs. I'll show you the situation, but I must insist you keep this between us. The safety of everyone aboard the Aurora Dawn may depend on it.”",
+      "body": "Head engineer Jacob Tarnell lies dead in the engine room, and a sabotage device is tearing at the ship's systems. There are eight suspects aboard. You pick the saboteur or roll a d8, so the answer can change every time you run it.",
+      "acts": [
+        "The Aurora Skydocks",
+        "A Murder Aboard",
+        "The Final Confrontation"
+      ]
+    },
     "pacing": [
-      "Boarding",
-      "The Body",
-      "The Alibis Stop Adding Up",
-      "Landfall"
+      "The Aurora Skydocks",
+      "A Murder Aboard",
+      "The Final Confrontation"
     ],
     "profile": {
       "investigation": 85,
@@ -394,8 +403,8 @@
       ]
     },
     "locationsSpotlight": {
-      "name": "The Grand Dining Hall",
-      "description": "Where the body is found — and where alibis start to crack.",
+      "name": "The Restaurant",
+      "description": "Fine china, fresh food and well-dressed passengers. In the kitchen behind it, one of the chef's knives is missing.",
       "image": "images/aurora-dawn/location.webp",
       "tone": "amber",
       "moreCount": 5
@@ -408,23 +417,23 @@
       "moreCount": 2
     },
     "npcSpotlight": {
-      "name": "Mr. Aldous Renner",
-      "description": "He swears he never left the smoking room — but the porter remembers seeing him near the stateroom, coat still damp from the deck.",
+      "name": "Grigori Volkov",
+      "description": "They call him \"The Famous Smuggler\", which is not a great thing for a smuggler to be. He's bringing a hold full of mechanical animals aboard, and he watches every crate.",
       "image": "images/aurora-dawn/npc.webp",
       "tone": "moss",
       "moreCount": 3
     },
     "previewEmbedUrl": "",
     "previewNote": "",
-    "status": "remaster",
+    "status": "available",
     "colors": {
       "accent": "#4F87B0",
       "onLight": "#2F5873",
       "tint": "#D6DEE3"
     },
     "cardGenre": "Steampunk mystery",
-    "shortHook": "A locked-room killing aboard an airship, three days from port.",
-    "artistLine": "New art coming",
+    "shortHook": "A dead engineer, eight suspects and an airship that's failing mid-flight.",
+    "artistLine": "Art by [artist]",
     "coverImage": "images/site/aurora-dawn-key-art.webp",
     "shareImage": "images/share/aurora-dawn.jpg",
     "bundle": {
@@ -463,13 +472,13 @@
       "loreSource": "What travelers see on the road at dusk"
     },
     "genre": "Horror",
-    "tagline": "Uncover the dark secrets behind a mysterious carnival in this thrilling one-shot for 5E.",
+    "tagline": "A dark carnival mystery one-shot for 5th Edition",
     "price": 5,
     "levelRange": "1–4",
     "partySize": "4–6 players",
     "sessionLength": "3–4hr session",
     "hook": [
-      "A traveling carnival rolls into town overnight, its tents lit and its performers smiling — but the smiles never seem to move, and nobody in town remembers inviting it. When a local child goes missing after the opening show, your party has one night to find out what the carnival really is before it packs up and vanishes for good."
+      "A nervous messenger hands your party a folded parchment. Elira Windhall needs help: four children have gone missing in Grimstone Crossing, and their own parents don't remember them. Everyone else thinks the Gleaming Veil Carnival is a welcome distraction. Your party walks in under the glowing lights, past the enchanted games, toward a creaking ride called the Midnight Haunt."
     ],
     "whatsIncluded": [
       "Full adventure PDF",
@@ -479,11 +488,16 @@
       "Atmospheric music playlist",
       "Theater-of-the-Mind location backdrops"
     ],
+    "setup": {
+      "heading": "Four missing children, and a letter.",
+      "readAloud": "As the sun sets in Grimstone Crossing, a young, nervous messenger hands you a folded parchment. “Please meet me at the Crossed Roads Inn as soon as possible. I fear time is running out. Missing children, strange disappearances… I cannot explain it all in this letter. I will be waiting. Signed, Elira Windhall.”",
+      "body": "Four children are gone, and their own parents don't remember them. Everyone else thinks the Gleaming Veil Carnival is a welcome distraction. Your party walks in under the glowing lights, past the enchanted games, toward a creaking ride called the Midnight Haunt."
+    },
     "pacing": [
-      "Arrival",
-      "The Games Begin",
-      "A Child Vanishes",
-      "Behind the Tents"
+      "Crossed Roads Inn",
+      "The Carnival Grounds",
+      "The Carnival Games",
+      "The Midnight Haunt"
     ],
     "profile": {
       "investigation": 60,
@@ -512,8 +526,8 @@
       ]
     },
     "locationsSpotlight": {
-      "name": "The Hall of Mirrors",
-      "description": "Step inside, and every reflection smiles back a little too wide.",
+      "name": "The Midnight Haunt",
+      "description": "A cheap, creaking ride at the far end of the carnival. Guests climb into converted mine carts and roll into the dark.",
       "image": "",
       "tone": "plum",
       "moreCount": 4
@@ -526,23 +540,23 @@
       "moreCount": 1
     },
     "npcSpotlight": {
-      "name": "The Ringmaster",
-      "description": "He remembers every visitor's name — even the ones who never told him.",
+      "name": "Ringmaster Gleamcloak",
+      "description": "He runs the Gleaming Veil Carnival. His tent stands in the part where visitors aren't supposed to go.",
       "image": "",
       "tone": "blue",
       "moreCount": 3
     },
     "previewEmbedUrl": "",
     "previewNote": "",
-    "status": "remaster",
+    "status": "available",
     "colors": {
       "accent": "#7A3E6E",
       "onLight": "#6A3260",
       "tint": "#E2D5DE"
     },
     "cardGenre": "Horror",
-    "shortHook": "Every reflection in the hall of mirrors smiles back a little too wide.",
-    "artistLine": "New art by Rio",
+    "shortHook": "Four children are missing, and their own parents don't remember them.",
+    "artistLine": "Art by Rio",
     "coverImage": "images/site/carnival-key-art.webp",
     "shareImage": "images/share/carnival.jpg",
     "bundle": {

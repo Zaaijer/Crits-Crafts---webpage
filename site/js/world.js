@@ -33,10 +33,6 @@ let candle = null;    // see candleLight()
 let places = [];      // { name, shield, map, stories, pin, spot }; stories = { id, product, world }
 let tabToFocus = '';  // the letter whose tab should get the keyboard focus once it's open
 
-function statusText(product) {
-  return product.status === 'remaster' ? 'Being remastered' : 'Available now';
-}
-
 function shieldImg(src, cls) {
   const img = makeEl('img', cls || '');
   img.src = src;
@@ -55,7 +51,7 @@ function choose(id) {
     p.spot.setAttribute('aria-pressed', String(p === place));
   });
   const { product } = place.stories.find(story => story.id === id);
-  if (!card.hidden) liveEl.textContent = `${place.name}. ${product.title}, ${statusText(product)}.`;   // not on the first load
+  if (!card.hidden) liveEl.textContent = `Letter from ${place.name}. ${product.title}.`;   // not on the first load
   card.hidden = false;
   candle.restAt(place.map.x, place.map.y);
   letters.show(id);
@@ -69,7 +65,6 @@ function choosePlace(place) {
 // One letter, in three parts: the parts it folds into (see "The letter" in world.css)
 function buildLetter(place, story) {
   const { id, product, world } = story;
-  const isRemaster = product.status === 'remaster';
   const letter = makeEl('article', 'letter');
   letter.dataset.id = id;
   letter.dataset.seal = world.seal || place.shield;
@@ -98,9 +93,8 @@ function buildLetter(place, story) {
   img.alt = '';
   if (world.imageFocus) img.style.objectPosition = world.imageFocus;
   art.append(img);
-  if (isRemaster) art.append(makeEl('span', 'pc-tag', 'Being remastered'));
 
-  const cta = makeEl('a', `btn pc-cta ${isRemaster ? 'btn-ghost' : 'btn-gold'}`, 'View the adventure');
+  const cta = makeEl('a', 'btn btn-gold pc-cta', 'Take on this adventure');
   cta.href = adventureUrl(id);
 
   const top = part('fold-top', [head], true);
@@ -159,7 +153,7 @@ function buildPin(place) {
   return pin;
 }
 
-// Group the adventures by the place they start in. What you can play now comes first.
+// Group the adventures by the place they start in, in the order of the file
 function groupByPlace(data) {
   const byName = new Map();
   Object.entries(data).filter(([, product]) => product.world).forEach(([id, product]) => {
@@ -170,10 +164,7 @@ function groupByPlace(data) {
     place.map = place.map || world.map;
     place.stories.push({ id, product, world });
   });
-  const list = [...byName.values()].filter(place => place.map && place.shield);
-  const later = story => (story.product.status === 'remaster' ? 1 : 0);
-  list.forEach(place => place.stories.sort((a, b) => later(a) - later(b)));
-  return list;
+  return [...byName.values()].filter(place => place.map && place.shield);
 }
 
 async function initWorld() {
@@ -194,10 +185,8 @@ async function initWorld() {
       tabToFocus = '';
     });
     candle = candleLight(mapEl, document.getElementById('candle'));
-    // Start on the first adventure that's on sale, so the letter always has something to show
-    const all = places.flatMap(place => place.stories);
-    const first = all.find(story => story.product.status !== 'remaster') || all[0];
-    if (first) choose(first.id);
+    // Start with the first letter open, so there's always something to read
+    if (places[0]) choose(places[0].stories[0].id);
   } catch (err) {
     console.error('Could not load the world data:', err);
     listEl.append(makeEl('p', 'lede', 'The places could not be loaded. Try refreshing the page.'));
