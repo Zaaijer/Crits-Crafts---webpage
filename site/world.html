@@ -4,7 +4,7 @@
   Hand-written HTML, no framework and no build step. Styling comes from
   css/base.css (shared), css/home.css (the sword ornaments)
   and css/world.css (this page).
-  The map pins (a shield per place), the letters on the map, the row of places and the section
+  The map pins (a shield per place), the letters on the map, the row of places (tablets and phones) and the section
   about the chosen place are filled in by js/world.js from data/products.json: every adventure with a "world"
   block shows up here. To add a place, add that block to the adventure.
   Design source: the "Recommended page" on the World page design canvas.
@@ -77,7 +77,6 @@
       <div class="places" id="places" role="group" aria-label="Places in Vertellen"></div>
       <!-- One letter per adventure, stacked on the same spot; js/world.js fills this in -->
       <div class="place-card" id="place-card" hidden></div>
-      <a class="all-link" href="adventures.html">See all adventures</a>
       <!-- Tells screen readers which place was chosen -->
       <p class="visually-hidden" id="place-live" aria-live="polite"></p>
     </div>

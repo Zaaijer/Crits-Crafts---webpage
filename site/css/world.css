@@ -4,6 +4,10 @@
    from home.css. Everything here is page layout.
    ========================================================================== */
 
+/* A handwritten script for the signature under each letter (Pinyon Script, SIL Open Font License, fonts/OFL-PinyonScript.txt).
+   Only this page loads it. */
+@font-face{font-family:'Pinyon Script';src:url('../fonts/pinyon-script-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
 /* --- Top section: a compact title row, then the map as the main event --- */
 .atlas{padding:28px 0 96px}
 /* Title row, centered above the map: eyebrow between two swords, the name, one line of intro */
@@ -106,7 +110,7 @@
    folds line up. Folded shut, the top and bottom part together have to cover the
    middle: keep the message to two short sentences (three lines). */
 /* The letter sits halfway down the right side, so on a big map its button is on screen as soon as the map is */
-.place-card{grid-area:1 / 1;z-index:2;align-self:center;justify-self:end;margin:0 44px 0 0;width:28%;min-width:288px;max-width:320px;display:grid;grid-template-rows:auto auto auto}
+.place-card{grid-area:1 / 1;z-index:2;align-self:center;justify-self:end;margin:0 48px 0 0;width:29%;min-width:300px;max-width:360px;display:grid;grid-template-rows:auto auto auto}
 .place-card[hidden]{display:none}
 .letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto auto auto;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
 .letter.open{visibility:visible}
@@ -119,22 +123,23 @@
 .fold-low .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1.5px) 30%,100% 64%,calc(100% - 1px) 100%,84% calc(100% - 2px),66% 100%,43% calc(100% - 1.5px),22% 100%,1px calc(100% - 1px),0 66%,2px 35%)}
 .fold-top .fold-front,.fold-mid .fold-front{margin-bottom:-1px} /* 1px overlap, so the dark map never shows between the parts */
 /* Top: shield, place and title */
-.fold-top{min-height:98px}
-.fold-top .fold-front{display:flex;align-items:center;padding:16px 18px 10px}
-.pc-head{display:flex;gap:12px;align-items:center}
+.fold-top{min-height:112px}
+.fold-top .fold-front{display:flex;align-items:center;padding:22px 24px 14px}
+.pc-head{display:flex;gap:14px;align-items:center}
 .pc-shield{width:44px;height:52px;flex:none}
-.pc-from{font-size:13px;font-weight:600;color:var(--antique);margin:0 0 3px}
-.pc-name{font-size:22px;line-height:1.12;text-wrap:balance}
+.pc-from{font-size:13px;font-weight:600;color:var(--antique);margin:0 0 5px}
+.pc-name{font-size:24px;line-height:1.12;text-wrap:balance}
 /* Middle: the picture, a bit softened so the paper leads, and the message */
-.fold-mid .fold-front{padding:4px 18px 0}
-.pc-art{position:relative;height:106px;margin-bottom:12px}
+.fold-mid .fold-front{padding:8px 24px 0}
+.pc-art{position:relative;height:148px;margin-bottom:20px}
 .pc-art::after{content:"";position:absolute;inset:0;background:url("../images/site/letter-corners.svg") center / 100% 100% no-repeat} /* the thin marks at its corners */
 .pc-img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;filter:saturate(.8) contrast(.92) brightness(1.06);opacity:.9;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.pc-text{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0;text-wrap:pretty}
+.pc-text{font-family:var(--serif);font-size:18px;line-height:1.55;margin:0;text-wrap:pretty}
 /* Bottom: who wrote it, and the button */
-.fold-low{min-height:124px}
-.fold-low .fold-front{display:flex;flex-direction:column;padding:4px 18px 18px}
-.pc-sign{font-family:var(--serif);font-style:italic;font-size:16px;margin:4px 0 12px}
+.fold-low{min-height:150px}
+.fold-low .fold-front{display:flex;flex-direction:column;padding:6px 24px 24px}
+/* The signature: handwritten, to the right, like the end of a real letter */
+.pc-sign{font-family:'Pinyon Script',var(--serif);font-size:27px;line-height:1.2;text-align:right;color:var(--text-dark-dim);margin:10px 0 20px}
 .pc-cta{display:block;text-align:center;margin-top:auto}
 
 /* Paper tabs on top of the letter, only for a place with more than one adventure.
@@ -158,15 +163,14 @@
 .seal{position:absolute;left:50%;top:100%;width:92px;height:92px;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 
 /* The row under the map: every place by name, and a link to all adventures */
-.places{grid-area:2 / 1;display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:20px;padding:0 180px 0 28px}
+/* The row of places under the map: only on tablets and phones (see the media queries); on desktop the names are on the map */
+.places{grid-area:2 / 1;display:none;flex-wrap:wrap;gap:8px 34px;margin-top:20px;padding:0 180px 0 28px}
 .spot{display:flex;align-items:center;gap:11px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--serif);font-size:18px;color:var(--text-light-mute);transition:color .2s}
 .spot img{width:26px;height:31px;opacity:.65;transition:opacity .2s}
 .spot span{text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:6px}
 .spot:hover,.spot[aria-pressed="true"]{color:var(--text-light)}
 .spot:hover img,.spot[aria-pressed="true"] img{opacity:1}
 .spot[aria-pressed="true"] span{text-decoration-color:var(--gold)}
-.all-link{grid-area:2 / 1;justify-self:end;align-self:start;margin:33px 28px 0 0;font-size:15px;color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
-.all-link:hover{color:var(--gold-bright)}
 
 /* --- The chosen place (light): picture left, text right ---
    All places share one grid cell, and only the chosen one (.on) is visible. */
@@ -253,9 +257,8 @@
   .place-card{grid-row:3;justify-self:center;width:100%;min-width:0;max-width:440px;margin:16px 0 0}
   .place-card.has-tabs{margin-top:42px} /* room for the paper tabs */
   .map-layer::after{display:none}
-  .places{padding:0;justify-content:center}
-  .all-link{grid-row:4;justify-self:center;margin:24px 0 0}
-}
+  .places{display:flex;padding:0;justify-content:center}
+  }
 /* On a small map the names would run into the shields; the row under the map shows them */
 @media (max-width:900px){
   .pin .label{font-size:15px}
