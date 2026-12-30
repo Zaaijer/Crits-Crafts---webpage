@@ -5,18 +5,27 @@
    ========================================================================== */
 
 /* --- Top section: a compact title row, then the map as the main event --- */
-.atlas{padding:36px 0 96px}
-.atlas-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:28px}
-.atlas h1{font-size:64px;line-height:1.02}
-.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:440px}
+.atlas{padding:28px 0 96px}
+/* Title row, centered above the map: eyebrow between two swords, the name, one line of intro */
+.atlas-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:26px}
+.atlas-head .eyh{justify-content:center}
+.atlas h1{font-size:60px;line-height:1.02}
+.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:760px}
 
-/* The upright sword next to the title is gold here (the front page uses it on a light section) */
-.atlas .ttl .m1 i{background:var(--gold)}
-.atlas .ttl .m2 i{border-color:var(--gold)}
-.atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
+/* The swords beside the eyebrow are gold here (the front page uses them on light sections);
+   the left one is mirrored so both point away from the word */
+.atlas .orn-h .d,.atlas .orn-h .l,.atlas .orn-h .b{background:var(--gold)}
+.atlas .orn-h .r{border-color:var(--gold)}
+.atlas .orn-h.flip{transform:scaleX(-1)}
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
+/* "Wider table": the map breaks out of the 1200px page column and grows with the screen.
+   --map-w is the widest of: the page column (100%), and whichever is smallest of
+   the screen minus 24px on each side, 1680px, and the width at which the whole map
+   still fits on one screen once you scroll to it (screen height minus 96px, times the map's shape).
+   The negative side margins center it on the page, whatever its width. */
+.map{--map-w:max(100%,min(100vw - 48px,1680px,(100svh - 96px) * 1000 / 640));width:var(--map-w);margin-inline:calc((100% - var(--map-w)) / 2)}
 .map-art{grid-area:1 / 1}
 .map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
 .map-view{position:absolute;inset:0;overflow:hidden}
@@ -30,7 +39,7 @@
    place, or to the cursor. It lies under the shields, so those stay bright. */
 .candle{position:absolute;left:-125cqw;top:-125cqw;width:250cqw;height:250cqw;pointer-events:none;background:radial-gradient(circle,rgba(255,214,140,.22) 0,rgba(255,214,140,.08) 13cqw,rgba(21,17,13,.1) 24cqw,rgba(21,17,13,.32) 50cqw,rgba(21,17,13,.38) 80cqw)}
 /* A darker patch of table around the letter, so the paper stands out from the map */
-.map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 62cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
+.map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 52cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
 
 /* The gold frame: four corners that keep their shape and four lines that stretch
    between them, so it fits any screen size. Eight ordinary background pictures,
@@ -95,7 +104,8 @@
    (signature and button). The rows are shared by all letters (subgrid), so the
    folds line up. Folded shut, the top and bottom part together have to cover the
    middle: keep the message to two short sentences (three lines). */
-.place-card{grid-area:1 / 1;z-index:2;align-self:end;justify-self:end;margin:0 44px 44px 0;width:28%;min-width:288px;max-width:320px;display:grid;grid-template-rows:auto auto auto}
+/* The letter sits halfway down the right side, so on a big map its button is on screen as soon as the map is */
+.place-card{grid-area:1 / 1;z-index:2;align-self:center;justify-self:end;margin:0 44px 0 0;width:28%;min-width:288px;max-width:320px;display:grid;grid-template-rows:auto auto auto}
 .place-card[hidden]{display:none}
 .letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto auto auto;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
 .letter.open{visibility:visible}
