@@ -64,6 +64,7 @@ function choose(id) {
   card.hidden = false;
   candle.restAt(place.map.x, place.map.y);
   letters.show(id);
+  lensUpdate();   // the new place's lens takes the scroll position (it settles in softly)
 }
 
 // Choosing a place opens its first letter. Already there? Then keep the letter that's open.
@@ -488,6 +489,30 @@ function candleLight(map, light) {
     restAt(x, y) { rest.x = x; rest.y = y; go(); }
   };
 }
+
+// The lens under the map follows the scroll: as it passes through the screen, the picture comes
+// slowly a little closer and the ring of tick marks turns a few degrees clockwise; scrolling back
+// turns it back. --lens is 0 when the lens comes into view at the bottom and 1 when it leaves at
+// the top; css/world.css turns that into the zoom and the turn, with a soft delay so it never jumps.
+function lensOnScroll() {
+  const calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    if (calm.matches) return;
+    document.querySelectorAll('.here-place.on .lens').forEach(lens => {
+      const box = lens.getBoundingClientRect();
+      const through = (window.innerHeight - box.top) / (window.innerHeight + box.height);
+      lens.style.setProperty('--lens', Math.max(0, Math.min(1, through)).toFixed(3));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  queue();
+  return queue;
+}
+const lensUpdate = lensOnScroll();
 
 // The "Notify me" form: sends to Mailchimp in a hidden frame and shows a thank-you in place
 const signup = document.getElementById('world-signup-form');

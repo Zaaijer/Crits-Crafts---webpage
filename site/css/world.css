@@ -207,13 +207,14 @@
 .lr-knob{fill:var(--page);stroke:var(--gold);stroke-width:.5}
 .lr-dot{fill:var(--gold)}
 .lens-clasp{position:absolute;left:50%;bottom:0;width:15%;height:auto;transform:translate(-50%,18%);filter:drop-shadow(0 6px 10px rgba(21,17,13,.4))}
-/* Hover: the picture comes a little closer while the ring of tick marks turns a quarter step
-   clockwise around the middle, like a focusing mechanism; both go back together. The small
-   ring at the top and the shield stay where they are. */
-.lens-glass img,.lens-ticks{transition:transform 1.1s cubic-bezier(.3,.6,.25,1)}
-.lens-ticks{transform-box:view-box;transform-origin:50% 50%}
-.lens:hover .lens-glass img{transform:scale(1.04)}
-.lens:hover .lens-ticks{transform:rotate(9deg)}
+/* Scroll: js/world.js sets --lens from 0 (the lens comes into view) to 1 (it leaves at the top).
+   Over that whole way the picture comes 2.5% closer and the ring of tick marks turns 6 degrees
+   clockwise around the middle, like a focusing mechanism; scrolling up turns it back. The soft
+   transition smooths out the steps of the scroll wheel. The small ring and the shield stay put. */
+.lens{--lens:0}
+.lens-glass img{transform:scale(calc(1 + .025 * var(--lens)))}
+.lens-ticks{transform-box:view-box;transform-origin:50% 50%;transform:rotate(calc(6deg * var(--lens)))}
+.lens-glass img,.lens-ticks{transition:transform .9s cubic-bezier(.2,.6,.3,1)}
 .here-text{font-size:17px;line-height:1.6}
 .here-text p{margin:0;text-wrap:pretty}
 .here-head{display:flex;align-items:center;gap:16px}
@@ -345,6 +346,6 @@
 }
 @media (prefers-reduced-motion: reduce){
   .spot,.spot img,.tab,.pin img,.here-place,.here-place.on,.fa-sign::after,.lens-glass img,.lens-ticks{transition:none}
-  .lens:hover .lens-glass img,.lens:hover .lens-ticks{transform:none}
+  .lens-glass img,.lens-ticks{transform:none}
   .cloud{animation-play-state:paused} /* clouds stay, but stand still */
 }
