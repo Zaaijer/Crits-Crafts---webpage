@@ -4,6 +4,7 @@
     "world": {
       "place": "Amberfield",
       "shield": "images/site/shields/amberfield-heraldic.svg",
+      "seal": "images/site/shields/amberfield-seal.svg",
       "kind": "Village",
       "map": {
         "x": 36.3,
@@ -325,6 +326,7 @@
     "world": {
       "place": "Luminspire",
       "shield": "images/site/shields/luminspire-heraldic.svg",
+      "seal": "images/site/shields/luminspire-seal.svg",
       "kind": "City",
       "map": {
         "x": 61.5,
@@ -440,6 +442,7 @@
     "world": {
       "place": "Grimstone Crossing",
       "shield": "images/site/shields/grimstone-crossing-heraldic.svg",
+      "seal": "images/site/shields/grimstone-crossing-seal.svg",
       "kind": "Village",
       "map": {
         "x": 41.7,

@@ -27,6 +27,7 @@
   --text-dark:#15110D; --text-dark-dim:#4A4136;
   --gold:#D9A441; --gold-bright:#E8B75A; --antique:#7A5A1E; --ember:#8C3B2A;
   --world:#C8642B;
+  --letter:#F4E8CF; /* paper of the letter on the World page */
   --line:rgba(242,239,233,0.10); --line-dark:rgba(21,17,13,0.14);
   --serif:'Fraunces', Georgia, 'Times New Roman', serif;
   --sans:'Barlow', 'Helvetica Neue', Arial, sans-serif;

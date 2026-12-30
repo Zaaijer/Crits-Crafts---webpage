@@ -21,11 +21,15 @@
 .map-view{position:absolute;inset:0;overflow:hidden}
 .map-layer{position:absolute;inset:0}
 .map-layer > img{display:block;width:100%;height:100%;object-fit:cover}
-/* With a mouse, the map moves a few pixels against the cursor (js/world.js sets
-   how far). The layer is 1.6% bigger on every side, so its edge never shows. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .map-layer{inset:-1.6%;will-change:transform}
-}
+.map-view{container-type:size} /* 1cqw = 1% of the map's width, 1cqh = 1% of its height */
+
+/* --- Candlelight ---
+   One huge see-through circle: warm in the middle, darker further away. Its
+   center sits at the top left of the map and js/world.js slides it to the chosen
+   place, or to the cursor. It lies under the shields, so those stay bright. */
+.candle{position:absolute;left:-125cqw;top:-125cqw;width:250cqw;height:250cqw;pointer-events:none;background:radial-gradient(circle,rgba(255,214,140,.22) 0,rgba(255,214,140,.08) 13cqw,rgba(21,17,13,.1) 24cqw,rgba(21,17,13,.32) 50cqw,rgba(21,17,13,.38) 80cqw)}
+/* A darker patch of table around the letter, so the paper stands out from the map */
+.map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 62cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
 
 /* The gold frame. One drawing, cut into nine parts: the four corners keep their
    shape and only the lines between them stretch, so it fits any screen size.
@@ -68,16 +72,48 @@
 .pin:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 .pin:focus-visible{outline-color:var(--ink)} /* gold is too faint on the light map */
 
-/* The chosen place, in a card on the map (bottom right, over the open sea) */
-.place-card{position:absolute;z-index:2;bottom:44px;right:44px;width:28%;min-width:260px;max-width:320px;max-height:calc(100% - 88px);overflow:auto;box-sizing:border-box;background:var(--ink);border:1px solid rgba(242,239,233,.14);border-radius:8px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+/* --- The letter: the chosen place, bottom right on the map ---
+   Every place has its own letter. They lie in the same spot and only the one with
+   the class "open" is visible. A letter has three parts, one per fold:
+   .fold-top (shield and name), .fold-mid (picture), .fold-low (quote and button).
+   The rows are shared by all letters (subgrid), so they're equally tall and the
+   folds line up. The last two are the same height: that way the bottom flap
+   covers the picture exactly when it folds up. */
+.place-card{position:absolute;z-index:2;bottom:44px;right:44px;width:28%;min-width:280px;max-width:320px;display:grid;grid-template-rows:auto 1fr 1fr}
+.place-card[hidden]{display:none}
+.letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto 1fr 1fr;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.letter.open{visibility:visible}
+.fold{position:relative;min-width:0}
+.fold-front,.fold-back{background:var(--letter) url("../images/site/paper-grain.svg")}
+.fold-front{height:100%;padding:16px 18px;box-shadow:inset 9px 0 14px -9px rgba(122,90,30,.4),inset -9px 0 14px -9px rgba(122,90,30,.4)}
+/* Slightly worn edges: small steps of 1 to 2 pixels along the outside */
+.fold-top .fold-front{clip-path:polygon(0 1px,14% 0,31% 2px,52% .5px,70% 2px,86% 0,100% 1px,calc(100% - 1.5px) 40%,100% 70%,100% 100%,0 100%,1.5px 62%,0 30%)}
+.fold-mid .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1px) 22%,100% 48%,calc(100% - 2px) 71%,100% 100%,0 100%,1px 80%,0 55%,2px 30%)}
+.fold-low .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1.5px) 30%,100% 64%,calc(100% - 1px) 100%,84% calc(100% - 2px),66% 100%,43% calc(100% - 1.5px),22% 100%,1px calc(100% - 1px),0 66%,2px 35%)}
+.fold-mid .fold-front{border-block:1px solid rgba(122,90,30,.3)} /* the two folds in the paper */
 .pc-head{display:flex;gap:12px;align-items:center}
 .pc-shield{width:44px;height:52px;flex:none}
-.pc-name{font-size:26px;line-height:1.1}
-.pc-status{font-size:13px;color:var(--text-light-mute);margin:3px 0 0}
-.pc-img{width:100%;height:130px;object-fit:cover;border-radius:6px;margin-top:14px}
-.pc-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;margin:14px 0 0;padding-left:12px;border-left:2px solid var(--acc,var(--gold))}
-.pc-source{font-size:12px;color:var(--text-light-mute);margin:6px 0 0 14px}
-.pc-cta{display:block;text-align:center;margin-top:16px}
+.pc-name{font-size:23px;line-height:1.1;white-space:nowrap}
+.fold-top .fold-front{display:flex;align-items:center}
+.pc-status{font-size:13px;color:var(--text-dark-dim);margin:3px 0 0}
+.fold-mid{min-height:150px}
+.pc-img{position:absolute;inset:14px 18px;width:calc(100% - 36px);height:calc(100% - 28px);object-fit:cover;border-radius:2px}
+.fold-low .fold-front{display:flex;flex-direction:column}
+.pc-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.45;margin:0;padding-left:12px;border-left:2px solid var(--acc,var(--gold))}
+.pc-source{font-size:12px;color:var(--text-dark-dim);margin:6px 0 14px 14px}
+.pc-cta{display:block;text-align:center;margin-top:auto}
+.letter .btn-ghost{color:var(--text-dark);border-color:rgba(21,17,13,.45)}
+.letter .btn-ghost:hover{border-color:var(--text-dark)}
+
+/* The outside of the letter only shows while js/world.js folds it (class "folding") */
+.fold-back{display:none;position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(122,90,30,.35),0 0 0 1px rgba(122,90,30,.2)}
+.folding .fold{transform-style:preserve-3d}
+.folding .fold-top{z-index:2;transform-origin:50% 100%} /* this flap turns around its bottom edge... */
+.folding .fold-low{transform-origin:50% 0}    /* ...and this one around its top edge */
+.folding .fold-front,.folding .fold-back{backface-visibility:hidden}
+.folding .fold-back{display:block;transform:rotateX(180deg)}
+/* The wax seal sits on the edge of the top flap, so it holds the letter shut */
+.seal{position:absolute;left:50%;top:100%;width:92px;height:92px;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 
 /* The list under the map: shield, name and availability */
 .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -103,9 +139,10 @@
 .signup-success{font-family:var(--serif);font-size:18px;color:var(--text-dark)}
 .hp{position:absolute;left:-5000px}
 
-/* --- Narrower screens: the card moves under the map so it never covers a shield --- */
-@media (max-width:1000px){
-  .place-card{position:static;width:auto;max-width:none;max-height:none;margin-top:16px;box-shadow:none;background:var(--ink-raised)}
+/* --- Narrower screens: the letter moves under the map so it never covers a shield --- */
+@media (max-width:1100px){
+  .place-card{position:relative;inset:auto;width:auto;min-width:0;max-width:440px;margin:16px auto 0}
+  .map-layer::after{display:none}
 }
 
 /* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
