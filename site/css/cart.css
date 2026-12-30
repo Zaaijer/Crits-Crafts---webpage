@@ -93,7 +93,7 @@ html.cart-open .cart-panel{right:calc(12px + var(--sbw,0px))}
 
 @media (max-width:700px){
   .cart-btn{margin-left:0;margin-right:2px}
-  .cart-panel{top:0;right:0;bottom:0;width:100%;max-width:100%;border-radius:0;border:0;transform:translateX(100%);opacity:1}
+  .cart-panel{top:0;right:0;bottom:0;width:100%;max-width:100%;border-radius:0;border:0;box-shadow:none;transform:translateX(100%);opacity:1} /* no shadow: it would show along the edge of the page while the cart is closed */
   html.cart-open .cart-panel{right:var(--sbw,0px);left:0;width:auto}
   .cart-panel.open{transform:none}
   .cart-foot{border-radius:0}

@@ -1,7 +1,7 @@
 /* ==========================================================================
    world.css — the "The world" page (world.html).
-   Uses the tokens from base.css and the sword ornaments (.ttl, .orn-h) and
-   closing band (.band) from home.css. Everything here is page layout.
+   Uses the tokens from base.css and the sword ornaments (.ttl, .orn-h)
+   from home.css. Everything here is page layout.
    ========================================================================== */
 
 /* --- Top section: a compact title row, then the map as the main event --- */
@@ -154,22 +154,88 @@
 .all-link{grid-area:2 / 1;justify-self:end;align-self:start;margin:33px 28px 0 0;font-size:15px;color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
 .all-link:hover{color:var(--gold-bright)}
 
-/* --- "The map grows" (light) with the email signup --- */
+/* --- The chosen place (light): picture left, text right ---
+   All places share one grid cell, and only the chosen one (.on) is visible. */
+.here{padding:96px 0}
+.here-stack{display:grid}
+.here-place{grid-area:1 / 1;min-width:0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center;visibility:hidden;opacity:0;transition:opacity .4s ease,visibility 0s .4s}
+.here-place.on{visibility:visible;opacity:1;transition:opacity .4s ease}
+.here-pic{margin:0}
+.here-pic img{width:100%;height:560px;object-fit:cover;border-radius:4px}
+.here-text{font-size:17px;line-height:1.6}
+.here-text p{margin:0;text-wrap:pretty}
+.here-head{display:flex;align-items:center;gap:16px}
+.here-head img{width:48px;height:56px;flex:none}
+.here-head h2{font-size:42px;line-height:1.1}
+.here-head p{font-size:15px;line-height:1.3;margin-top:3px}
+.here-text .here-lead{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--text-dark);margin:28px 0 12px;text-wrap:balance}
+.here-facts{margin:26px 0 0;border-top:1px solid var(--line-dark)}
+.here-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line-dark);line-height:1.45}
+.here-facts dt{font-size:14px;font-weight:600;color:var(--antique);line-height:1.75}
+.here-facts dd{margin:0}
+/* The rumor and its die */
+.rumor{margin-top:22px}
+.rumor-label{font-size:14px;font-weight:600}
+.light .rumor-label{color:var(--antique)}
+.rumor-text{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;min-height:2.8em} /* room for two lines, so the button stays put */
+.light .rumor-text{color:var(--text-dark)}
+.rumor .rumor-text{margin-top:4px}
+.rumor-roll{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0 -3px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--text-dark);cursor:pointer}
+.rumor-roll svg{width:28px;height:28px;color:var(--antique);fill:currentColor}
+.rumor-roll rect{fill:none;stroke:currentColor;stroke-width:1.5}
+.rumor-roll span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rumor-roll:hover span{text-decoration-thickness:2px}
+
+/* --- The one rule of the world (dark) --- */
+.lore{padding:96px 0}
+.lore .orn-h .d,.lore .orn-h .l,.lore .orn-h .b,.grows .orn-h .d,.grows .orn-h .l,.grows .orn-h .b{background:var(--gold)}
+.lore .orn-h .r,.grows .orn-h .r{border-color:var(--gold)}
+.lore h2{font-size:72px;line-height:1.02}
+.lore p{margin:0;font-size:17px;line-height:1.6;color:var(--text-light-dim);text-wrap:pretty}
+.lore .lore-intro{max-width:660px;font-size:20px;margin-top:24px}
+.lore-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:64px}
+.lore h3{font-size:20px;line-height:1.3;color:var(--gold);margin-bottom:8px}
+
+/* --- Factions (light): a list where every line opens --- */
+.factions{padding:96px 0}
+.factions h2{font-size:42px;line-height:1.1;margin-bottom:40px;text-wrap:balance}
+.fa-list{border-bottom:1px solid var(--line-dark)}
+.fa-list details{border-top:1px solid var(--line-dark)}
+.fa-list summary{display:block;cursor:pointer;list-style:none}
+.fa-list summary::-webkit-details-marker{display:none} /* hides Safari's own arrow */
+.fa-list summary:focus-visible{outline:2px solid var(--antique);outline-offset:2px;border-radius:3px}
+.fa-row{display:grid;grid-template-columns:48px minmax(0,33fr) minmax(0,23fr) minmax(0,36fr) 16px;gap:20px;align-items:center;padding:16px 0}
+.fa-icon{width:48px;height:48px;color:var(--antique)}
+.fa-name{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25}
+.fa-where{font-size:15px;color:#6B6052}
+.fa-want{font-size:17px;line-height:1.45;color:var(--text-dark-dim)}
+.fa-sign{position:relative;width:16px;height:16px} /* a plus that becomes a minus */
+.fa-sign::before,.fa-sign::after{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:var(--antique);transition:transform .25s}
+.fa-sign::after{transform:rotate(90deg)}
+[open] .fa-sign::after{transform:none}
+.fa-more{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:0 40px 26px 68px;font-size:17px;line-height:1.6}
+.fa-more p{margin:0;text-wrap:pretty}
+.fa-more b{display:block;font-size:13px;line-height:1.7;font-weight:600;color:var(--antique)}
+
+/* --- "The map grows" (dark) with the email signup --- */
 .grows{padding:80px 0 88px}
 .grows-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 80px;align-items:end}
 .eyh{display:flex;align-items:center;gap:14px}
 .eyh .eyebrow{margin:0}
-.grows h2{font-size:42px;line-height:1.1;margin:14px 0}
-.grows p{font-size:17px;line-height:1.65;margin:0}
+.grows h2{font-size:42px;line-height:1.1;margin:14px 0;text-wrap:balance}
+.grows p{font-size:17px;line-height:1.65;margin:0;color:var(--text-light-dim)}
 .field-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:end}
-.field-row label{grid-column:1 / -1;font-size:13px;font-weight:600;color:var(--text-dark-dim)}
-.field-row input{min-height:48px;border:1px solid rgba(21,17,13,.22);border-radius:4px;padding:0 14px;font:16px var(--sans);background:#FBF8F3;color:var(--text-dark)}
-.btn-dark{background:var(--ink);color:var(--text-light);border:0;cursor:pointer;min-height:48px}
-.signup-success{font-family:var(--serif);font-size:18px;color:var(--text-dark)}
+.field-row label{grid-column:1 / -1;font-size:13px;font-weight:600;color:var(--text-light-dim)}
+.field-row input{min-height:48px;border:1px solid rgba(242,239,233,.28);border-radius:4px;padding:0 14px;font:16px var(--sans);background:var(--ink-raised);color:var(--text-light)}
+.field-row input::placeholder{color:var(--text-light-mute)}
+.field-row .btn{border:0;cursor:pointer;min-height:48px}
+.grows .signup-success{font-family:var(--serif);font-size:18px;color:var(--text-light)}
 .hp{position:absolute;left:-5000px}
 
 /* --- Narrower screens: the letter moves under the map so it never covers a shield --- */
 @media (max-width:1100px){
+  .here-place{gap:48px}
+  .rumor-text{min-height:4.2em} /* a narrower column: rumors need three lines */
   .place-card{grid-row:3;justify-self:center;width:100%;min-width:0;max-width:440px;margin:16px 0 0}
   .place-card.has-tabs{margin-top:42px} /* room for the paper tabs */
   .map-layer::after{display:none}
@@ -179,6 +245,17 @@
 /* On a small map the names would run into the shields; the row under the map shows them */
 @media (max-width:900px){
   .pin .label{display:none}
+  .here-place{grid-template-columns:minmax(0,1fr);gap:28px;align-content:start}
+  .here-pic img{height:380px}
+  .lore-three{gap:32px}
+  /* Factions: the name with what they want under it */
+  .fa-row{grid-template-columns:44px minmax(0,1fr) 16px;gap:2px 14px;padding:14px 0}
+  .fa-icon{width:44px;height:44px;grid-row:1 / 3}
+  .fa-name{grid-column:2;align-self:end}
+  .fa-where{display:none}
+  .fa-want{grid-column:2;grid-row:2;font-size:15px;align-self:start}
+  .fa-sign{grid-column:3;grid-row:1 / 3}
+  .fa-more{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 0 22px 58px}
 }
 
 /* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
@@ -193,11 +270,24 @@
   .places{flex-wrap:nowrap;justify-content:space-between;gap:6px;margin-top:14px}
   .spot{flex:1;flex-direction:column;gap:5px;font-size:14px;line-height:1.2;padding:4px 0;text-align:center}
   .spot img{width:24px;height:28px}
+  .here,.lore,.factions{padding:60px 0}
+  .here-place{gap:20px}
+  .here-pic img{height:250px}
+  .here-text,.fa-more{font-size:16px}
+  .here-head h2{font-size:30px}
+  .here-text .here-lead{font-size:21px;margin:20px 0 10px}
+  .here-facts div{grid-template-columns:86px minmax(0,1fr)}
+  .rumor-text{font-size:18px;min-height:4.2em}
+  .lore h2{font-size:46px}
+  .lore .lore-intro{font-size:18px}
+  .lore-three{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px}
+  .factions h2{font-size:32px;margin-bottom:28px}
+  .fa-name{font-size:19px}
   .grows{padding:56px 0 64px}
   .grows-grid{grid-template-columns:1fr}
   .grows h2{font-size:32px}
 }
 @media (prefers-reduced-motion: reduce){
-  .spot,.spot img,.tab,.pin img{transition:none}
+  .spot,.spot img,.tab,.pin img,.here-place,.here-place.on,.fa-sign::after{transition:none}
   .cloud{animation-play-state:paused} /* clouds stay, but stand still */
 }

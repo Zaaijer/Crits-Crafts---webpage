@@ -11,7 +11,13 @@
 //     "letter": "...",                two short sentences from someone who needs help
 //     "letterFrom": "Karga Hollis, mayor",   who wrote them
 //     "imageFocus": "60% 38%",        which part of the picture to show (left/right, up/down)
-//     "kind", "about", "lore", ...    more about the place, kept for later use
+//
+//     The section under the map, about the place itself (first adventure only):
+//     "kind", "lead", "about"         what it is, one line, a short text
+//     "facts": [{ "label", "text" }]  two short facts
+//     "rumors": ["...", x6]           six rumors, one per side of the die
+//     "placeImage", "placeImageAlt", "placeImageFocus", "placeCredit"
+//     "lore", ...                     kept for later use
 //   }
 //
 // A second adventure in the same place only needs "place", "seal", "letter",
@@ -26,6 +32,8 @@ const listEl = document.getElementById('places');
 const mapEl = document.getElementById('map');
 const layerEl = document.getElementById('map-layer');   // the map, clouds, candlelight and shields
 const card = document.getElementById('place-card');       // the letters
+const hereEl = document.getElementById('here');             // the section about the chosen place
+const hereStack = document.getElementById('here-stack');
 const liveEl = document.getElementById('place-live');     // read aloud by screen readers
 let letters = null;   // see foldingLetters()
 let candle = null;    // see candleLight()
@@ -49,6 +57,7 @@ function choose(id) {
   places.forEach(p => {
     p.pin.setAttribute('aria-pressed', String(p === place));
     p.spot.setAttribute('aria-pressed', String(p === place));
+    if (p.about) p.about.classList.toggle('on', p === place);
   });
   const { product } = place.stories.find(story => story.id === id);
   if (!card.hidden) liveEl.textContent = `Letter from ${place.name}. ${product.title}.`;   // not on the first load
@@ -153,6 +162,86 @@ function buildPin(place) {
   return pin;
 }
 
+// The section under the map: picture, text, two facts and a rumor to roll for.
+// All places lie on top of each other, so the page doesn't jump when you switch.
+function buildAbout(place) {
+  const { info } = place;
+  const box = makeEl('article', 'here-place');
+
+  const pic = makeEl('figure', 'here-pic');
+  const img = makeEl('img', '');
+  img.src = info.placeImage;
+  img.alt = info.placeImageAlt || '';
+  img.loading = 'lazy';
+  if (info.placeImageFocus) img.style.objectPosition = info.placeImageFocus;
+  pic.append(img, makeEl('figcaption', 'credit', info.placeCredit || ''));
+
+  const text = makeEl('div', 'here-text');
+  const head = makeEl('div', 'here-head');
+  const name = makeEl('div', '');
+  name.append(makeEl('h2', '', place.name), makeEl('p', '', info.kind || ''));
+  head.append(shieldImg(place.shield), name);
+
+  const facts = makeEl('dl', 'here-facts');
+  (info.facts || []).forEach(fact => {
+    const row = makeEl('div', '');
+    row.append(makeEl('dt', '', fact.label), makeEl('dd', '', fact.text));
+    facts.append(row);
+  });
+
+  text.append(head, makeEl('p', 'here-lead', info.lead || ''), makeEl('p', '', info.about), facts);
+  if (info.rumors && info.rumors.length === 6) text.append(buildRumor(place.name, info.rumors));
+  box.append(pic, text);
+  return box;
+}
+
+// A rumor with a six-sided die: every side is one of the place's six rumors
+const PIPS = {   // where the dots sit on each side, in a square of 24 by 24
+  1: [[12, 12]],
+  2: [[8.5, 8.5], [15.5, 15.5]],
+  3: [[8, 8], [12, 12], [16, 16]],
+  4: [[8.5, 8.5], [15.5, 8.5], [8.5, 15.5], [15.5, 15.5]],
+  5: [[8, 8], [16, 8], [12, 12], [8, 16], [16, 16]],
+  6: [[8.5, 7.8], [15.5, 7.8], [8.5, 12], [15.5, 12], [8.5, 16.2], [15.5, 16.2]]
+};
+
+function buildRumor(placeName, rumors) {
+  const calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  const box = makeEl('div', 'rumor');
+  const text = makeEl('p', 'rumor-text', rumors[0]);
+  text.setAttribute('aria-live', 'polite');
+
+  const button = makeEl('button', 'rumor-roll');
+  button.type = 'button';
+  const svg = (tag, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+    return el;
+  };
+  const die = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+  const dots = svg('g', {});
+  die.append(svg('rect', { x: 4, y: 4, width: 16, height: 16, rx: 3 }), dots);
+  const showSide = side => dots.replaceChildren(...PIPS[side].map(([cx, cy]) => svg('circle', { cx, cy, r: 1.5 })));
+  button.append(die, makeEl('span', '', 'Roll for another rumor'));
+
+  let side = 1;
+  let timers = [];
+  showSide(side);
+  button.addEventListener('click', () => {
+    timers.forEach(clearTimeout);   // clicked again while rolling: start over
+    // Any side except the one that's showing, so every roll brings something new
+    side = (side + Math.floor(Math.random() * 5)) % 6 + 1;
+    const land = () => { showSide(side); text.textContent = rumors[side - 1]; };
+    if (calm.matches) { land(); return; }
+    die.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    timers = [90, 180, 270].map(ms => setTimeout(() => showSide(1 + Math.floor(Math.random() * 6)), ms));
+    timers.push(setTimeout(() => { land(); text.animate([{ opacity: 0 }, { opacity: 1 }], 260); }, 360));
+  });
+
+  box.append(makeEl('p', 'rumor-label', `Heard in ${placeName}`), text, button);
+  return box;
+}
+
 // Group the adventures by the place they start in, in the order of the file
 function groupByPlace(data) {
   const byName = new Map();
@@ -162,6 +251,7 @@ function groupByPlace(data) {
     const place = byName.get(world.place);
     place.shield = place.shield || world.shield;
     place.map = place.map || world.map;
+    place.info = place.info || (world.about && world.placeImage ? world : null);
     place.stories.push({ id, product, world });
   });
   return [...byName.values()].filter(place => place.map && place.shield);
@@ -176,6 +266,11 @@ async function initWorld() {
       place.spot = buildSpot(place);
       layerEl.append(place.pin);
       listEl.append(place.spot);
+      if (place.info) {
+        place.about = buildAbout(place);
+        hereStack.append(place.about);
+        hereEl.hidden = false;
+      }
       place.stories.forEach(story => card.append(buildLetter(place, story)));
     });
     card.classList.toggle('has-tabs', places.some(place => place.stories.length > 1));
