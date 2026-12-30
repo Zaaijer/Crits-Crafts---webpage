@@ -75,6 +75,8 @@ export default async (request) => {
     `- Softcover: send the book back within 14 days to ${RETURN_ADDRESS}. You pay the return postage. We refund the book and the original shipping within 14 days of your request, and may wait until the book is back with us.`,
     '- Digital files: we will check your order and email you within 2 working days.',
     '',
+    'Was a book damaged or wrong, or a file not working? That is not a cancellation: reply to this email (with a photo for a book) and we will send a new copy, fix the file or refund you, at no cost to you.',
+    '',
     'Questions? Reply to this email.',
     '',
     'Jane & Fabian',
