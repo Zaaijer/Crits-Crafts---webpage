@@ -168,13 +168,18 @@ function buildAbout(place) {
   const { info } = place;
   const box = makeEl('article', 'here-place');
 
+  // The picture as seen through a lens: round glass, a gold ring with tick marks, the shield as clasp
   const pic = makeEl('figure', 'here-pic');
+  const lens = makeEl('div', 'lens');
+  const glass = makeEl('div', 'lens-glass');
   const img = makeEl('img', '');
   img.src = info.placeImage;
   img.alt = info.placeImageAlt || '';
   img.loading = 'lazy';
   if (info.placeImageFocus) img.style.objectPosition = info.placeImageFocus;
-  pic.append(img, makeEl('figcaption', 'credit', info.placeCredit || ''));
+  glass.append(img);
+  lens.append(glass, buildLensRing(), shieldImg(place.shield, 'lens-clasp'));
+  pic.append(lens, makeEl('figcaption', 'credit', info.placeCredit || ''));
 
   const text = makeEl('div', 'here-text');
   const head = makeEl('div', 'here-head');
@@ -193,6 +198,38 @@ function buildAbout(place) {
   if (info.rumors && info.rumors.length === 6) text.append(buildRumor(place.name, info.rumors));
   box.append(pic, text);
   return box;
+}
+
+// The lens ring, drawn in a box of 100 by 100: a thin outer line, a ring of tick marks (a long one
+// every tenth), the gold ring and a thin inner line, and the small ring with two dots at the top.
+// Only the tick marks (.lens-ticks) turn when the picture zooms; css/world.css does the moving.
+function buildLensRing() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const node = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    if (parent) parent.append(node);
+    return node;
+  };
+  const ring = el('svg', { class: 'lens-ring', viewBox: '0 0 100 100', 'aria-hidden': 'true' });
+  el('circle', { class: 'lr-thin', cx: 50, cy: 50, r: 49.4 }, ring);
+  const ticks = el('g', { class: 'lens-ticks' }, ring);
+  for (let i = 0; i < 120; i++) {
+    const angle = (i / 120) * Math.PI * 2 - Math.PI / 2;
+    const long = i % 10 === 0;
+    const from = long ? 45.6 : 46.4, to = 48.6;
+    el('line', {
+      class: long ? 'lr-tick long' : 'lr-tick',
+      x1: 50 + from * Math.cos(angle), y1: 50 + from * Math.sin(angle),
+      x2: 50 + to * Math.cos(angle), y2: 50 + to * Math.sin(angle)
+    }, ticks);
+  }
+  el('circle', { class: 'lr-gold', cx: 50, cy: 50, r: 43.4 }, ring);
+  el('circle', { class: 'lr-inner', cx: 50, cy: 50, r: 42.2 }, ring);
+  el('circle', { class: 'lr-knob', cx: 50, cy: 0.6, r: 1.6 }, ring);
+  el('circle', { class: 'lr-dot', cx: 46, cy: 0.75, r: 0.45 }, ring);
+  el('circle', { class: 'lr-dot', cx: 54, cy: 0.75, r: 0.45 }, ring);
+  return ring;
 }
 
 // A rumor with a six-sided die: every side is one of the place's six rumors
