@@ -227,17 +227,21 @@
 .here-facts dt{font-size:14px;font-weight:600;color:var(--antique);line-height:1.75}
 .here-facts dd{margin:0}
 /* The rumor and its die */
-.rumor{margin-top:22px}
+/* The rumor: set off by a gold rule on the left, with a real die to roll */
+.rumor{margin-top:26px;padding-left:18px;border-left:2px solid var(--gold)}
 .rumor-label{font-size:14px;font-weight:600}
 .light .rumor-label{color:var(--antique)}
-.rumor-text{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;min-height:2.8em} /* room for two lines, so the button stays put */
+.rumor-text{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;min-height:2.8em} /* room for two lines, so the button stays put */
 .light .rumor-text{color:var(--text-dark)}
-.rumor .rumor-text{margin-top:4px}
-.rumor-roll{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0 -3px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--text-dark);cursor:pointer}
-.rumor-roll svg{width:28px;height:28px;color:var(--antique);fill:currentColor}
-.rumor-roll rect{fill:none;stroke:currentColor;stroke-width:1.5}
+.rumor .rumor-text{margin:6px 0 10px}
+.rumor-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.rumor-rolled{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--antique)}
+.rumor-roll{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:0 0 0 -3px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--text-dark);cursor:pointer}
+.rumor-roll svg{width:40px;height:40px;flex:none;color:var(--antique);fill:currentColor}
+.rumor-roll rect{fill:none;stroke:currentColor;stroke-width:.9}
 .rumor-roll span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .rumor-roll:hover span{text-decoration-thickness:2px}
+.rumor-roll:focus-visible{outline:2px solid var(--antique);outline-offset:4px;border-radius:6px}
 
 /* --- The one rule of the world (dark) --- */
 .lore{padding:96px 0}
