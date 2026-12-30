@@ -18,16 +18,17 @@
    (1cqi = 1% of the map's width, .map-art is the container), so it keeps its proportions;
    max() keeps the text readable on phones. */
 .map-art{container-type:inline-size}
-.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6cqi;padding:0 1.6cqi;white-space:nowrap;pointer-events:none}
-/* The frame's top line breaks in the middle: a band of the page's ink, as thick as the frame's
-   edge, runs behind the plate with some room on both sides, so the gold line stops short of the rings */
-.nameplate::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:50%;height:max(16px,1.5cqi);transform:translateY(-30%);background:var(--ink)}
+.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6cqi;white-space:nowrap;pointer-events:none}
 .np-ring{width:max(36px,5.4cqi);aspect-ratio:3/1;background:var(--ink) url("../images/site/map-frame-ring.svg") center / contain no-repeat}
-.np-plate{position:relative;display:flex;flex-direction:column;align-items:center;margin:0;padding:.95cqi 3.6cqi 1.15cqi;background:var(--ink);border:max(1px,.13cqi) solid var(--gold);clip-path:polygon(1.4cqi 0,calc(100% - 1.4cqi) 0,100% 50%,calc(100% - 1.4cqi) 100%,1.4cqi 100%,0 50%);font-family:var(--serif);font-weight:500;font-size:max(18px,3cqi);line-height:1;text-transform:uppercase;letter-spacing:.2em;color:var(--text-light)}
-.np-plate::before{content:"";position:absolute;inset:.35cqi;border:1px solid rgba(217,164,65,.45);clip-path:inherit} /* the thin inner line */
-.np-plate{text-indent:.2em} /* letter-spacing adds space after the last letter; this evens it out */
-/* "The world of", small spaced capitals in gold above the name */
-.np-over{display:block;font-size:max(9px,.85cqi);font-weight:600;letter-spacing:.42em;text-indent:.42em;color:var(--gold);margin-bottom:.55cqi}
+/* The plate itself. Its shape (ink, gold border, pointed ends) is drawn by ::before and its
+   thin inner line by ::after, so "The world of" can sit on top of the double line at the top. */
+.np-plate{position:relative;margin:0;padding:max(9px,1.25cqi) 3.6cqi max(6px,1.15cqi);font-family:var(--serif);font-weight:500;font-size:max(18px,3cqi);line-height:1;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--text-light)} /* text-indent evens out the space letter-spacing adds after the last letter */
+.np-plate::before,.np-plate::after{content:"";position:absolute;z-index:-1;clip-path:polygon(1.4cqi 0,calc(100% - 1.4cqi) 0,100% 50%,calc(100% - 1.4cqi) 100%,1.4cqi 100%,0 50%)}
+.np-plate::before{inset:0;background:var(--ink);border:max(1px,.13cqi) solid var(--gold)}
+.np-plate::after{inset:.35cqi;border:1px solid rgba(217,164,65,.45)}
+/* "The world of": small spaced gold capitals set into the top of the double line. Its ink
+   background hides the two lines just behind the words, so they break around it. */
+.np-over{position:absolute;left:50%;top:0;transform:translate(-50%,-42%);padding:0 .9cqi;background:var(--ink);font-size:max(9px,.85cqi);font-weight:600;letter-spacing:.42em;text-indent:.42em;color:var(--gold);line-height:1.2}
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
@@ -74,7 +75,7 @@
     calc(100% - 2 * var(--frame) + 2px) var(--frame),calc(100% - 2 * var(--frame) + 2px) var(--frame),
     var(--frame) calc(100% - 2 * var(--frame) + 2px),var(--frame) calc(100% - 2 * var(--frame) + 2px)}
 /* The divider's ring with two dots, in the middle of the top and bottom line */
-.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat} /* the top one moved into the nameplate */
+.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat} /* the top one is part of the nameplate */
 
 /* --- Clouds that drift over the map, from left to right, forever ---
    Nine clouds made from three drawings. Each line below sets one cloud: its
