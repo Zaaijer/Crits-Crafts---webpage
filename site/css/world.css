@@ -81,7 +81,10 @@
 .pin img{width:52px;height:61px;transform-origin:50% 100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
 .pin:hover img{transform:translateY(-2px)}
 .pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 8px var(--map-paper)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
-.pin .label{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text-dark);text-shadow:0 0 3px var(--map-paper),0 0 5px var(--map-paper),0 0 8px var(--map-paper);white-space:nowrap} /* dark ink with a paper-colored glow, readable on the light map */
+/* Place names in a cartographer's hand: small capitals, cut out of the map by a paper-colored outline.
+   paint-order draws the outline behind the letters, so they keep their shape. The chosen place turns ember. */
+.pin .label{font-family:var(--serif);font-size:18px;font-weight:700;font-variant-caps:small-caps;letter-spacing:.07em;line-height:1;color:var(--text-dark);paint-order:stroke fill;-webkit-text-stroke:5px var(--map-paper);text-shadow:0 1px 0 var(--map-paper);white-space:nowrap}
+.pin[aria-pressed="true"] .label{color:var(--ember)}
 .pin:focus-visible,.spot:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 .pin:focus-visible{outline-color:var(--ink)} /* gold is too faint on the light map */
 
@@ -244,7 +247,7 @@
 }
 /* On a small map the names would run into the shields; the row under the map shows them */
 @media (max-width:900px){
-  .pin .label{display:none}
+  .pin .label{font-size:15px}
   .here-place{grid-template-columns:minmax(0,1fr);gap:28px;align-content:start}
   .here-pic img{height:380px}
   .lore-three{gap:32px}
@@ -267,6 +270,12 @@
   .map-art::after{inset:-9.5px 0;background-size:48px 16px}
   .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
   .pin img{width:32px;height:38px}
+  .pin{gap:4px}
+  /* On phones the three places sit too close for three names: only the chosen place shows its name,
+     on top of the other shields. The list under the map names them all. */
+  .pin .label{display:none;font-size:13px;-webkit-text-stroke:4px var(--map-paper)}
+  .pin[aria-pressed="true"]{z-index:2}
+  .pin[aria-pressed="true"] .label{display:block}
   .places{flex-wrap:nowrap;justify-content:space-between;gap:6px;margin-top:14px}
   .spot{flex:1;flex-direction:column;gap:5px;font-size:14px;line-height:1.2;padding:4px 0;text-align:center}
   .spot img{width:24px;height:28px}
