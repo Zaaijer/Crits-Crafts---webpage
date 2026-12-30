@@ -21,11 +21,12 @@
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
 /* "Wider table": the map breaks out of the 1200px page column and grows with the screen.
-   --map-w is the widest of: the page column (100%), and whichever is smallest of
-   the screen minus 24px on each side, 1680px, and the width at which the whole map
-   still fits on one screen once you scroll to it (screen height minus 96px, times the map's shape).
-   The negative side margins center it on the page, whatever its width. */
-.map{--map-w:max(100%,min(100vw - 48px,1680px,(100svh - 96px) * 1000 / 640));width:var(--map-w);margin-inline:calc((100% - var(--map-w)) / 2)}
+   --map-big is the size it could get: whichever is smallest of the screen minus 24px on
+   each side, 1680px, and the width at which the whole map still fits on one screen once
+   you scroll to it (screen height minus 96px, times the map's shape).
+   --map-w takes the middle between the page column (100%) and that size, never narrower
+   than the column. The negative side margins center it on the page, whatever its width. */
+.map{--map-big:min(100vw - 48px,1680px,(100svh - 96px) * 1000 / 640);--map-w:max(100%,(100% + var(--map-big)) / 2);width:var(--map-w);margin-inline:calc((100% - var(--map-w)) / 2)}
 .map-art{grid-area:1 / 1}
 .map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
 .map-view{position:absolute;inset:0;overflow:hidden}
