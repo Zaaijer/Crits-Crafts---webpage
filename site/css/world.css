@@ -31,12 +31,26 @@
 /* A darker patch of table around the letter, so the paper stands out from the map */
 .map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 62cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
 
-/* The gold frame. One drawing, cut into nine parts: the four corners keep their
-   shape and only the lines between them stretch, so it fits any screen size.
-   --frame is the size of a corner. Clicks go through it to the map. */
+/* The gold frame: four corners that keep their shape and four lines that stretch
+   between them, so it fits any screen size. Eight ordinary background pictures,
+   because Safari on the iPhone doesn't draw the shorter way (border-image) here.
+   --frame is the size of a corner. The lines run 1px under the corners, so
+   there's never a gap. Clicks go through the frame to the map. */
 .map-art{--frame:84px}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
-.map-art::before{z-index:1;inset:-4px;border:var(--frame) solid transparent;border-image:url("../images/site/map-frame.svg") 84 / var(--frame) stretch}
+.map-art::before{z-index:1;inset:-4px;background-repeat:no-repeat;
+  background-image:url("../images/site/map-frame/corner-top-left.svg"),
+    url("../images/site/map-frame/corner-top-right.svg"),
+    url("../images/site/map-frame/corner-bottom-left.svg"),
+    url("../images/site/map-frame/corner-bottom-right.svg"),
+    url("../images/site/map-frame/line-top.svg"),
+    url("../images/site/map-frame/line-bottom.svg"),
+    url("../images/site/map-frame/line-left.svg"),
+    url("../images/site/map-frame/line-right.svg");
+  background-position:top left,top right,bottom left,bottom right,top center,bottom center,center left,center right;
+  background-size:var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),
+    calc(100% - 2 * var(--frame) + 2px) var(--frame),calc(100% - 2 * var(--frame) + 2px) var(--frame),
+    var(--frame) calc(100% - 2 * var(--frame) + 2px),var(--frame) calc(100% - 2 * var(--frame) + 2px)}
 /* The divider's ring with two dots, in the middle of the top and bottom line */
 .map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat}
 
