@@ -40,10 +40,10 @@
 .map-art{--frame:84px}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
 .map-art::before{z-index:1;inset:-4px;background-repeat:no-repeat;
-  background-image:url("../images/site/map-frame/corner-top-left.svg"),
-    url("../images/site/map-frame/corner-top-right.svg"),
-    url("../images/site/map-frame/corner-bottom-left.svg"),
-    url("../images/site/map-frame/corner-bottom-right.svg"),
+  background-image:url("../images/site/map-frame/corner-plain-top-left.svg"),
+    url("../images/site/map-frame/corner-plain-top-right.svg"),
+    url("../images/site/map-frame/corner-plain-bottom-left.svg"),
+    url("../images/site/map-frame/corner-plain-bottom-right.svg"),
     url("../images/site/map-frame/line-top.svg"),
     url("../images/site/map-frame/line-bottom.svg"),
     url("../images/site/map-frame/line-left.svg"),

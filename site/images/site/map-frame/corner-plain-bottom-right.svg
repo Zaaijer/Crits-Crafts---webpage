@@ -3,5 +3,5 @@
 <path fill-rule="evenodd" d="M50 0H1070L1120 50V667L1070 717H50L0 667V50ZM57 13H1063L1107 57V660L1063 704H57L13 660V57Z" fill="#15110D"/>
 <path d="M50 0H1070L1120 50V667L1070 717H50L0 667V50Z" stroke="#D9A441" stroke-width="2"/>
 <path d="M57 13H1063L1107 57V660L1063 704H57L13 660V57Z" stroke="#D9A441" stroke-width="1.25"/>
-<g transform="translate(1120 717) scale(-1 -1)"><path d="M-4 -4H50V0L0 50H-4Z" fill="#15110D"/><path d="M9 -2L20 9L9 20L-2 9Z" fill="none" stroke="#D9A441" stroke-width="2"/><path d="M9 5.5L12.5 9L9 12.5L5.5 9Z" fill="#D9A441" stroke="#D9A441" stroke-width="0"/><path d="M50 0H230L218 5H52Z" fill="#D9A441"/><path d="M0 50V170L5 158V52Z" fill="#D9A441"/><path d="M50 0L0 50" stroke="#F0C878" stroke-width="3"/></g>
+<g transform="translate(1120 717) scale(-1 -1)"><path d="M-4 -4H50V0L0 50H-4Z" fill="#15110D"/><path d="M50 0H230L218 5H52Z" fill="#D9A441"/><path d="M0 50V170L5 158V52Z" fill="#D9A441"/><path d="M50 0L0 50" stroke="#F0C878" stroke-width="3"/></g>
 </svg>
