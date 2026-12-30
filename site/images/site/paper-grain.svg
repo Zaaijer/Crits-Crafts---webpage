@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320">
+<!-- Soft stains and fibers for the letter on the World page. See-through, so the paper color comes from CSS. -->
+<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="4" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .48  0 0 0 0 .33  0 0 0 0 .14  .5 0 0 0 -.17"/></filter><rect width="320" height="320" filter="url(#g)"/></svg>

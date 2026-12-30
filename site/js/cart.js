@@ -279,8 +279,20 @@
   // Before leaving we note the cart's number for this tab (sessionStorage),
   // so that on the way back we can tell "came back to shop" from "ordered".
   var LEFT_KEY = 'cc-checkout-cart';
+  // Every order holds digital files (the softcover comes with them too). In the
+  // EU a buyer only gives up the 14-day right to cancel a download if they ask
+  // for delivery right away and confirm it before paying. Shopify's checkout
+  // can't ask that, so the cart does: checkout only continues once it's ticked.
+  var instantOk = false;
   function checkout() {
     if (!cart || !cart.checkoutUrl) return;
+    if (!instantOk) {
+      var err = foot.querySelector('.cf-err');
+      var box = foot.querySelector('#cf-instant');
+      if (err) err.hidden = false;
+      if (box) box.focus();
+      return;
+    }
     track('begin_checkout', Number(cart.cost.subtotalAmount.amount));
     try { sessionStorage.setItem(LEFT_KEY, cart.id); } catch (e) { /* no storage: no welcome-back note */ }
     var go = foot.querySelector('.cart-checkout');
@@ -433,6 +445,22 @@
     foot.appendChild(el('p', 'cf-note', softCount
       ? 'Digital files by email right after payment. Softcover by post.'
       : 'Digital files by email right after payment. No shipping.'));
+    // The "deliver right away" confirmation (see checkout())
+    var consent = el('label', 'cf-consent');
+    var tick = document.createElement('input');
+    tick.type = 'checkbox';
+    tick.id = 'cf-instant';
+    tick.checked = instantOk;
+    tick.setAttribute('aria-describedby', 'cf-err');
+    var words = el('span', '');
+    words.innerHTML = 'Send my files right away. I understand that my 14-day right to cancel the download ends once delivery starts (<a href="terms.html">terms</a>).';
+    consent.append(tick, words);
+    foot.appendChild(consent);
+    var err = el('p', 'cf-err', 'Tick the box above to continue to checkout.');
+    err.id = 'cf-err';
+    err.hidden = true;
+    tick.addEventListener('change', function () { instantOk = tick.checked; if (instantOk) err.hidden = true; });
+    foot.appendChild(err);
     var go = el('button', 'btn btn-gold cart-checkout', 'Continue to secure checkout');
     go.type = 'button';
     go.addEventListener('click', checkout);

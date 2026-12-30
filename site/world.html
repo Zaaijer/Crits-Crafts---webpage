@@ -57,17 +57,23 @@
          on top of it are added by js/world.js from data/products.json. -->
     <div class="map">
       <div class="map-art" id="map">
-        <img src="images/site/world-map-placeholder.svg" alt="Map of Vertellen with the places our adventures happen" width="1000" height="640">
+        <!-- map-view is the window inside the frame, map-layer holds the map, the
+             clouds, the candlelight and the shields -->
+        <div class="map-view">
+          <div class="map-layer" id="map-layer">
+            <img src="images/site/vertellen-map-v2.webp" alt="Map of Vertellen: mountains in the northwest, a lake in the west, a wide bay in the south and a large forest in the northeast" width="2000" height="1280">
+            <!-- Decoration only: nine drifting clouds, sized and timed in css/world.css -->
+            <div class="clouds" aria-hidden="true"><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i></div>
+            <!-- The light of a candle: a very large soft circle that js/world.js moves around -->
+            <div class="candle" id="candle" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
-      <article class="place-card" id="place-card" aria-live="polite" hidden>
-        <div class="pc-head"><img class="pc-shield" alt="" width="40" height="47"><div><h2 class="pc-name"></h2><p class="pc-status"></p></div></div>
-        <img class="pc-img" alt="">
-        <p class="pc-quote"></p>
-        <p class="pc-source"></p>
-        <a class="btn pc-cta" href="adventures.html"></a>
-      </article>
+      <!-- One letter per place, stacked on the same spot; js/world.js fills this in -->
+      <div class="place-card" id="place-card" hidden></div>
+      <!-- Tells screen readers which place was chosen -->
+      <p class="visually-hidden" id="place-live" aria-live="polite"></p>
     </div>
-    <p class="credit">Map: placeholder drawing. Final map by [cartographer].</p>
 
     <!-- The places as a list: name and availability. Same buttons as the map pins. -->
     <div class="legend" id="places" role="group" aria-label="Places in Vertellen"></div>
@@ -105,10 +111,10 @@
   <div class="grid">
     <div><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="120" height="28" loading="lazy" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
     <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="world.html">The world</a></li></ul></div>
-    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="help.html">Buyer help</a></li><li><a href="mailto:info@critscrafts.com">Contact</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="help.html">Buyer help</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
   </div>
-  <div class="bottom"><span>© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</span><span class="biz">Crits &amp; Crafts · KvK 42117988 · btw NL003395318B24 · [business address] · <a href="mailto:info@critscrafts.com">info@critscrafts.com</a> · [phone number]</span></div>
+  <div class="bottom"><span>© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</span><span class="biz">Crits &amp; Crafts · KvK 42117988 · btw NL003395318B24 · <a href="mailto:info@critscrafts.com">info@critscrafts.com</a> · <a href="contact.html">Address and phone</a></span></div>
 </div></footer>
 
 <script src="js/main.js"></script>
