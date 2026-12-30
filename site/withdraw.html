@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+  withdraw.html: "Cancel my purchase", the withdrawal function EU law asks
+  every webshop to offer since 19 June 2026 (Dutch civil code 6:230oa).
+  Two steps: the buyer fills in the form, then confirms on a review screen.
+  The form is collected by Netlify Forms (data-netlify below); on every new
+  request Netlify runs netlify/functions/submission-created.mjs, which emails
+  the buyer a confirmation (and a copy to us) from info@critscrafts.com.
+  The steps are driven by js/withdraw.js. Every page links here from the footer.
+  Styles: css/base.css, css/legal.css and css/withdraw.css.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancel my purchase · Crits &amp; Crafts</title>
+<meta name="description" content="Cancel (withdraw from) a purchase from Crits &amp; Crafts in two steps. You get a confirmation by email right away.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://critscrafts.com/withdraw.html">
+<link rel="preload" href="fonts/fraunces-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/legal.css">
+<link rel="stylesheet" href="css/withdraw.css">
+</head>
+<body>
+<!-- Temporary "coming soon" password gate. Remove this line at launch. -->
+<script src="js/site-gate.js"></script>
+
+<nav class="top">
+  <a href="index.html" class="logo"><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="128" height="30"></a>
+  <ul><li><a href="adventures.html">Adventures</a></li><li><a href="world.html">The world</a></li><li><a href="index.html#craft">How we make them</a></li><li><a href="index.html#about">About us</a></li></ul>
+  <a href="adventures.html" class="nav-browse">Browse adventures</a>
+  <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EFE9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <div class="mobile-menu" id="mobile-menu"><a href="adventures.html">Adventures</a><a href="world.html">The world</a><a href="index.html#craft">How we make them</a><a href="index.html#about">About us</a></div>
+</nav>
+
+<main>
+<section class="light legal">
+  <div class="col">
+    <span class="eyebrow">Your purchase</span>
+    <h1>Cancel my purchase</h1>
+    <p class="lead-p">Changed your mind? You can cancel (withdraw from) your purchase here, in two steps. You'll get a confirmation by email right away. No account needed.</p>
+    <ul class="wd-rules">
+      <li><strong>Softcovers:</strong> you can cancel within 14 days after you receive the book.</li>
+      <li><strong>Digital files:</strong> at checkout you asked us to send them right away, so the right to cancel ends once delivery starts. Is a file broken or missing? Use this form or <a href="contact.html">contact us</a>, and we'll fix it or refund you.</li>
+    </ul>
+
+    <!-- Step 1 (and, without JavaScript, the only step): the request.
+         Netlify finds this form when the site is published, because of data-netlify. -->
+    <form id="withdraw-form" class="wd-form" name="withdrawal" method="POST" action="/withdraw.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="withdrawal">
+      <input type="hidden" name="statement" id="wd-statement">
+      <input type="hidden" name="submitted_at" id="wd-time">
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="wd-step" id="wd-step-1">
+        <span class="wd-count">Step 1 of 2</span>
+        <label class="wd-field">Your name
+          <input type="text" name="name" id="wd-name" autocomplete="name" required>
+        </label>
+        <label class="wd-field">The email address you used for the order
+          <input type="email" name="email" id="wd-email" autocomplete="email" required>
+        </label>
+        <label class="wd-field">Order number <span class="opt">(optional)</span>
+          <input type="text" name="order" id="wd-order" inputmode="text" placeholder="#1001">
+          <span class="hint">It's in your order confirmation email. Don't have it? Leave it empty and we'll find your order by email address.</span>
+        </label>
+        <fieldset class="wd-field">
+          <legend>What do you want to cancel?</legend>
+          <label class="wd-choice"><input type="radio" name="cancel" value="My whole order" required> My whole order</label>
+          <label class="wd-choice"><input type="radio" name="cancel" value="Only the softcover"> Only the softcover</label>
+          <label class="wd-choice"><input type="radio" name="cancel" value="Only the digital files"> Only the digital files</label>
+        </fieldset>
+        <label class="wd-field">Anything we should know? <span class="opt">(optional)</span>
+          <textarea name="note" id="wd-note" rows="3"></textarea>
+        </label>
+        <p class="wd-err" id="wd-err-1" hidden>Please fill in your name, a valid email address and what you want to cancel.</p>
+        <button type="submit" class="btn btn-dark" id="wd-next">Continue</button>
+      </div>
+
+      <!-- Step 2: check and confirm. Shown by js/withdraw.js. -->
+      <div class="wd-step" id="wd-step-2" hidden>
+        <span class="wd-count">Step 2 of 2</span>
+        <h2>Check and confirm</h2>
+        <p>This is the statement we'll receive:</p>
+        <blockquote class="wd-statement" id="wd-review"></blockquote>
+        <p class="hint">A confirmation goes to <strong id="wd-review-email"></strong>.</p>
+        <p class="wd-err" id="wd-err-2" hidden>Your request couldn't be sent. Please try again, or email <a href="mailto:info@critscrafts.com">info@critscrafts.com</a> with the statement above.</p>
+        <div class="wd-actions">
+          <button type="button" class="btn btn-dark" id="wd-confirm">Confirm withdrawal</button>
+          <button type="button" class="btn btn-ghost-dark" id="wd-back">Change details</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Done: shown after Netlify accepted the request -->
+    <div class="wd-done" id="wd-done" hidden tabindex="-1">
+      <h2>Your request is in</h2>
+      <p>We received your cancellation on <strong id="wd-done-time"></strong>. A confirmation with your statement is on its way to <strong id="wd-done-email"></strong>. Check your spam folder if it doesn't arrive within a few minutes.</p>
+      <blockquote class="wd-statement" id="wd-done-statement"></blockquote>
+      <p><strong>Returning a softcover?</strong> Send it within 14 days to Crits &amp; Crafts, Kalandermolen 29, 3146 SK Maassluis, the Netherlands. You pay the return postage. We refund the book and the original shipping within 14 days of your request, and may wait until the book is back with us.</p>
+    </div>
+    <p class="wd-done" id="wd-sent-nojs" hidden>Thanks, your request is in. A confirmation is on its way to your email address.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="images/brand/crits-crafts-logo-white.png" alt="Crits &amp; Crafts" width="120" height="28" loading="lazy" style="height:28px;width:auto"><p class="brandline">Table-ready D&amp;D adventures, written by two players and illustrated by the artists we work with.</p></div>
+    <div><h4>Adventures</h4><ul><li><a href="adventures.html">All adventures</a></li><li><a href="world.html">The world</a></li></ul></div>
+    <div><h4>Crits &amp; Crafts</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#about">Our artists</a></li><li><a href="help.html">Buyer help</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="withdraw.html">Cancel my purchase</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 Crits &amp; Crafts. Art credited to the artists who made it.</span><span class="biz">Crits &amp; Crafts · KvK 42117988 · btw NL003395318B24 · <a href="mailto:info@critscrafts.com">info@critscrafts.com</a> · <a href="contact.html">Address and phone</a></span></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/withdraw.js"></script>
+<script src="js/consent.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
