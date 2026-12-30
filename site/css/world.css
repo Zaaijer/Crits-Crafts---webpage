@@ -25,9 +25,31 @@
    --frame is the size of a corner. Clicks go through it to the map. */
 .map-art{--frame:84px}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
-.map-art::before{inset:-4px;border:var(--frame) solid transparent;border-image:url("../images/site/map-frame.svg") 84 / var(--frame) stretch}
+.map-art::before{z-index:1;inset:-4px;border:var(--frame) solid transparent;border-image:url("../images/site/map-frame.svg") 84 / var(--frame) stretch}
 /* The diamond with two dots, in the middle of the top and bottom line */
-.map-art::after{inset:-12px 0;background:url("../images/site/map-frame-gem.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-gem.svg") bottom center / 72px 24px no-repeat}
+.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-gem.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-gem.svg") bottom center / 72px 24px no-repeat}
+
+/* --- Clouds that drift over the map, from left to right, forever ---
+   Nine clouds made from three drawings. Each line below sets one cloud: its
+   width (--w, 1cqw = 1% of the map's width), height on the map (top), how solid
+   it is (opacity) and how many seconds one crossing takes (big clouds are slow).
+   The negative delay starts each cloud partway, so the sky is never empty.
+   They sit under the frame and the shields, and clicks go through them. */
+.clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size} /* no z-index: the frame and shields have 1, so they stay on top */
+.cloud{--cloud:url("../images/site/clouds/cloud-1.webp");--shadow:url("../images/site/clouds/cloud-1-shadow.webp");--ratio:760/420;position:absolute;left:0;width:var(--w);aspect-ratio:var(--ratio);animation:cloud-drift 200s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;inset:0;background:var(--cloud) center / 100% 100% no-repeat}
+.cloud::before{background-image:var(--shadow);opacity:.42;transform:translate(calc(1.3cqw + 6%),calc(2.1cqw + 18%))} /* the shadow on the land, down and to the right */
+@keyframes cloud-drift{from{transform:translateX(-100%)}to{transform:translateX(100cqw)}}
+.cloud:nth-child(1){--w:25.9cqw;--cloud:url("../images/site/clouds/cloud-2.webp");--shadow:url("../images/site/clouds/cloud-2-shadow.webp");--ratio:600/350;top:9.8%;opacity:0.56;animation-duration:188s;animation-delay:-56s}
+.cloud:nth-child(2){--w:18.3cqw;top:76.0%;opacity:0.6;animation-duration:147s;animation-delay:-56s}
+.cloud:nth-child(3){--w:10.7cqw;--cloud:url("../images/site/clouds/cloud-2.webp");--shadow:url("../images/site/clouds/cloud-2-shadow.webp");--ratio:600/350;top:24.4%;opacity:0.66;animation-duration:103s;animation-delay:-48s}
+.cloud:nth-child(4){--w:14.7cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:37.7%;opacity:0.62;animation-duration:122s;animation-delay:-20s}
+.cloud:nth-child(5){--w:8.5cqw;--cloud:url("../images/site/clouds/cloud-2.webp");--shadow:url("../images/site/clouds/cloud-2-shadow.webp");--ratio:600/350;top:13.2%;opacity:0.66;animation-duration:93s;animation-delay:-77s}
+.cloud:nth-child(6){--w:7.1cqw;top:16.7%;opacity:0.66;animation-duration:92s;animation-delay:--5s}
+.cloud:nth-child(7){--w:33.0cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:65.6%;opacity:0.54;animation-duration:229s;animation-delay:-163s}
+.cloud:nth-child(8){--w:57.1cqw;top:-11.9%;opacity:0.48;animation-duration:391s;animation-delay:-267s}
+.cloud:nth-child(9){--w:76.8cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:41.8%;opacity:0.46;animation-duration:566s;animation-delay:-180s}
+
 .atlas .credit{font-size:12px;color:var(--text-light-mute);margin:18px 0 0}
 
 /* A pin is the place's shield with its name under it */
@@ -86,6 +108,7 @@
   .atlas .lede{font-size:16px}
   .map-art{--frame:52px}
   .map-art::after{inset:-8px 0;background-size:48px 16px}
+  .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
   .pin img{width:32px;height:38px}
   .pin .label{display:none} /* the list under the map names the places on phones */
   .legend{flex-direction:column}
@@ -95,4 +118,5 @@
 }
 @media (prefers-reduced-motion: reduce){
   .chip,.pin img{transition:none}
+  .cloud{animation-play-state:paused} /* clouds stay, but stand still */
 }

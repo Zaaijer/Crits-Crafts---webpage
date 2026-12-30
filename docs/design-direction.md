@@ -65,6 +65,8 @@ Chosen from three concepts (atlas, told by the fire, plan the road) and four atl
 
 **Map and frame (30 Dec 2026):** ink-line map in ochre and sage with stepped sea depths (layout 2 of two), inside the "Cut gem" frame (concept B of four): clipped corners, a gold double line on a dark band, hollow diamonds. Pin names are dark ink with a paper-colored glow, because the map is light. The map is an AI-made concept, credited as such on the page; the final map is still meant to be drawn by hand. Place positions are a proposal: Grimstone Crossing where the roads meet, Luminspire on the peninsula, Amberfield on the plain by the bay.
 
+**Clouds (30 Dec 2026):** soft painted clouds with shadows drift slowly over the map, from small wisps to two giants, roughly half see-through (chosen from ink clouds, painted clouds, unexplored fog and passing shadows). Tried and dropped: clouds that react to the cursor or clicks, and a pause button. This is the one place on the site with motion that runs nonstop; it stands still under reduced motion.
+
 ## All adventures (`adventures.html`)
 Same cards as the front page in a grid, a search field, one filter button per genre, and the FAQ on dark.
 
