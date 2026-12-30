@@ -4,7 +4,8 @@
 //
 // For the "withdrawal" form (withdraw.html, "Cancel my purchase") it emails
 // the buyer a confirmation with their statement and the time we received it,
-// as EU law asks (Dutch civil code 6:230oa), and sends us a copy.
+// as EU law asks (Dutch civil code 6:230oa), and sends us a separate notice
+// with a short to-do list.
 // Other forms are ignored.
 //
 // It sends through our Google Workspace mailbox, with no extra packages: a
@@ -16,6 +17,7 @@
 //              App passwords; needs 2-step verification). Never commit it.
 //   MAIL_FROM  optional, the "from" address; default info@critscrafts.com
 //              (must be the login itself or one of its aliases)
+//   NOTIFY_TO  optional, where our notice of each request goes; default SMTP_USER
 
 import tls from 'node:tls';
 
@@ -88,27 +90,70 @@ export default async (request) => {
     return new Response('Mail not configured');
   }
 
+  const smtp = {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT || 465),
+    user, pass, from
+  };
+
+  // 1. The buyer's confirmation (the one the law asks for)
+  let buyerOk = false;
   try {
-    await sendMail({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT || 465),
-      user, pass, from,
-      to: email,
-      copyTo: from,
-      subject: 'Your cancellation request was received',
-      text
-    });
+    await sendMail({ ...smtp, to: email, subject: 'Your cancellation request was received', text });
+    buyerOk = true;
     console.log('Withdrawal confirmation sent to', email);
-    return new Response('Sent');
   } catch (error) {
     // Logged in Netlify (Logs > Functions). We still have the request in Netlify Forms.
     console.error('Withdrawal confirmation FAILED for', email, error);
-    return new Response('Mail failed', { status: 500 });
   }
+
+  // 2. A separate notice for us, so it lands in our inbox (a copy of the
+  //    buyer's email would only show up under Sent, because it comes from
+  //    our own address). Reply-To is the buyer, so "Reply" answers them.
+  const notifyTo = process.env.NOTIFY_TO || user;
+  const refundBy = new Date(received.getTime() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB', {
+    timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  const notice = [
+    'New cancellation request through critscrafts.com/withdraw.html',
+    '',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Order: ${order || 'not given (search Shopify by email address)'}`,
+    `Cancels: ${cancel}`,
+    `Received: ${when}`,
+    ...(note ? [`Note: ${note}`] : []),
+    '',
+    'Statement:',
+    `"${statement}"`,
+    '',
+    buyerOk
+      ? 'The buyer got an automatic confirmation by email.'
+      : 'WARNING: the automatic confirmation to the buyer could NOT be sent. Reply to this email to confirm it by hand, today.',
+    '',
+    'To do',
+    '- Find the order in Shopify (Orders, search by order number or email).',
+    `- Softcover: refund the book and the original shipping by ${refundBy} (14 days after the request). You may wait until the book is back.`,
+    '- Digital files only: check whether delivery already started, and email the buyer within 2 working days.',
+    '',
+    'Reply to this email to answer the buyer directly.'
+  ].join('\r\n');
+  try {
+    await sendMail({
+      ...smtp, to: notifyTo, replyTo: email,
+      subject: `Cancellation: ${name}${order ? ` (${order})` : ''}, ${cancel.toLowerCase()}`,
+      text: notice
+    });
+    console.log('Withdrawal notice sent to', notifyTo);
+  } catch (error) {
+    console.error('Withdrawal notice to us FAILED', error);
+  }
+
+  return buyerOk ? new Response('Sent') : new Response('Mail failed', { status: 500 });
 };
 
 // --- A minimal SMTP client (implicit TLS, AUTH PLAIN, one plain-text message) ---
-function sendMail({ host, port, user, pass, from, to, copyTo, subject, text }) {
+function sendMail({ host, port, user, pass, from, to, replyTo, subject, text }) {
   return new Promise((resolve, reject) => {
     const socket = tls.connect({ host, port, servername: host });
     socket.setEncoding('utf8');
@@ -147,7 +192,7 @@ function sendMail({ host, port, user, pass, from, to, copyTo, subject, text }) {
     const message = [
       `From: "${SHOP}" <${from}>`,
       `To: <${to}>`,
-      `Reply-To: <${from}>`,
+      `Reply-To: <${replyTo || from}>`,
       `Subject: ${subject}`,
       `Date: ${date}`,
       `Message-ID: ${id}`,
@@ -165,7 +210,6 @@ function sendMail({ host, port, user, pass, from, to, copyTo, subject, text }) {
       await expect(['235'], 'AUTH PLAIN ' + Buffer.from(`\u0000${user}\u0000${pass}`).toString('base64'));
       await expect(['250'], `MAIL FROM:<${from}>`);
       await expect(['250', '251'], `RCPT TO:<${to}>`);
-      if (copyTo && copyTo !== to) await expect(['250', '251'], `RCPT TO:<${copyTo}>`);
       await expect(['354'], 'DATA');
       await expect(['250'], message + '\r\n.');
       socket.write('QUIT\r\n');
