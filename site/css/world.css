@@ -18,14 +18,15 @@
    (1cqi = 1% of the map's width, .map-art is the container), so it keeps its proportions;
    max() keeps the text readable on phones. */
 .map-art{container-type:inline-size}
-.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6cqi;white-space:nowrap;pointer-events:none}
+.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:0;white-space:nowrap;pointer-events:none}
+.nameplate::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background:var(--ink)} /* hides the frame's outer line behind the whole nameplate, also next to the plate's points */
 .np-ring{width:max(36px,5.4cqi);aspect-ratio:3/1;background:var(--ink) url("../images/site/map-frame-ring.svg") center / contain no-repeat}
-/* The plate itself. Its shape (ink, gold border, pointed ends) is drawn by ::before and its
-   thin inner line by ::after, so "The world of" can sit on top of the double line at the top. */
+/* The plate itself. Its shape (gold outline, ink inside, pointed ends) is drawn by ::before and
+   ::after, so "The world of" can sit on top of the double line at the top. */
 .np-plate{position:relative;margin:0;padding:max(9px,1.25cqi) 3.6cqi max(6px,1.15cqi);font-family:var(--serif);font-weight:500;font-size:max(18px,3cqi);line-height:1;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--text-light)} /* text-indent evens out the space letter-spacing adds after the last letter */
 .np-plate::before,.np-plate::after{content:"";position:absolute;z-index:-1;clip-path:polygon(1.4cqi 0,calc(100% - 1.4cqi) 0,100% 50%,calc(100% - 1.4cqi) 100%,1.4cqi 100%,0 50%)}
-.np-plate::before{inset:0;background:var(--ink);border:max(1px,.13cqi) solid var(--gold)}
-.np-plate::after{inset:.35cqi;border:1px solid rgba(217,164,65,.45)}
+.np-plate::before{inset:0;background:var(--gold)} /* the gold outline: a gold shape with the ink shape just inside it */
+.np-plate::after{inset:max(1px,.13cqi);background:linear-gradient(rgba(217,164,65,.5),rgba(217,164,65,.5)) left .25cqi top .25cqi / 100% 1px no-repeat,linear-gradient(rgba(217,164,65,.5),rgba(217,164,65,.5)) left .25cqi bottom .25cqi / 100% 1px no-repeat,var(--ink)} /* the ink inside, with the thin inner line along the top and bottom (no side lines, so no stray ticks at the points) */
 /* "The world of": small spaced gold capitals set into the top of the double line. Its ink
    background hides the two lines just behind the words, so they break around it. */
 .np-over{position:absolute;left:50%;top:0;transform:translate(-50%,-42%);padding:0 .9cqi;background:var(--ink);font-size:max(9px,.85cqi);font-weight:600;letter-spacing:.42em;text-indent:.42em;color:var(--gold);line-height:1.2}
@@ -54,26 +55,29 @@
 /* A darker patch of table around the letter, so the paper stands out from the map */
 .map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 52cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
 
-/* The gold frame: four corners that keep their shape and four lines that stretch
+/* The gold frame: four corners that keep their shape and four edges that stretch
    between them, so it fits any screen size. Eight ordinary background pictures,
    because Safari on the iPhone doesn't draw the shorter way (border-image) here.
-   --frame is the size of a corner. The lines run 1px under the corners, so
-   there's never a gap. Clicks go through the frame to the map. */
-.map-art{--frame:84px}
+   --frame is the frame's thickness (84px, 52px on phones). Each corner is a square
+   240/84 times that size, so its whole gold accent (top, diagonal and side, one even
+   band) is inside one picture and never gets stretched; the edges only hold the plain
+   double line. They run 1px under the corners, so there's never a gap. Clicks go
+   through the frame to the map. */
+.map-art{--frame:84px;--corner:calc(var(--frame) * 240 / 84)}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
 .map-art::before{z-index:1;inset:-4px;background-repeat:no-repeat;
-  background-image:url("../images/site/map-frame/corner-plain-top-left.svg"),
-    url("../images/site/map-frame/corner-plain-top-right.svg"),
-    url("../images/site/map-frame/corner-plain-bottom-left.svg"),
-    url("../images/site/map-frame/corner-plain-bottom-right.svg"),
-    url("../images/site/map-frame/line-top.svg"),
-    url("../images/site/map-frame/line-bottom.svg"),
-    url("../images/site/map-frame/line-left.svg"),
-    url("../images/site/map-frame/line-right.svg");
+  background-image:url("../images/site/map-frame/corner-tl.svg"),
+    url("../images/site/map-frame/corner-tr.svg"),
+    url("../images/site/map-frame/corner-bl.svg"),
+    url("../images/site/map-frame/corner-br.svg"),
+    url("../images/site/map-frame/edge-top.svg"),
+    url("../images/site/map-frame/edge-bottom.svg"),
+    url("../images/site/map-frame/edge-left.svg"),
+    url("../images/site/map-frame/edge-right.svg");
   background-position:top left,top right,bottom left,bottom right,top center,bottom center,center left,center right;
-  background-size:var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),
-    calc(100% - 2 * var(--frame) + 2px) var(--frame),calc(100% - 2 * var(--frame) + 2px) var(--frame),
-    var(--frame) calc(100% - 2 * var(--frame) + 2px),var(--frame) calc(100% - 2 * var(--frame) + 2px)}
+  background-size:var(--corner) var(--corner),var(--corner) var(--corner),var(--corner) var(--corner),var(--corner) var(--corner),
+    max(0px,calc(100% - 2 * var(--corner) + 2px)) var(--frame),max(0px,calc(100% - 2 * var(--corner) + 2px)) var(--frame),
+    var(--frame) max(0px,calc(100% - 2 * var(--corner) + 2px)),var(--frame) max(0px,calc(100% - 2 * var(--corner) + 2px))}
 /* The divider's ring with two dots, in the middle of the top and bottom line */
 .map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat} /* the top one is part of the nameplate */
 
