@@ -9,18 +9,20 @@
 @font-face{font-family:'Pinyon Script';src:url('../fonts/pinyon-script-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 /* --- Top section: a compact title row, then the map as the main event --- */
-.atlas{padding:28px 0 96px}
-/* Title row, centered above the map: eyebrow between two swords, the name, one line of intro */
-.atlas-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:26px}
-.atlas-head .eyh{justify-content:center}
-.atlas h1{font-size:60px;line-height:1.02}
-.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:760px}
+.atlas{padding:52px 0 96px} /* room above the map for the half of the nameplate that sticks out */
+.atlas-lede{text-align:center;font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:24px auto 0;max-width:760px}
 
-/* The swords beside the eyebrow are gold here (the front page uses them on light sections);
-   the left one is mirrored so both point away from the word */
-.atlas .orn-h .d,.atlas .orn-h .l,.atlas .orn-h .b{background:var(--gold)}
-.atlas .orn-h .r{border-color:var(--gold)}
-.atlas .orn-h.flip{transform:scaleX(-1)}
+/* --- The nameplate: "Vertellen" on the top of the gold frame ---
+   An ink plate with a gold double border and pointed ends, with the frame's ring ornament on
+   each side. It sits on the frame's top line (half above, half below). Sizes are in cqi
+   (1cqi = 1% of the map's width, .map-art is the container), so it keeps its proportions;
+   max() keeps the text readable on phones. */
+.map-art{container-type:inline-size}
+.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6cqi;white-space:nowrap;pointer-events:none}
+.np-ring{width:max(36px,5.4cqi);aspect-ratio:3/1;background:var(--ink) url("../images/site/map-frame-ring.svg") center / contain no-repeat}
+.np-plate{position:relative;margin:0;padding:1cqi 3.6cqi 1.15cqi;background:var(--ink);border:max(1px,.13cqi) solid var(--gold);clip-path:polygon(1.4cqi 0,calc(100% - 1.4cqi) 0,100% 50%,calc(100% - 1.4cqi) 100%,1.4cqi 100%,0 50%);font-family:var(--serif);font-weight:500;font-size:max(18px,3cqi);line-height:1;text-transform:uppercase;letter-spacing:.2em;color:var(--text-light)}
+.np-plate::before{content:"";position:absolute;inset:.35cqi;border:1px solid rgba(217,164,65,.45);clip-path:inherit} /* the thin inner line */
+.np-plate{text-indent:.2em} /* letter-spacing adds space after the last letter; this evens it out */
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
@@ -67,7 +69,7 @@
     calc(100% - 2 * var(--frame) + 2px) var(--frame),calc(100% - 2 * var(--frame) + 2px) var(--frame),
     var(--frame) calc(100% - 2 * var(--frame) + 2px),var(--frame) calc(100% - 2 * var(--frame) + 2px)}
 /* The divider's ring with two dots, in the middle of the top and bottom line */
-.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat}
+.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat} /* the top one moved into the nameplate */
 
 /* --- Clouds that drift over the map, from left to right, forever ---
    Nine clouds made from three drawings. Each line below sets one cloud: its
@@ -277,9 +279,8 @@
 
 /* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
 @media (max-width:700px){
-  .atlas{padding:20px 0 64px}
-  .atlas h1{font-size:44px}
-  .atlas .lede{font-size:16px}
+  .atlas{padding:40px 0 64px}
+  .atlas-lede{font-size:16px;margin-top:20px}
   .map-art{--frame:52px}
   .map-art::after{inset:-9.5px 0;background-size:48px 16px}
   .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
