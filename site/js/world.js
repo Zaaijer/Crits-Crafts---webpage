@@ -20,6 +20,7 @@
 
 const listEl = document.getElementById('places');
 const mapEl = document.getElementById('map');
+const layerEl = document.getElementById('map-layer');   // the part of the map that moves
 const card = document.getElementById('place-card');
 
 let places = [];   // { id, product, world }
@@ -94,7 +95,7 @@ function buildPin(place) {
 }
 
 async function initWorld() {
-  if (!listEl || !mapEl) return;
+  if (!listEl || !layerEl) return;
   try {
     const data = await fetchAllAdventures();
     places = Object.entries(data)
@@ -104,7 +105,7 @@ async function initWorld() {
       chips[place.id] = buildChip(place);
       pins[place.id] = buildPin(place);
       listEl.appendChild(chips[place.id]);
-      mapEl.appendChild(pins[place.id]);
+      layerEl.appendChild(pins[place.id]);
     });
     const next = makeEl('div', 'chip-next', 'The next place is being written.');
     listEl.appendChild(next);
@@ -116,6 +117,57 @@ async function initWorld() {
     listEl.appendChild(makeEl('p', 'lede', 'The places could not be loaded. Try refreshing the page.'));
   }
 }
+
+// The map moves slightly against the cursor, as if you look at it through a
+// window: cursor to the right, map to the left. Only with a mouse, and not for
+// visitors who ask their device for less motion.
+const MAP_SHIFT = 1;      // how far, in percent of the map (keep it under 1.6, see world.css)
+const MAP_FOLLOW = 0.35;  // seconds it takes to catch up with the cursor (higher = calmer)
+
+function followCursor() {
+  const canHover = window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const target = { x: 0, y: 0 };   // where the map should go
+  const now = { x: 0, y: 0 };      // where it is
+  let last = 0;
+  let running = false;
+
+  function step(time) {
+    const seconds = Math.min(0.05, (time - last) / 1000);
+    last = time;
+    // Each frame, cover part of the distance that's left: quick start, soft landing
+    const part = 1 - Math.exp(-seconds / MAP_FOLLOW);
+    now.x += (target.x - now.x) * part;
+    now.y += (target.y - now.y) * part;
+    const arrived = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) < 0.002;
+    if (arrived) { now.x = target.x; now.y = target.y; }
+    layerEl.style.transform = now.x || now.y ? `translate(${now.x.toFixed(3)}%, ${now.y.toFixed(3)}%)` : '';
+    running = !arrived;
+    if (running) requestAnimationFrame(step);
+  }
+
+  function moveTo(x, y) {
+    target.x = x;
+    target.y = y;
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(step);
+  }
+
+  const area = mapEl.parentElement;   // the map and the card on top of it
+  area.addEventListener('pointermove', event => {
+    if (!canHover.matches || event.pointerType !== 'mouse') return;
+    const box = mapEl.getBoundingClientRect();
+    // From -1 (left or top edge) to 1 (right or bottom edge)
+    const x = Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
+    moveTo(-x * MAP_SHIFT, -y * MAP_SHIFT);
+  });
+  area.addEventListener('pointerleave', () => moveTo(0, 0));   // back to the middle
+  canHover.addEventListener('change', () => moveTo(0, 0));
+}
+
+if (mapEl && layerEl) followCursor();
 
 // The "Notify me" form: sends to Mailchimp in a hidden frame and shows a thank-you in place
 const signup = document.getElementById('world-signup-form');

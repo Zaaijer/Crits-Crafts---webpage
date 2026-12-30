@@ -18,7 +18,14 @@
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{position:relative;--map-paper:#EFD9A8}
 .map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
-.map-art > img{display:block;width:100%;height:100%;object-fit:cover}
+.map-view{position:absolute;inset:0;overflow:hidden}
+.map-layer{position:absolute;inset:0}
+.map-layer > img{display:block;width:100%;height:100%;object-fit:cover}
+/* With a mouse, the map moves a few pixels against the cursor (js/world.js sets
+   how far). The layer is 1.6% bigger on every side, so its edge never shows. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .map-layer{inset:-1.6%;will-change:transform}
+}
 
 /* The gold frame. One drawing, cut into nine parts: the four corners keep their
    shape and only the lines between them stretch, so it fits any screen size.
@@ -45,7 +52,7 @@
 .cloud:nth-child(3){--w:10.7cqw;--cloud:url("../images/site/clouds/cloud-2.webp");--shadow:url("../images/site/clouds/cloud-2-shadow.webp");--ratio:600/350;top:24.4%;opacity:0.66;animation-duration:103s;animation-delay:-48s}
 .cloud:nth-child(4){--w:14.7cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:37.7%;opacity:0.62;animation-duration:122s;animation-delay:-20s}
 .cloud:nth-child(5){--w:8.5cqw;--cloud:url("../images/site/clouds/cloud-2.webp");--shadow:url("../images/site/clouds/cloud-2-shadow.webp");--ratio:600/350;top:13.2%;opacity:0.66;animation-duration:93s;animation-delay:-77s}
-.cloud:nth-child(6){--w:7.1cqw;top:16.7%;opacity:0.66;animation-duration:92s;animation-delay:--5s}
+.cloud:nth-child(6){--w:7.1cqw;top:16.7%;opacity:0.66;animation-duration:92s;animation-delay:0s}
 .cloud:nth-child(7){--w:33.0cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:65.6%;opacity:0.54;animation-duration:229s;animation-delay:-163s}
 .cloud:nth-child(8){--w:57.1cqw;top:-11.9%;opacity:0.48;animation-duration:391s;animation-delay:-267s}
 .cloud:nth-child(9){--w:76.8cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:41.8%;opacity:0.46;animation-duration:566s;animation-delay:-180s}
