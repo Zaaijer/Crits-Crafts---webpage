@@ -50,7 +50,7 @@
   <div class="wrap">
     <header class="atlas-head">
       <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The world</span><span class="m m2" aria-hidden="true"><i></i></span><h1>Vertellen</h1></div>
-      <p class="lede">Every adventure we make happens somewhere in this world. Pick a shield to see what happened there.</p>
+      <p class="lede">Every adventure we make happens somewhere in this world. Pick a shield to see who needs your help.</p>
     </header>
 
     <!-- The map is the page. Pins (one shield per place) and the place card
@@ -69,14 +69,14 @@
           </div>
         </div>
       </div>
-      <!-- One letter per place, stacked on the same spot; js/world.js fills this in -->
+      <!-- The places by name: the same choice as the shields on the map -->
+      <div class="places" id="places" role="group" aria-label="Places in Vertellen"></div>
+      <!-- One letter per adventure, stacked on the same spot; js/world.js fills this in -->
       <div class="place-card" id="place-card" hidden></div>
+      <a class="all-link" href="adventures.html">See all adventures</a>
       <!-- Tells screen readers which place was chosen -->
       <p class="visually-hidden" id="place-live" aria-live="polite"></p>
     </div>
-
-    <!-- The places as a list: name and availability. Same buttons as the map pins. -->
-    <div class="legend" id="places" role="group" aria-label="Places in Vertellen"></div>
   </div>
 </section>
 

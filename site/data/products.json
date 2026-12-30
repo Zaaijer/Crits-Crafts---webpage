@@ -3,6 +3,9 @@
     "title": "A Rotten Harvest",
     "world": {
       "place": "Amberfield",
+      "letter": "Wendell’s never once missed his own contest. Would you go check on him?",
+      "letterFrom": "Karga Hollis, mayor",
+      "imageFocus": "60% 38%",
       "shield": "images/site/shields/amberfield-heraldic.svg",
       "seal": "images/site/shields/amberfield-seal.svg",
       "kind": "Village",
@@ -325,6 +328,9 @@
     "title": "Murder on the Aurora Dawn",
     "world": {
       "place": "Luminspire",
+      "letter": "Our passengers do not need to know of the murder. Will you help save my ship?",
+      "letterFrom": "Elara Stormeagle, captain",
+      "imageFocus": "50% 40%",
       "shield": "images/site/shields/luminspire-heraldic.svg",
       "seal": "images/site/shields/luminspire-seal.svg",
       "kind": "City",
@@ -441,6 +447,9 @@
     "title": "The Carnival of Forgotten Smiles",
     "world": {
       "place": "Grimstone Crossing",
+      "letter": "Missing children, strange disappearances. I cannot explain it all in this letter.",
+      "letterFrom": "Elira Windhall",
+      "imageFocus": "50% 36%",
       "shield": "images/site/shields/grimstone-crossing-heraldic.svg",
       "seal": "images/site/shields/grimstone-crossing-seal.svg",
       "kind": "Village",

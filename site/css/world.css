@@ -16,7 +16,8 @@
 .atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
-.map{position:relative;--map-paper:#EFD9A8}
+.map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
+.map-art{grid-area:1 / 1}
 .map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
 .map-view{position:absolute;inset:0;overflow:hidden}
 .map-layer{position:absolute;inset:0}
@@ -81,42 +82,59 @@
 .pin:hover img{transform:translateY(-2px)}
 .pin[aria-pressed="true"] img{transform:scale(1.2);filter:drop-shadow(0 0 8px var(--map-paper)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
 .pin .label{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text-dark);text-shadow:0 0 3px var(--map-paper),0 0 5px var(--map-paper),0 0 8px var(--map-paper);white-space:nowrap} /* dark ink with a paper-colored glow, readable on the light map */
-.pin:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.pin:focus-visible,.spot:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 .pin:focus-visible{outline-color:var(--ink)} /* gold is too faint on the light map */
 
-/* --- The letter: the chosen place, bottom right on the map ---
-   Every place has its own letter. They lie in the same spot and only the one with
-   the class "open" is visible. A letter has three parts, one per fold:
-   .fold-top (shield and name), .fold-mid (picture), .fold-low (quote and button).
-   The rows are shared by all letters (subgrid), so they're equally tall and the
-   folds line up. The last two are the same height: that way the bottom flap
-   covers the picture exactly when it folds up. */
-.place-card{position:absolute;z-index:2;bottom:44px;right:44px;width:28%;min-width:280px;max-width:320px;display:grid;grid-template-rows:auto 1fr 1fr}
+/* --- The letter: someone in the chosen place asks for help ---
+   Every adventure has its own letter. They lie in the same spot and only the one
+   with the class "open" is visible. A letter has three parts, one per fold:
+   .fold-top (shield and title), .fold-mid (picture and message), .fold-low
+   (signature and button). The rows are shared by all letters (subgrid), so the
+   folds line up. Folded shut, the top and bottom part together have to cover the
+   middle: keep the message to two short sentences (three lines). */
+.place-card{grid-area:1 / 1;z-index:2;align-self:end;justify-self:end;margin:0 44px 44px 0;width:28%;min-width:288px;max-width:320px;display:grid;grid-template-rows:auto auto auto}
 .place-card[hidden]{display:none}
-.letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto 1fr 1fr;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto auto auto;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
 .letter.open{visibility:visible}
-.fold{position:relative;min-width:0}
+.fold{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)} /* grid makes the paper fill the whole part, also in Safari */
 .fold-front,.fold-back{background:var(--letter) url("../images/site/paper-grain.svg")}
-.fold-front{height:100%;padding:16px 18px;box-shadow:inset 9px 0 14px -9px rgba(122,90,30,.4),inset -9px 0 14px -9px rgba(122,90,30,.4)}
+.fold-front{box-shadow:inset 9px 0 14px -9px rgba(122,90,30,.4),inset -9px 0 14px -9px rgba(122,90,30,.4)}
 /* Slightly worn edges: small steps of 1 to 2 pixels along the outside */
 .fold-top .fold-front{clip-path:polygon(0 1px,14% 0,31% 2px,52% .5px,70% 2px,86% 0,100% 1px,calc(100% - 1.5px) 40%,100% 70%,100% 100%,0 100%,1.5px 62%,0 30%)}
 .fold-mid .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1px) 22%,100% 48%,calc(100% - 2px) 71%,100% 100%,0 100%,1px 80%,0 55%,2px 30%)}
 .fold-low .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1.5px) 30%,100% 64%,calc(100% - 1px) 100%,84% calc(100% - 2px),66% 100%,43% calc(100% - 1.5px),22% 100%,1px calc(100% - 1px),0 66%,2px 35%)}
-.fold-mid .fold-front{border-block:1px solid rgba(122,90,30,.1)} /* the two folds in the paper: barely there. Set .1 to 0 to remove them */
-.fold-top .fold-front,.fold-mid .fold-front{height:calc(100% + 1px)} /* 1px overlap, so the dark map never shows between the parts */
+.fold-top .fold-front,.fold-mid .fold-front{margin-bottom:-1px} /* 1px overlap, so the dark map never shows between the parts */
+/* Top: shield, place and title */
+.fold-top{min-height:98px}
+.fold-top .fold-front{display:flex;align-items:center;padding:16px 18px 10px}
 .pc-head{display:flex;gap:12px;align-items:center}
 .pc-shield{width:44px;height:52px;flex:none}
-.pc-name{font-size:23px;line-height:1.1;white-space:nowrap}
-.fold-top .fold-front{display:flex;align-items:center}
-.pc-status{font-size:13px;color:var(--text-dark-dim);margin:3px 0 0}
-.fold-mid{min-height:150px}
-.pc-img{position:absolute;inset:14px 18px;width:calc(100% - 36px);height:calc(100% - 28px);object-fit:cover;border-radius:2px}
-.fold-low .fold-front{display:flex;flex-direction:column}
-.pc-quote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.45;margin:0;padding-left:12px;border-left:2px solid var(--acc,var(--gold))}
-.pc-source{font-size:12px;color:var(--text-dark-dim);margin:6px 0 14px 14px}
+.pc-from{font-size:13px;font-weight:600;color:var(--antique);margin:0 0 3px}
+.pc-name{font-size:22px;line-height:1.12;text-wrap:balance}
+/* Middle: the picture, a bit softened so the paper leads, and the message */
+.fold-mid .fold-front{padding:4px 18px 0}
+.pc-art{position:relative;height:106px;margin-bottom:12px}
+.pc-art::after{content:"";position:absolute;inset:0;background:url("../images/site/letter-corners.svg") center / 100% 100% no-repeat} /* the thin marks at its corners */
+.pc-img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;filter:saturate(.8) contrast(.92) brightness(1.06);opacity:.9;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.pc-tag{position:absolute;left:13px;bottom:13px;font-size:11px;font-weight:500;padding:3px 7px;border-radius:3px;background:rgba(21,17,13,.78);color:var(--text-light)}
+.pc-text{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0;text-wrap:pretty}
+/* Bottom: who wrote it, and the button */
+.fold-low{min-height:124px}
+.fold-low .fold-front{display:flex;flex-direction:column;padding:4px 18px 18px}
+.pc-sign{font-family:var(--serif);font-style:italic;font-size:16px;margin:4px 0 12px}
 .pc-cta{display:block;text-align:center;margin-top:auto}
 .letter .btn-ghost{color:var(--text-dark);border-color:rgba(21,17,13,.45)}
 .letter .btn-ghost:hover{border-color:var(--text-dark)}
+
+/* Paper tabs on top of the letter, only for a place with more than one adventure.
+   They belong to the top part, so they fold away with it. */
+.tabs{position:absolute;right:14px;bottom:calc(100% - 4px);display:flex;gap:3px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.tab{position:relative;width:44px;height:34px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text-dark-dim);transform:translateY(5px);transition:transform .2s}
+.tab::after{content:"";position:absolute;inset:-7px 0} /* a larger area to tap than you see */
+.tab span{display:flex;align-items:center;justify-content:center;height:100%;padding-bottom:3px;background:#D3C19A url("../images/site/paper-grain.svg");clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 7px,100% 100%,0 100%,0 7px)}
+.tab:hover{transform:translateY(2px)}
+.tab[aria-current]{transform:none;color:var(--text-dark)}
+.tab[aria-current] span{background-color:var(--letter)}
 
 /* The outside of the letter only shows while js/world.js folds it (class "folding") */
 .fold-back{display:none;position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(122,90,30,.35),0 0 0 1px rgba(122,90,30,.2)}
@@ -128,15 +146,16 @@
 /* The wax seal sits on the edge of the top flap, so it holds the letter shut */
 .seal{position:absolute;left:50%;top:100%;width:92px;height:92px;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 
-/* The list under the map: shield, name and availability */
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.chip{display:flex;align-items:center;gap:12px;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 16px 10px 12px;color:var(--text-light);cursor:pointer;font:inherit;text-align:left;transition:background .2s,border-color .2s}
-.chip img{width:32px;height:38px;flex:none}
-.chip .name{display:block;font-family:var(--serif);font-size:18px;line-height:1.2}
-.chip .sub{display:block;font-size:13px;color:var(--text-light-mute)}
-.chip:hover{background:var(--ink-raised)}
-.chip[aria-pressed="true"]{background:var(--ink-raised);border-color:rgba(217,164,65,.55)}
-.chip-next{display:flex;align-items:center;gap:12px;border:1px dashed rgba(217,164,65,.45);border-radius:8px;padding:10px 16px;color:var(--text-light-mute);font-size:14px}
+/* The row under the map: every place by name, and a link to all adventures */
+.places{grid-area:2 / 1;display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:20px;padding:0 180px 0 28px}
+.spot{display:flex;align-items:center;gap:11px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--serif);font-size:18px;color:var(--text-light-mute);transition:color .2s}
+.spot img{width:26px;height:31px;opacity:.65;transition:opacity .2s}
+.spot span{text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:6px}
+.spot:hover,.spot[aria-pressed="true"]{color:var(--text-light)}
+.spot:hover img,.spot[aria-pressed="true"] img{opacity:1}
+.spot[aria-pressed="true"] span{text-decoration-color:var(--gold)}
+.all-link{grid-area:2 / 1;justify-self:end;align-self:start;margin:33px 28px 0 0;font-size:15px;color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.all-link:hover{color:var(--gold-bright)}
 
 /* --- "The map grows" (light) with the email signup --- */
 .grows{padding:80px 0 88px}
@@ -154,8 +173,15 @@
 
 /* --- Narrower screens: the letter moves under the map so it never covers a shield --- */
 @media (max-width:1100px){
-  .place-card{position:relative;inset:auto;width:auto;min-width:0;max-width:440px;margin:16px auto 0}
+  .place-card{grid-row:3;justify-self:center;width:100%;min-width:0;max-width:440px;margin:16px 0 0}
+  .place-card.has-tabs{margin-top:42px} /* room for the paper tabs */
   .map-layer::after{display:none}
+  .places{padding:0;justify-content:center}
+  .all-link{grid-row:4;justify-self:center;margin:24px 0 0}
+}
+/* On a small map the names would run into the shields; the row under the map shows them */
+@media (max-width:900px){
+  .pin .label{display:none}
 }
 
 /* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
@@ -167,13 +193,14 @@
   .map-art::after{inset:-9.5px 0;background-size:48px 16px}
   .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
   .pin img{width:32px;height:38px}
-  .pin .label{display:none} /* the list under the map names the places on phones */
-  .legend{flex-direction:column}
+  .places{flex-wrap:nowrap;justify-content:space-between;gap:6px;margin-top:14px}
+  .spot{flex:1;flex-direction:column;gap:5px;font-size:14px;line-height:1.2;padding:4px 0;text-align:center}
+  .spot img{width:24px;height:28px}
   .grows{padding:56px 0 64px}
   .grows-grid{grid-template-columns:1fr}
   .grows h2{font-size:32px}
 }
 @media (prefers-reduced-motion: reduce){
-  .chip,.pin img{transition:none}
+  .spot,.spot img,.tab,.pin img{transition:none}
   .cloud{animation-play-state:paused} /* clouds stay, but stand still */
 }
