@@ -258,8 +258,8 @@ function buildRumor(placeName, rumors) {
   };
   const die = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
   const dots = svg('g', {});
-  die.append(svg('rect', { x: 4, y: 4, width: 16, height: 16, rx: 3 }), dots);
-  const showSide = side => dots.replaceChildren(...PIPS[side].map(([cx, cy]) => svg('circle', { cx, cy, r: 1.5 })));
+  die.append(svg('rect', { x: 3, y: 3, width: 18, height: 18, rx: 3.5 }), dots);
+  const showSide = side => dots.replaceChildren(...PIPS[side].map(([cx, cy]) => svg('circle', { cx, cy, r: 1.3 })));
   button.append(die, makeEl('span', '', 'Roll for another rumor'));
 
   let side = 1;
@@ -269,14 +269,18 @@ function buildRumor(placeName, rumors) {
     timers.forEach(clearTimeout);   // clicked again while rolling: start over
     // Any side except the one that's showing, so every roll brings something new
     side = (side + Math.floor(Math.random() * 5)) % 6 + 1;
-    const land = () => { showSide(side); text.textContent = rumors[side - 1]; };
+    const land = () => { showSide(side); text.textContent = rumors[side - 1]; rolled.textContent = `You rolled a ${side}`; };
     if (calm.matches) { land(); return; }
     die.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
     timers = [90, 180, 270].map(ms => setTimeout(() => showSide(1 + Math.floor(Math.random() * 6)), ms));
     timers.push(setTimeout(() => { land(); text.animate([{ opacity: 0 }, { opacity: 1 }], 260); }, 360));
   });
 
-  box.append(makeEl('p', 'rumor-label', `Heard in ${placeName}`), text, button);
+  // The die and button, with a small line after a roll that says what came up
+  const row = makeEl('div', 'rumor-row');
+  const rolled = makeEl('span', 'rumor-rolled', '');
+  row.append(button, rolled);
+  box.append(makeEl('p', 'rumor-label', `Heard in ${placeName}`), text, row);
   return box;
 }
 
