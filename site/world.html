@@ -4,7 +4,7 @@
   Hand-written HTML, no framework and no build step. Styling comes from
   css/base.css (shared), css/home.css (the sword ornaments)
   and css/world.css (this page).
-  The map pins (a shield per place), the letters on the map, the row of places and the section
+  The map pins (a shield per place), the letters on the map, the row of places (tablets and phones) and the section
   about the chosen place are filled in by js/world.js from data/products.json: every adventure with a "world"
   block shows up here. To add a place, add that block to the adventure.
   Design source: the "Recommended page" on the World page design canvas.
@@ -50,10 +50,6 @@
 <main>
 <section class="atlas">
   <div class="wrap">
-    <header class="atlas-head">
-      <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">The world</span><span class="m m2" aria-hidden="true"><i></i></span><h1>Vertellen</h1></div>
-      <p class="lede">Every adventure we make happens somewhere in this world. Pick a shield to see who needs your help.</p>
-    </header>
 
     <!-- The map is the page. Pins (one shield per place) and the place card
          on top of it are added by js/world.js from data/products.json. -->
@@ -70,15 +66,18 @@
             <div class="candle" id="candle" aria-hidden="true"></div>
           </div>
         </div>
+        <!-- The world's name, on a plate in the middle of the top of the gold frame, between
+             the frame's ring ornaments. Real text (the page heading), not part of the picture. -->
+        <div class="nameplate"><span class="np-ring" aria-hidden="true"></span><h1 class="np-plate"><span class="np-over">The world of</span> Vertellen</h1><span class="np-ring" aria-hidden="true"></span></div>
       </div>
       <!-- The places by name: the same choice as the shields on the map -->
       <div class="places" id="places" role="group" aria-label="Places in Vertellen"></div>
       <!-- One letter per adventure, stacked on the same spot; js/world.js fills this in -->
       <div class="place-card" id="place-card" hidden></div>
-      <a class="all-link" href="adventures.html">See all adventures</a>
       <!-- Tells screen readers which place was chosen -->
       <p class="visually-hidden" id="place-live" aria-live="polite"></p>
     </div>
+    <p class="atlas-lede">Every adventure we make happens somewhere in this world. Pick a shield to see who needs your help.</p>
   </div>
 </section>
 

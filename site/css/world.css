@@ -4,19 +4,42 @@
    from home.css. Everything here is page layout.
    ========================================================================== */
 
-/* --- Top section: a compact title row, then the map as the main event --- */
-.atlas{padding:36px 0 96px}
-.atlas-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:28px}
-.atlas h1{font-size:64px;line-height:1.02}
-.atlas .lede{font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:0;max-width:440px}
+/* A handwritten script for the signature under each letter (Pinyon Script, SIL Open Font License, fonts/OFL-PinyonScript.txt).
+   Only this page loads it. */
+@font-face{font-family:'Pinyon Script';src:url('../fonts/pinyon-script-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
-/* The upright sword next to the title is gold here (the front page uses it on a light section) */
-.atlas .ttl .m1 i{background:var(--gold)}
-.atlas .ttl .m2 i{border-color:var(--gold)}
-.atlas .ttl .m::before,.atlas .ttl .m::after{background:var(--gold)}
+/* --- Top section: a compact title row, then the map as the main event --- */
+.atlas{padding:52px 0 96px} /* room above the map for the half of the nameplate that sticks out */
+.atlas-lede{text-align:center;font-size:17px;line-height:1.6;color:var(--text-light-dim);margin:24px auto 0;max-width:760px}
+
+/* --- The nameplate: "Vertellen" on the top of the gold frame ---
+   An ink plate with a gold double border and pointed ends, with the frame's ring ornament on
+   each side. It sits on the frame's top line (half above, half below). Sizes are in cqi
+   (1cqi = 1% of the map's width, .map-art is the container), so it keeps its proportions;
+   max() keeps the text readable on phones. */
+.map-art{container-type:inline-size}
+.nameplate{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:0;white-space:nowrap;pointer-events:none}
+.nameplate::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background:var(--ink)} /* hides the frame's outer line behind the whole nameplate, also next to the plate's points */
+.np-ring{width:max(36px,5.4cqi);aspect-ratio:3/1;background:var(--ink) url("../images/site/map-frame-ring.svg") center / contain no-repeat}
+/* The plate itself. Its shape (gold outline, ink inside, pointed ends) is drawn by ::before and
+   ::after, so "The world of" can sit on top of the double line at the top. */
+.np-plate{position:relative;margin:0;padding:max(9px,1.25cqi) 3.6cqi max(6px,1.15cqi);font-family:var(--serif);font-weight:500;font-size:max(18px,3cqi);line-height:1;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--text-light)} /* text-indent evens out the space letter-spacing adds after the last letter */
+.np-plate::before,.np-plate::after{content:"";position:absolute;z-index:-1;clip-path:polygon(1.4cqi 0,calc(100% - 1.4cqi) 0,100% 50%,calc(100% - 1.4cqi) 100%,1.4cqi 100%,0 50%)}
+.np-plate::before{inset:0;background:var(--gold)} /* the gold outline: a gold shape with the ink shape just inside it */
+.np-plate::after{inset:max(1px,.13cqi);background:linear-gradient(rgba(217,164,65,.5),rgba(217,164,65,.5)) left .25cqi top .25cqi / 100% 1px no-repeat,linear-gradient(rgba(217,164,65,.5),rgba(217,164,65,.5)) left .25cqi bottom .25cqi / 100% 1px no-repeat,var(--ink)} /* the ink inside, with the thin inner line along the top and bottom (no side lines, so no stray ticks at the points) */
+/* "The world of": small spaced gold capitals set into the top of the double line. Its ink
+   background hides the two lines just behind the words, so they break around it. */
+.np-over{position:absolute;left:50%;top:0;transform:translate(-50%,-42%);padding:0 .9cqi;background:var(--ink);font-size:max(9px,.85cqi);font-weight:600;letter-spacing:.42em;text-indent:.42em;color:var(--gold);line-height:1.2}
 
 /* The map: full width of the page, pins placed in percent so they stay put at any width */
 .map{--map-paper:#EFD9A8;position:relative;display:grid;grid-template-columns:minmax(0,1fr)} /* row 1: the map with the letter on top, row 2: the places */
+/* "Wider table": the map breaks out of the 1200px page column and grows with the screen.
+   --map-big is the size it could get: whichever is smallest of the screen minus 24px on
+   each side, 1680px, and the width at which the whole map still fits on one screen once
+   you scroll to it (screen height minus 96px, times the map's shape).
+   --map-w takes the middle between the page column (100%) and that size, never narrower
+   than the column. The negative side margins center it on the page, whatever its width. */
+.map{--map-big:min(100vw - 48px,1680px,(100svh - 96px) * 1000 / 640);--map-w:max(100%,(100% + var(--map-big)) / 2);width:var(--map-w);margin-inline:calc((100% - var(--map-w)) / 2)}
 .map-art{grid-area:1 / 1}
 .map-art{position:relative;aspect-ratio:1000/640;background:var(--ink-raised)}
 .map-view{position:absolute;inset:0;overflow:hidden}
@@ -30,30 +53,33 @@
    place, or to the cursor. It lies under the shields, so those stay bright. */
 .candle{position:absolute;left:-125cqw;top:-125cqw;width:250cqw;height:250cqw;pointer-events:none;background:radial-gradient(circle,rgba(255,214,140,.22) 0,rgba(255,214,140,.08) 13cqw,rgba(21,17,13,.1) 24cqw,rgba(21,17,13,.32) 50cqw,rgba(21,17,13,.38) 80cqw)}
 /* A darker patch of table around the letter, so the paper stands out from the map */
-.map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 62cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
+.map-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34cqw 58cqh at 82cqw 52cqh,rgba(21,17,13,.58) 0,rgba(21,17,13,.52) 45%,transparent 100%)}
 
-/* The gold frame: four corners that keep their shape and four lines that stretch
+/* The gold frame: four corners that keep their shape and four edges that stretch
    between them, so it fits any screen size. Eight ordinary background pictures,
    because Safari on the iPhone doesn't draw the shorter way (border-image) here.
-   --frame is the size of a corner. The lines run 1px under the corners, so
-   there's never a gap. Clicks go through the frame to the map. */
-.map-art{--frame:84px}
+   --frame is the frame's thickness (84px, 52px on phones). Each corner is a square
+   240/84 times that size, so its whole gold accent (top, diagonal and side, one even
+   band) is inside one picture and never gets stretched; the edges only hold the plain
+   double line. They run 1px under the corners, so there's never a gap. Clicks go
+   through the frame to the map. */
+.map-art{--frame:84px;--corner:calc(var(--frame) * 240 / 84)}
 .map-art::before,.map-art::after{content:"";position:absolute;pointer-events:none}
 .map-art::before{z-index:1;inset:-4px;background-repeat:no-repeat;
-  background-image:url("../images/site/map-frame/corner-plain-top-left.svg"),
-    url("../images/site/map-frame/corner-plain-top-right.svg"),
-    url("../images/site/map-frame/corner-plain-bottom-left.svg"),
-    url("../images/site/map-frame/corner-plain-bottom-right.svg"),
-    url("../images/site/map-frame/line-top.svg"),
-    url("../images/site/map-frame/line-bottom.svg"),
-    url("../images/site/map-frame/line-left.svg"),
-    url("../images/site/map-frame/line-right.svg");
+  background-image:url("../images/site/map-frame/corner-tl.svg"),
+    url("../images/site/map-frame/corner-tr.svg"),
+    url("../images/site/map-frame/corner-bl.svg"),
+    url("../images/site/map-frame/corner-br.svg"),
+    url("../images/site/map-frame/edge-top.svg"),
+    url("../images/site/map-frame/edge-bottom.svg"),
+    url("../images/site/map-frame/edge-left.svg"),
+    url("../images/site/map-frame/edge-right.svg");
   background-position:top left,top right,bottom left,bottom right,top center,bottom center,center left,center right;
-  background-size:var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),var(--frame) var(--frame),
-    calc(100% - 2 * var(--frame) + 2px) var(--frame),calc(100% - 2 * var(--frame) + 2px) var(--frame),
-    var(--frame) calc(100% - 2 * var(--frame) + 2px),var(--frame) calc(100% - 2 * var(--frame) + 2px)}
+  background-size:var(--corner) var(--corner),var(--corner) var(--corner),var(--corner) var(--corner),var(--corner) var(--corner),
+    max(0px,calc(100% - 2 * var(--corner) + 2px)) var(--frame),max(0px,calc(100% - 2 * var(--corner) + 2px)) var(--frame),
+    var(--frame) max(0px,calc(100% - 2 * var(--corner) + 2px)),var(--frame) max(0px,calc(100% - 2 * var(--corner) + 2px))}
 /* The divider's ring with two dots, in the middle of the top and bottom line */
-.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") top center / 72px 24px no-repeat,url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat}
+.map-art::after{z-index:1;inset:-12px 0;background:url("../images/site/map-frame-ring.svg") bottom center / 72px 24px no-repeat} /* the top one is part of the nameplate */
 
 /* --- Clouds that drift over the map, from left to right, forever ---
    Nine clouds made from three drawings. Each line below sets one cloud: its
@@ -95,7 +121,8 @@
    (signature and button). The rows are shared by all letters (subgrid), so the
    folds line up. Folded shut, the top and bottom part together have to cover the
    middle: keep the message to two short sentences (three lines). */
-.place-card{grid-area:1 / 1;z-index:2;align-self:end;justify-self:end;margin:0 44px 44px 0;width:28%;min-width:288px;max-width:320px;display:grid;grid-template-rows:auto auto auto}
+/* The letter sits halfway down the right side, so on a big map its button is on screen as soon as the map is */
+.place-card{grid-area:1 / 1;z-index:2;align-self:center;justify-self:end;margin:0 48px 0 0;width:29%;min-width:300px;max-width:360px;display:grid;grid-template-rows:auto auto auto}
 .place-card[hidden]{display:none}
 .letter{grid-area:1 / 1 / 4 / 2;min-width:0;display:grid;grid-template-rows:auto auto auto;grid-template-rows:subgrid;visibility:hidden;color:var(--text-dark);perspective:1500px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
 .letter.open{visibility:visible}
@@ -108,22 +135,23 @@
 .fold-low .fold-front{clip-path:polygon(0 0,100% 0,calc(100% - 1.5px) 30%,100% 64%,calc(100% - 1px) 100%,84% calc(100% - 2px),66% 100%,43% calc(100% - 1.5px),22% 100%,1px calc(100% - 1px),0 66%,2px 35%)}
 .fold-top .fold-front,.fold-mid .fold-front{margin-bottom:-1px} /* 1px overlap, so the dark map never shows between the parts */
 /* Top: shield, place and title */
-.fold-top{min-height:98px}
-.fold-top .fold-front{display:flex;align-items:center;padding:16px 18px 10px}
-.pc-head{display:flex;gap:12px;align-items:center}
+.fold-top{min-height:112px}
+.fold-top .fold-front{display:flex;align-items:center;padding:22px 24px 14px}
+.pc-head{display:flex;gap:14px;align-items:center}
 .pc-shield{width:44px;height:52px;flex:none}
-.pc-from{font-size:13px;font-weight:600;color:var(--antique);margin:0 0 3px}
-.pc-name{font-size:22px;line-height:1.12;text-wrap:balance}
+.pc-from{font-size:13px;font-weight:600;color:var(--antique);margin:0 0 5px}
+.pc-name{font-size:24px;line-height:1.12;text-wrap:balance}
 /* Middle: the picture, a bit softened so the paper leads, and the message */
-.fold-mid .fold-front{padding:4px 18px 0}
-.pc-art{position:relative;height:106px;margin-bottom:12px}
+.fold-mid .fold-front{padding:8px 24px 0}
+.pc-art{position:relative;height:148px;margin-bottom:20px}
 .pc-art::after{content:"";position:absolute;inset:0;background:url("../images/site/letter-corners.svg") center / 100% 100% no-repeat} /* the thin marks at its corners */
 .pc-img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;filter:saturate(.8) contrast(.92) brightness(1.06);opacity:.9;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.pc-text{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0;text-wrap:pretty}
+.pc-text{font-family:var(--serif);font-size:18px;line-height:1.55;margin:0;text-wrap:pretty}
 /* Bottom: who wrote it, and the button */
-.fold-low{min-height:124px}
-.fold-low .fold-front{display:flex;flex-direction:column;padding:4px 18px 18px}
-.pc-sign{font-family:var(--serif);font-style:italic;font-size:16px;margin:4px 0 12px}
+.fold-low{min-height:150px}
+.fold-low .fold-front{display:flex;flex-direction:column;padding:6px 24px 24px}
+/* The signature: handwritten, to the right, like the end of a real letter */
+.pc-sign{font-family:'Pinyon Script',var(--serif);font-size:27px;line-height:1.2;text-align:right;color:var(--text-dark-dim);margin:10px 0 20px}
 .pc-cta{display:block;text-align:center;margin-top:auto}
 
 /* Paper tabs on top of the letter, only for a place with more than one adventure.
@@ -147,15 +175,14 @@
 .seal{position:absolute;left:50%;top:100%;width:92px;height:92px;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 
 /* The row under the map: every place by name, and a link to all adventures */
-.places{grid-area:2 / 1;display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:20px;padding:0 180px 0 28px}
+/* The row of places under the map: only on tablets and phones (see the media queries); on desktop the names are on the map */
+.places{grid-area:2 / 1;display:none;flex-wrap:wrap;gap:8px 34px;margin-top:20px;padding:0 180px 0 28px}
 .spot{display:flex;align-items:center;gap:11px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--serif);font-size:18px;color:var(--text-light-mute);transition:color .2s}
 .spot img{width:26px;height:31px;opacity:.65;transition:opacity .2s}
 .spot span{text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:6px}
 .spot:hover,.spot[aria-pressed="true"]{color:var(--text-light)}
 .spot:hover img,.spot[aria-pressed="true"] img{opacity:1}
 .spot[aria-pressed="true"] span{text-decoration-color:var(--gold)}
-.all-link{grid-area:2 / 1;justify-self:end;align-self:start;margin:33px 28px 0 0;font-size:15px;color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
-.all-link:hover{color:var(--gold-bright)}
 
 /* --- The chosen place (light): picture left, text right ---
    All places share one grid cell, and only the chosen one (.on) is visible. */
@@ -242,9 +269,8 @@
   .place-card{grid-row:3;justify-self:center;width:100%;min-width:0;max-width:440px;margin:16px 0 0}
   .place-card.has-tabs{margin-top:42px} /* room for the paper tabs */
   .map-layer::after{display:none}
-  .places{padding:0;justify-content:center}
-  .all-link{grid-row:4;justify-self:center;margin:24px 0 0}
-}
+  .places{display:flex;padding:0;justify-content:center}
+  }
 /* On a small map the names would run into the shields; the row under the map shows them */
 @media (max-width:900px){
   .pin .label{font-size:15px}
@@ -263,9 +289,8 @@
 
 /* --- Phones (under 700px): the map full width, the card under it, the list stacked --- */
 @media (max-width:700px){
-  .atlas{padding:20px 0 64px}
-  .atlas h1{font-size:44px}
-  .atlas .lede{font-size:16px}
+  .atlas{padding:40px 0 64px}
+  .atlas-lede{font-size:16px;margin-top:20px}
   .map-art{--frame:52px}
   .map-art::after{inset:-9.5px 0;background-size:48px 16px}
   .cloud:nth-child(3),.cloud:nth-child(5),.cloud:nth-child(6){display:none} /* the three smallest would be specks */
