@@ -61,8 +61,6 @@
 .cloud:nth-child(8){--w:57.1cqw;top:-11.9%;opacity:0.48;animation-duration:391s;animation-delay:-267s}
 .cloud:nth-child(9){--w:76.8cqw;--cloud:url("../images/site/clouds/cloud-3.webp");--shadow:url("../images/site/clouds/cloud-3-shadow.webp");--ratio:880/440;top:41.8%;opacity:0.46;animation-duration:566s;animation-delay:-180s}
 
-.atlas .credit{font-size:12px;color:var(--text-light-mute);margin:18px 0 0}
-
 /* A pin is the place's shield with its name under it */
 .pin{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
 .pin img{width:52px;height:61px;transform-origin:50% 100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s}
