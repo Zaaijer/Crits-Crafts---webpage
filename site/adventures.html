@@ -52,11 +52,12 @@
   <div class="wrap">
     <div class="head">
       <div class="ttl"><span class="m m1" aria-hidden="true"><i></i></span><span class="eyebrow">All adventures</span><span class="m m2" aria-hidden="true"><i></i></span><h1>Every adventure, one shelf.</h1></div>
-      <p>Search by name or pick a genre to find your next one-shot. All of them happen in the same world.</p>
+      <p id="adventures-intro">Pick a genre to find your next one-shot. All of them happen in the same world.</p>
     </div>
 
     <div class="filters">
-      <label class="search"><span class="visually-hidden">Search adventures</span>
+      <!-- The search box stays hidden until there are SEARCH_FROM adventures (see js/adventures-loader.js). -->
+      <label class="search" hidden><span class="visually-hidden">Search adventures</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
         <input type="search" id="adventures-search" placeholder="Search adventures" autocomplete="off">
       </label>

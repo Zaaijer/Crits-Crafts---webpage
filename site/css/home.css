@@ -117,9 +117,12 @@
   nav.top ul,.nav-browse{display:none}
   .logo img{height:24px}
   .wrap{padding:0 20px}
-  .hero{min-height:0}
-  .hero .shade{background:linear-gradient(180deg,rgba(21,17,13,.55) 0%,rgba(21,17,13,.82) 45%,rgba(21,17,13,.97) 100%)}
-  .hero-inner{padding:64px 20px 72px}
+  /* Phones: the key art gets its own band at the top instead of sitting behind the text.
+     --band is the band's height; the text starts just above its bottom edge, on the fade. */
+  .hero{min-height:0;--band:clamp(380px,112vw,520px)}
+  .hero .art{bottom:auto;height:var(--band);background-position:74% 38%}
+  .hero .shade{bottom:auto;height:var(--band);background:linear-gradient(180deg,rgba(21,17,13,.75) 0%,rgba(21,17,13,0) 20%,rgba(21,17,13,0) 58%,rgba(21,17,13,1) 100%)}
+  .hero-inner{padding:calc(var(--band) - 150px) 20px 72px}
   .hero h1{font-size:40px;line-height:1.08}
   .hero .read{font-size:18px;margin-top:20px}
   .hero .lede{font-size:16px;margin:14px 0 28px}
@@ -189,6 +192,7 @@ nav.top{position:relative}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:0 0 14px}
 .filters .search{display:flex;align-items:center;gap:10px;background:#FBF8F3;border:1px solid var(--line-dark);border-radius:999px;padding:0 16px;color:#7A6F62;min-width:280px}
+.filters .search[hidden]{display:none}
 .filters .search:focus-within{border-color:var(--antique);box-shadow:0 0 0 2px var(--antique)}
 .filters input{border:0;background:none;font:inherit;font-size:15px;color:var(--text-dark);padding:11px 0;width:100%;outline:none}
 .genres{display:flex;flex-wrap:wrap;gap:8px}

@@ -7,7 +7,8 @@
 // data/products.json:
 //   colors.onLight / colors.tint  the genre-tag color and the backdrop color
 //   coverImage                    the art printed on the book cover
-//   cardGenre, levelRange         the genre tag and "Levels 1–4"
+//   cardGenre, levelRange,        the genre tag and "Levels 1–4 · 3–4 players · 3–4 hr"
+//   partySize, sessionLength
 //   shortHook                     the one-line description
 //   artistLine                    e.g. "Art by Luka Kunakh"
 //   status                        "available" shows the price,
@@ -114,7 +115,13 @@ function buildAdventureCard(slug, product) {
 
   const tags = makeEl('div', 'tags');
   tags.appendChild(makeEl('span', 'gtag', product.cardGenre || product.genre));
-  tags.appendChild(makeEl('span', 'lvl', `Levels ${product.levelRange}`));
+  // "Levels 1–4 · 3–4 players · 3–4 hr": the three things a DM checks first.
+  // partySize and sessionLength come from products.json ("3–4 players",
+  // "3–4hr session"); the word "session" is dropped to keep the line short.
+  const facts = [`Levels ${product.levelRange}`];
+  if (product.partySize) facts.push(product.partySize);
+  if (product.sessionLength) facts.push(product.sessionLength.replace(/\s*session$/i, '').replace(/(\d)hr$/, '$1 hr'));
+  tags.appendChild(makeEl('span', 'lvl', facts.join(' · ')));
   body.appendChild(tags);
 
   body.appendChild(makeEl('h3', '', product.title));
