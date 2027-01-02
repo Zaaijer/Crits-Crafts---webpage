@@ -7,6 +7,9 @@ let allProducts = {};
 let activeGenre = 'All';
 let searchTerm = '';
 
+// How many adventures the shop needs before the search box appears.
+const SEARCH_FROM = 8;
+
 // Does this adventure pass both the genre filter AND the search box?
 function matchesFilters(product) {
   const genreMatches = activeGenre === 'All' || product.genre === activeGenre;
@@ -101,6 +104,13 @@ async function initAdventuresPage() {
   }
   renderGenreButtons();
   renderGrid();
+  // With only a few adventures a search box is overkill, so it only shows
+  // up once the shelf holds SEARCH_FROM titles or more.
+  if (Object.keys(allProducts).length >= SEARCH_FROM) {
+    document.querySelector('.filters .search').hidden = false;
+    document.getElementById('adventures-intro').textContent =
+      'Search by name or pick a genre to find your next one-shot. All of them happen in the same world.';
+  }
   document.getElementById('adventures-search').addEventListener('input', (e) => {
     searchTerm = e.target.value;
     renderGrid();
