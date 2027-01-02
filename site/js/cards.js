@@ -7,7 +7,7 @@
 // data/products.json:
 //   colors.onLight / colors.tint  the genre-tag color and the backdrop color
 //   coverImage                    the art printed on the book cover
-//   cardGenre, levelRange         the genre tag and "Levels 1–4"
+//   cardGenre                     the genre tag (no levels on the cards: every module scales to the party)
 //   shortHook                     the one-line description
 //   artistLine                    e.g. "Art by Luka Kunakh"
 //   status                        "available" shows the price,
@@ -114,7 +114,6 @@ function buildAdventureCard(slug, product) {
 
   const tags = makeEl('div', 'tags');
   tags.appendChild(makeEl('span', 'gtag', product.cardGenre || product.genre));
-  tags.appendChild(makeEl('span', 'lvl', `Levels ${product.levelRange}`));
   body.appendChild(tags);
 
   body.appendChild(makeEl('h3', '', product.title));
