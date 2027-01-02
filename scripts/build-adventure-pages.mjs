@@ -90,6 +90,12 @@ for (const id of ids) {
   // Point it at this page instead.
   html = html.replace(/href="#"/g, `href="/adventures/${id}/#"`);
 
+  // Links to the front page ("index.html", "index.html#about") become "/" and
+  // "/#about". Netlify's pretty URLs shortens "index.html" links, and on these
+  // pages (with <base href="/">) the shortened link pointed back at the
+  // adventure page itself, so the logo didn't go home.
+  html = html.replace(/href="index\.html(#[^"]*)?"/g, (m, hash) => `href="/${hash || ''}"`);
+
   mkdirSync(join(outDir, id), { recursive: true });
   writeFileSync(join(outDir, id, 'index.html'), html);
   console.log(`built /adventures/${id}/`);
